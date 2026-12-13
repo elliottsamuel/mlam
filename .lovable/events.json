@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "events": {
+    "project.mlam_call_signup": {
+      "event_schema_version": 1,
+      "description": "A visitor successfully signs up for a free Mystic Method call through Market like a Mystic.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "form_id",
+          "returning"
+        ],
+        "properties": {
+          "form_id": {
+            "type": "string",
+            "enum": [
+              "mlam-enroll",
+              "mlam-after-testimonials"
+            ]
+          },
+          "returning": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "project.mlam_form_engaged": {
+      "event_schema_version": 1,
+      "description": "A visitor first focuses one of the Market like a Mystic call signup forms.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "form_id"
+        ],
+        "properties": {
+          "form_id": {
+            "type": "string",
+            "enum": [
+              "mlam-enroll",
+              "mlam-after-testimonials"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

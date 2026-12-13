@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1794570953090,
+      "tag": "0000_tighten_replay_notes_insert",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795519490092,
+      "tag": "0001_create_team_inquiries",
+      "breakpoints": true
+    }
+  ]
+}
