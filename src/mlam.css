@@ -996,5 +996,7 @@ html:has(.mlam-page), body:has(.mlam-page) { background:var(--mlam-night); }
 
 /* The words bounce on each kick drum: a quick pop that settles before the next beat. */
 @media(prefers-reduced-motion:no-preference) {
-  .mlam-document-copy { scale:calc(1 + var(--kick,0) * .028); transform-origin:50% 35%; }
+  .mlam-document-copy { scale:calc(1 + var(--kick,0) * .045); transform-origin:50% 35%; }
+  /* While a lyric is on screen, the sung word itself hops and splits pink/turquoise on each kick. */
+  .mlam-document-copy[data-singing] .mlam-lyric { translate:0 calc(var(--kick,0) * -.07em); text-shadow:calc(var(--kick,0) * .06em) 0 var(--brand-pink),calc(var(--kick,0) * -.06em) 0 var(--mlam-turquoise)!important; }
 }
