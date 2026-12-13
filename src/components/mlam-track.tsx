@@ -5,6 +5,8 @@ import { Button } from '@/components/ui/button';
 import { fitLyric, touchesLyric } from '@/lib/mlam-lyric-layout';
 import { MLAM_PLAYER_IDLE_MS, MLAM_MUSIC_FADE_SECONDS, musicFadeValue, slideshowPlayback, type MusicFade, type SlideshowPlayback } from '@/lib/mlam-player';
 import { activeLyric, brandLyricWord, lyricSlot, MLAM_LYRICS } from '@/lib/mlam-lyrics';
+/** Song time (s) where the full beat comes in; word motion starts here. */
+const MLAM_GROOVE_START = 14.2;
 import { MLAM_PALETTE, lyricColors, programColors, programNoteColors } from '@/lib/mlam-palette';
 import trackUrl from '@/assets/audio/market-like-a-mystic-take2.m4a?url'; // take 2 (1:13); lyrics timed to it in mlam-lyrics.ts
 
@@ -224,7 +226,10 @@ export function MlamTrack({ textColor, background, font, designStarted, toolbarE
       prevBass = el && !el.paused ? bass : -1;
       kickRef = Math.max(kickRef * .995, flux);
       kick = Math.max(flux > kickRef * .35 ? Math.min(1, flux / (kickRef * .6)) : 0, kick * .72);
-      if (sceneVisible) scene?.style.setProperty('--kick', kick.toFixed(3));
+      // The intro is atmospheric: keep the words calm, then let the bounce fade in as the full beat drops (~15 s).
+      const songTime = el?.currentTime ?? 0;
+      const groove = Math.min(1, Math.max(0, (songTime - MLAM_GROOVE_START) / 1.5));
+      if (sceneVisible) scene?.style.setProperty('--kick', (kick * groove).toFixed(3));
       avg = avg * 0.96 + bass * 0.04;
       level = Math.max(bass > avg ? (bass - avg) * 4 : 0, level * 0.86);
       const beat = Math.min(1, level * 1.08).toFixed(2);
@@ -241,7 +246,7 @@ export function MlamTrack({ textColor, background, font, designStarted, toolbarE
       }
       const bands = [2, 6, 14, 30, 60, 110];
       if (sceneVisible) bands.forEach((b, i) => root.current?.style.setProperty(`--b${i}`, ((data[b] ?? 0) / 255).toFixed(3)));
-      if (sceneVisible && !reduce && copy && slow >= 0 && now - warmFrom > 1500 && bass > slow * 1.1 && bass > 0.18 && now - last > 220) {
+      if (sceneVisible && !reduce && copy && slow >= 0 && now - warmFrom > 1500 && groove >= 1 && bass > slow * 1.1 && bass > 0.18 && now - last > 220) {
         last = now; copy.dataset['glitch'] = String(Math.floor(Math.random() * 3));
         window.setTimeout(() => { delete copy.dataset['glitch']; }, 120);
       }
