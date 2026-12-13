@@ -1,11 +1,13 @@
 /** Word-timed lyrics for the Market like a Mystic track (take 2, 1:13): [start s, end s, word]. */
 export const MLAM_LYRICS: ReadonlyArray<readonly [number, number, string]> = [
-  [7.90, 8.20, "market"],
-  [8.20, 8.40, "market"],
-  [8.40, 8.70, "market"],
-  [8.70, 9.00, "like"],
-  [9.00, 9.18, "a"],
-  [9.18, 9.58, "mystic"],
+  // Intro chant (a soft background vocal), timed to where each word starts in take 2.
+  [8.02, 8.62, "market"],
+  [8.65, 8.95, "like"],
+  [8.97, 9.22, "a"],
+  [9.24, 9.70, "mystic"],
+  [17.06, 17.70, "market"],
+  [17.82, 18.08, "market"],
+  [18.12, 18.50, "market"],
   [18.55, 18.98, "market"],
   [18.98, 19.26, "like"],
   [19.26, 19.40, "a"],

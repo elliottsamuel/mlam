@@ -149,7 +149,7 @@ export function MlamTrack({ textColor, background, font, designStarted, toolbarE
     const el = audio.current;
     // ?sync=-100 shows each word 100 ms earlier, ?sync=100 later: for tuning lyric timing by eye.
     const lyricNudge = (() => { try { const v = Number(new URLSearchParams(location.search).get('sync')); return Number.isFinite(v) ? Math.max(-500, Math.min(500, v)) / 1000 : 0; } catch { return 0; } })();
-    let prevBass = -1, kick = 0, kickRef = .02, frame = 0, avg = 0.2, slow = -1, warmFrom = 0, last = 0, level = 0, shown = -2, heartBeat = 0, lastHeartBeat = 0;
+    let latency = -1, prevBass = -1, kick = 0, kickRef = .02, frame = 0, avg = 0.2, slow = -1, warmFrom = 0, last = 0, level = 0, shown = -2, heartBeat = 0, lastHeartBeat = 0;
     let heartTimer = 0;
     let paintedAt = 0;
     let layoutPending = true;
@@ -201,13 +201,12 @@ export function MlamTrack({ textColor, background, font, designStarted, toolbarE
       if (now - paintedAt < 33) return;
       paintedAt = now;
       if (el) {
-        // The media clock can run ahead of the sound leaving Web Audio's output.
-        const stamp = graph.current?.ctx.getOutputTimestamp?.();
+        // The media clock runs ahead of the sound you hear by the output latency (speakers, Bluetooth).
+        // Use the browser's reported latency, smoothed, so the lyrics don't shift from one page load to the next.
         const ctx = graph.current?.ctx;
-        const delay = ctx && stamp?.contextTime && stamp.performanceTime
-          ? Math.max(0, ctx.currentTime - (stamp.contextTime + (performance.now() - stamp.performanceTime) / 1000))
-          : (ctx?.outputLatency ?? 0);
-        show(activeLyric(Math.max(0, el.currentTime - Math.min(.25, delay) - lyricNudge)));
+        const reported = Math.min(.3, Math.max(0, (ctx?.baseLatency ?? 0) + (ctx?.outputLatency ?? 0)));
+        latency = latency < 0 ? reported : latency * .95 + reported * .05;
+        show(activeLyric(Math.max(0, el.currentTime - latency - lyricNudge)));
       }
       if (sceneVisible && layoutPending) { place(); layoutPending = false; }
       analyser.getByteFrequencyData(data);
@@ -255,7 +254,7 @@ export function MlamTrack({ textColor, background, font, designStarted, toolbarE
     const el = audio.current; if (!el) return;
     if (!graph.current) {
       try {
-        const ctx = new AudioContext(); const analyser = ctx.createAnalyser(); analyser.fftSize = 512; analyser.smoothingTimeConstant = 0.6;
+        const ctx = new AudioContext(); const analyser = ctx.createAnalyser(); analyser.fftSize = 512; analyser.smoothingTimeConstant = 0.4;
         const gain = ctx.createGain();
         ctx.createMediaElementSource(el).connect(analyser); analyser.connect(gain); gain.connect(ctx.destination); graph.current = { ctx, analyser, gain };
       } catch { /* playback still works without visuals */ }

@@ -331,7 +331,7 @@ function MlamPage() {
         <div className="mlam-audience-who">
           <p className="mlam-audience-kicker">Market Like a Mystic is for</p>
           <ul className="mlam-audience-list"><li style={{'--i':'var(--a-i0)'} as CSSProperties}><span>creatives,</span></li><li style={{'--i':'var(--a-i1)'} as CSSProperties}><span>free thinkers,</span></li><li style={{'--i':'var(--a-i2)'} as CSSProperties}><span>and <em>visionaries,</em></span></li></ul>
-          <p className="mlam-audience-impact">who are ready to have a bigger impact.</p>
+          <p className="mlam-audience-impact">who are ready to<br />have a bigger impact.</p>
         </div>
         <p className="mlam-audience-promise">In 5 weeks, you’ll clarify your <em>Mystic Message</em> and learn a new approach to drawing <strong>valuable customers</strong> to <strong>your work</strong>.</p>
       </div></div>

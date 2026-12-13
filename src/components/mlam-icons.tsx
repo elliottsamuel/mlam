@@ -35,7 +35,7 @@ export function MlamIcons({ onJump }: { onJump: (index: number) => void }) {
       {controls(i)}
     </article>)}
     <article className="mlam-icon-frame mlam-remembered" data-person={5} inert aria-hidden="true">
-      <h2>What do <em>you</em> want to be remembered for?</h2>
+      <h2>What will <em>you</em> be remembered for?</h2>
     </article>
     <Dialog open={selected !== null} onOpenChange={open => { if (!open) setSelected(null); }}><DialogContent className="mlam-person-dialog" overlayClassName="mlam-dialog-overlay" onCloseAutoFocus={event => { event.preventDefault(); if (person) document.querySelector<HTMLButtonElement>(`button[aria-label="About ${person.name}"]`)?.focus({ preventScroll: true }); }}>
       {person && <><img src={person.image.url} alt={`Portrait of ${person.name}`} /><span className="mlam-person-eyebrow">{person.quality}</span><DialogTitle>{person.name}</DialogTitle><DialogDescription>{selected !== null ? BIOGRAPHIES[selected] : ''}</DialogDescription></>}
