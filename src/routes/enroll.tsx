@@ -15,8 +15,8 @@ import '@fontsource/caveat/400.css';
 import '@/mlam.css';
 import '@/join.css';
 
-// Stripe Payment Links. The group button uses an older payment link for now (Mystic is updating its price in Stripe).
-const CHECKOUT = { group: 'https://buy.stripe.com/28EaEX8T76vCcSf4MF7ok04', direct: 'https://buy.stripe.com/bJe00j6KZbPWbOb4MF7ok01' };
+// Stripe Payment Links: group program $5,000; Circle of 5 $10,000 (the link stops selling after 5 purchases).
+const CHECKOUT = { group: 'https://buy.stripe.com/eVq6oH8T79HO8BZ3IB7ok05', direct: 'https://buy.stripe.com/bJe00j6KZbPWbOb4MF7ok01' };
 const START = 'Starts January 11, 2027';
 
 const GROUP_INCLUDES = [
