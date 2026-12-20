@@ -99,6 +99,27 @@ function MlamCall({ formId, onMethod, panel = false }: { formId: 'mlam-enroll' |
 }
 
 // Where the free-lesson signup used to be: a call to sign up, leading to the enrollment page (which also keeps an email signup for people not ready yet).
+// Fixed header: brand on the left, Enroll on the right. The whole bar goes to the enroll page.
+// It slides away once the first "Ready to find your Mystic Message?" box comes into view.
+function MlamBar() {
+  const [hidden, setHidden] = useState(false);
+  useEffect(() => {
+    const target = document.querySelector('[data-section="mlam-join-1"]');
+    if (!target) return;
+    let frame = 0;
+    const update = () => { frame = 0; setHidden(target.getBoundingClientRect().top < window.innerHeight * .8); };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); cancelAnimationFrame(frame); };
+  }, []);
+  return <a className="mlam-bar" data-hidden={hidden || undefined} aria-hidden={hidden || undefined} tabIndex={hidden ? -1 : undefined} href={`${import.meta.env.BASE_URL}enroll/`} onClick={() => { if (!isTrackingOptedOut()) window.__lovableEvents?.track?.('project.mlam_enroll_click', { from: 'header-bar' }); }}>
+    <span className="mlam-bar-brand"><span className="mlam-bar-name">Market like a Mystic</span><span className="mlam-bar-from">from Midlife Mystic</span></span>
+    <span className="mlam-bar-cta">Enroll</span>
+  </a>;
+}
+
 function MlamJoin({ id }: { id: string }) {
   return <section className="mlam-section mlam-call mlam-join" aria-labelledby={`${id}-title`} data-section={id}><div className="mlam-call-inner">
     <h2 id={`${id}-title`}>Ready to find your <em>Mystic Message?</em></h2>
@@ -309,10 +330,13 @@ function MlamPage() {
   };
   return <main className="mlam-page" ref={page} style={{ '--doc-font':font, '--doc-size':size, '--doc-color':textColor, '--doc-bg':background } as CSSProperties}>
     <MlamIntro />
+    <MlamBar />
     <h1 className="sr-only">Market like a Mystic</h1>
     <section className="mlam-opening" ref={opening} aria-label="From the document to the heart"><div className="mlam-stage" ref={stage}>
       <div className="mlam-document mlam-studio" data-design-started={designStarted || undefined} style={{ '--doc-font':font, '--doc-size':size, '--doc-color':textColor, '--doc-bg':background, '--tools-opacity':designStarted ? 1 : .46 } as CSSProperties}>
-        <div className="mlam-app-menu"><span className="mlam-studio-mark">MLaM</span><span className="mlam-menu-from"><span className="mlam-menu-lower">based on</span> <Button variant="link" className="mlam-menu-method" onClick={() => openModal('method')}>The Mystic Method</Button></span></div>
+        {/* The old studio menu (MLaM · based on The Mystic Method) is replaced by the fixed MlamBar; this empty div keeps its space.
+        <div className="mlam-app-menu"><span className="mlam-studio-mark">MLaM</span><span className="mlam-menu-from"><span className="mlam-menu-lower">based on</span> <Button variant="link" className="mlam-menu-method" onClick={() => openModal('method')}>The Mystic Method</Button></span></div> */}
+        <div className="mlam-app-menu mlam-bar-space" aria-hidden="true" />
         <div className="mlam-toolbar" role="toolbar" aria-label="Studio tools" onPointerDownCapture={() => { setDesignStarted(true); setToolbarEngaged(true); }} onFocusCapture={() => { setDesignStarted(true); setToolbarEngaged(true); }}>
           <Popover open={fontMenuOpen} onOpenChange={setFontMenuOpen}><PopoverTrigger asChild><Button variant="ghost" className="mlam-tool mlam-tool-type" aria-label="Choose typeface"><img src={studioType} alt="" width={1024} height={1024} /><span className="mlam-tool-tag mlam-font-name" ref={fontTag}><span>{FONTS.find(f => f.value === font)?.name ?? 'Font'}</span></span></Button></PopoverTrigger><PopoverContent className="mlam-font-menu" align="start" sideOffset={12}><div role="group" aria-label="Typefaces">{FONTS.map(f => <Button variant="ghost" key={f.name} className="mlam-font-option" aria-pressed={font === f.value} onClick={() => { changeFont(f.value); setFontMenuOpen(false); }}><span style={{ fontFamily: f.value }}>Mystic</span><small>{f.name}</small>{font === f.value && <Check size={16} />}</Button>)}</div></PopoverContent></Popover>
           <label className="mlam-tool mlam-tool-size mlam-size-control"><span className="mlam-tool-glyph" aria-hidden="true" style={{ fontFamily: font }}>Aa</span><input aria-label="Font size" type="range" min={32} max={160} value={size} onChange={e => { stopSizeMotion(); setSize(Number(e.target.value)); }} /><output className="mlam-tool-tag">{size} pt</output></label>
