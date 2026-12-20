@@ -15,8 +15,8 @@ import '@fontsource/caveat/400.css';
 import '@/mlam.css';
 import '@/join.css';
 
-// Stripe Payment Links. The group link is still to come: until it's set, its button takes people to the email signup below.
-const CHECKOUT = { group: '', direct: 'https://buy.stripe.com/bJe00j6KZbPWbOb4MF7ok01' };
+// Stripe Payment Links. The group button uses an older payment link for now (Mystic is updating its price in Stripe).
+const CHECKOUT = { group: 'https://buy.stripe.com/28EaEX8T76vCcSf4MF7ok04', direct: 'https://buy.stripe.com/bJe00j6KZbPWbOb4MF7ok01' };
 const START = 'Starts January 11, 2027';
 
 const GROUP_INCLUDES = [
@@ -24,7 +24,11 @@ const GROUP_INCLUDES = [
   'Two guided hypnotherapy sessions with a licensed clinical hypnotherapist, with recordings that are yours for life.',
   'A live panel, handpicked by me, to react to your Mystic Message in Week 5.',
   'A community of peers going through the journey with you, and a safe space to ask for help along the way.',
-  '1 year of Mystic Method Membership, including replays of this and other programs I’ll host in 2027.',
+];
+const DIRECT_INCLUDES = [
+  'Everything in the group program.',
+  '5 weeks working privately with me to improve your marketing across the touchpoints that matter most to you, and that will do the most for what you want to accomplish.',
+  'A place in the Circle of Five: a high-level mastermind with the other members, just the five of you.',
 ];
 
 export const Route = createFileRoute('/enroll')({
@@ -85,9 +89,10 @@ function JoinPage() {
       <img className="join-direct-art" src={step5} alt="" width={303} height={1024} />
       <p className="mlam-kicker">For those who want more</p>
       <h2 id="join-direct-title">Work directly with me.<span className="mlam-signature">Only 5 spots.</span></h2>
-      <p>Join the group program and work with me directly throughout the 5 weeks.</p>
+      <p>For 5 weeks, I’ll work with you privately on the marketing in your business, alongside the group program and four other members.</p>
+      <ul className="join-list join-direct-list">{DIRECT_INCLUDES.map(item => <li key={item}><Check size={20} aria-hidden="true" /><span>{item}</span></li>)}</ul>
       <div className="join-direct-row"><p className="join-price">$10,000</p><Checkout href={CHECKOUT.direct}>Claim one of 5 spots</Checkout></div>
-      <p className="mlam-consent">Includes everything in the group program. Secure checkout with Stripe.</p>
+      <p className="mlam-consent">Secure checkout with Stripe.</p>
     </section>
 
     <JoinNotify />
