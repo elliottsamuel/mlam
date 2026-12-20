@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { createFileRoute } from '@tanstack/react-router';
 import { useServerFn } from '@tanstack/react-start';
 import { ArrowUpRight, Check } from 'lucide-react';
@@ -28,7 +28,7 @@ const GROUP_INCLUDES = [
 const DIRECT_INCLUDES = [
   'Everything in the group program.',
   '5 weeks working privately with me to improve your marketing across the touchpoints that matter most to you, and that will do the most for what you want to accomplish.',
-  'A place in the Circle of Five: a high-level mastermind with the other members, just the five of you.',
+  'A place in the Circle of 5: a high-level mastermind with the other members, just the 5 of you.',
 ];
 
 export const Route = createFileRoute('/enroll')({
@@ -52,6 +52,18 @@ function Checkout({ href, children }: { href: string; children: string }) {
 }
 
 function JoinPage() {
+  // The cutout beside the price drifts and swings as the card moves through the screen (--p runs from 1 below to -1 above).
+  const card = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = card.current;
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let frame = 0;
+    const update = () => { frame = 0; const r = el.getBoundingClientRect(); const p = ((r.top + r.height / 2) - window.innerHeight / 2) / (window.innerHeight / 2 + r.height / 2); el.style.setProperty('--p', Math.max(-1, Math.min(1, p)).toFixed(4)); };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', onScroll);
+    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); cancelAnimationFrame(frame); };
+  }, []);
   return <main className="mlam-page join-page">
     <section className="join-hero">
       <a className="join-logo" href={import.meta.env.BASE_URL} aria-label="Market like a Mystic home"><img src={glam} alt="Market like a Mystic" width={1152} height={768} /></a>
@@ -61,7 +73,7 @@ function JoinPage() {
     </section>
 
     <section className="join-offer" aria-labelledby="join-group-title">
-      <div className="join-card">
+      <div className="join-card" ref={card}>
         <img className="join-card-art" src={step4} alt="" width={303} height={1024} />
         <p className="join-card-label" id="join-group-title">The group program</p>
         <p className="join-price">$5,000</p>
@@ -119,8 +131,8 @@ function JoinNotify() {
       if (!isTrackingOptedOut()) window.__lovableEvents?.track?.('project.mlam_call_signup', { form_id: 'mlam-enroll-page', returning: result.returning });
     } catch { setState('idle'); setError('We couldn’t save your email. Please try again.'); }
   };
-  return <section className="mlam-call join-notify" id="join-notify" aria-labelledby="join-notify-title"><div className="mlam-call-inner">
-    <h2 id="join-notify-title">Not ready to decide?</h2>
+  return <section className="mlam-call join-notify" id="join-notify" aria-labelledby={state === 'sent' || state === 'no-email' ? undefined : 'join-notify-title'} aria-label={state === 'sent' || state === 'no-email' ? 'Signed up' : undefined}><div className="mlam-call-inner">
+    {state !== 'sent' && state !== 'no-email' && <h2 id="join-notify-title">Not ready to decide?</h2>}
     {state === 'sent' || state === 'no-email'
       ? <div className="mlam-feedback" role="status"><p><Check size={20} />You’re in.</p><p>{state === 'sent' ? 'Check your inbox for the first step, and watch for your info call invite.' : 'Your email is saved, but your confirmation couldn’t be sent.'}</p></div>
       : <>

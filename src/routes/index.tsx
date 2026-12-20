@@ -99,25 +99,36 @@ function MlamCall({ formId, onMethod, panel = false }: { formId: 'mlam-enroll' |
 }
 
 // Where the free-lesson signup used to be: a call to sign up, leading to the enrollment page (which also keeps an email signup for people not ready yet).
-// Fixed header: brand on the left, Enroll on the right. The whole bar goes to the enroll page.
-// It slides away once the first "Ready to find your Mystic Message?" box comes into view.
+// Fixed header: brand on the left, Enroll on the right; tapping the bar goes to the enroll page.
+// Once the song is playing and the big player has scrolled away, the mini player (MlamTrack) takes over the left side.
+// The bar slides away at the first "Ready to find your Mystic Message?" box, unless the song is playing.
 function MlamBar() {
-  const [hidden, setHidden] = useState(false);
+  const [pastJoin, setPastJoin] = useState(false);
+  const [player, setPlayer] = useState<{ show: boolean; playing: boolean }>({ show: false, playing: false });
   useEffect(() => {
+    const initial = (window as unknown as { __mlamPlayer?: { show: boolean; playing: boolean } }).__mlamPlayer;
+    if (initial) setPlayer(initial);
+    const onPlayer = (event: Event) => setPlayer((event as CustomEvent<{ show: boolean; playing: boolean }>).detail);
+    window.addEventListener('mlam-player', onPlayer);
     const target = document.querySelector('[data-section="mlam-join-1"]');
-    if (!target) return;
     let frame = 0;
-    const update = () => { frame = 0; setHidden(target.getBoundingClientRect().top < window.innerHeight * .8); };
+    const update = () => { frame = 0; if (target) setPastJoin(target.getBoundingClientRect().top < window.innerHeight * .8); };
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
     update();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
-    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); cancelAnimationFrame(frame); };
+    return () => { window.removeEventListener('mlam-player', onPlayer); window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); cancelAnimationFrame(frame); };
   }, []);
-  return <a className="mlam-bar" data-hidden={hidden || undefined} aria-hidden={hidden || undefined} tabIndex={hidden ? -1 : undefined} href={`${import.meta.env.BASE_URL}enroll/`} onClick={() => { if (!isTrackingOptedOut()) window.__lovableEvents?.track?.('project.mlam_enroll_click', { from: 'header-bar' }); }}>
-    <span className="mlam-bar-brand"><span className="mlam-bar-name">Market like a Mystic</span><span className="mlam-bar-from">from Midlife Mystic</span></span>
-    <span className="mlam-bar-cta">Enroll</span>
-  </a>;
+  const hidden = pastJoin && !(player.show && player.playing);
+  const href = `${import.meta.env.BASE_URL}enroll/`;
+  const track = (from: string) => { if (!isTrackingOptedOut()) window.__lovableEvents?.track?.('project.mlam_enroll_click', { from }); };
+  return <header className="mlam-bar" data-hidden={hidden || undefined} data-player={player.show || undefined} aria-hidden={hidden || undefined} inert={hidden} onClick={event => { if (!(event.target as Element).closest('a,button,input')) { track('header-bar'); window.location.href = href; } }}>
+    <div className="mlam-bar-left">
+      <a className="mlam-bar-brand" href={href} tabIndex={player.show ? -1 : undefined} aria-hidden={player.show || undefined} onClick={() => track('header-brand')}><span className="mlam-bar-name">Market like a Mystic</span><span className="mlam-bar-from">from Midlife Mystic</span></a>
+      <div className="mlam-bar-player" />
+    </div>
+    <a className="mlam-bar-cta" href={href} onClick={() => track('header-enroll')}>Enroll</a>
+  </header>;
 }
 
 function MlamJoin({ id }: { id: string }) {

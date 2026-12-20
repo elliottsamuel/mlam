@@ -120,14 +120,16 @@ export function MlamTrack({ textColor, background, font, designStarted, toolbarE
   useEffect(() => {
     let frame = 0;
     let idle = 0;
+    let settle = 0;
     const measure = () => { const embed = root.current?.querySelector('.mlam-track-embed'); setMini(window.scrollY > 0 && !!embed && Number(getComputedStyle(embed).opacity) < 0.04); };
     const onScroll = () => {
       setScrolling(true); window.clearTimeout(idle);
       idle = window.setTimeout(() => setScrolling(false), MLAM_PLAYER_IDLE_MS);
+      window.clearTimeout(settle); settle = window.setTimeout(measure, 450);
       cancelAnimationFrame(frame); frame = requestAnimationFrame(() => { frame = requestAnimationFrame(measure); });
     };
     measure(); window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', measure);
-    return () => { cancelAnimationFrame(frame); window.clearTimeout(idle); window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', measure); };
+    return () => { cancelAnimationFrame(frame); window.clearTimeout(idle); window.clearTimeout(settle); window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', measure); };
   }, []);
 
   useEffect(() => {
@@ -245,6 +247,7 @@ export function MlamTrack({ textColor, background, font, designStarted, toolbarE
         }
       }
       const bands = [2, 6, 14, 30, 60, 110];
+      bands.forEach((b, i) => miniRoot.current?.style.setProperty(`--b${i}`, ((data[b] ?? 0) / 255).toFixed(3)));
       if (sceneVisible) bands.forEach((b, i) => root.current?.style.setProperty(`--b${i}`, ((data[b] ?? 0) / 255).toFixed(3)));
       if (sceneVisible && !reduce && copy && slow >= 0 && now - warmFrom > 1500 && groove >= 1 && bass > slow * 1.1 && bass > 0.18 && now - last > 220) {
         last = now; copy.dataset['glitch'] = String(Math.floor(Math.random() * 3));
@@ -272,11 +275,18 @@ export function MlamTrack({ textColor, background, font, designStarted, toolbarE
   };
   const seek = (v: number) => { if (audio.current) audio.current.currentTime = v; };
   const state = playing ? 'Pause' : 'Play';
-  const miniVisible = !slideshowActive && mini && started && (playing || scrolling || interacting);
-  const miniPlayer = <div ref={miniRoot} className="mlam-track-mini" data-visible={miniVisible} aria-hidden={!miniVisible} inert={!miniVisible} onPointerEnter={event => { if (event.pointerType === 'mouse') setInteracting(true); }} onPointerLeave={() => setInteracting(false)} onFocusCapture={event => { if (event.target.matches(':focus-visible')) setInteracting(true); }} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setInteracting(false); }} onClick={event => { if (!(event.target as Element).closest('button')) window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }); }} style={{ '--doc-font': font, '--doc-bg': background, '--doc-color': textColor } as CSSProperties}>
+  // The mini player lives in the header bar (MlamBar): it takes over the bar's left side once the song has started and the big player has scrolled away.
+  const miniVisible = !slideshowActive && mini && started;
+  useEffect(() => {
+    const detail = { show: miniVisible, playing };
+    (window as unknown as { __mlamPlayer?: typeof detail }).__mlamPlayer = detail;
+    window.dispatchEvent(new CustomEvent('mlam-player', { detail }));
+  }, [miniVisible, playing]);
+  const miniPlayer = <div ref={miniRoot} className="mlam-track-mini" data-visible={miniVisible} aria-hidden={!miniVisible} inert={!miniVisible} onPointerEnter={event => { if (event.pointerType === 'mouse') setInteracting(true); }} onPointerLeave={() => setInteracting(false)} onFocusCapture={event => { if (event.target.matches(':focus-visible')) setInteracting(true); }} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setInteracting(false); }} style={{ '--doc-font': font, '--doc-bg': background, '--doc-color': textColor } as CSSProperties}>
     <Button type="button" variant="ghost" className="mlam-track-mini-play" onClick={toggle} aria-label={`${state} Market like a Mystic`}>{playing ? <Pause size={18} /> : <Play size={18} />}</Button>
-    <div className="mlam-track-bars" aria-hidden="true">{[0,1,2,3,4,5].map(i => <i key={i} style={{ transform: `scaleY(calc(.12 + var(--beat, 0) * .88))` }} />)}</div>
-    <Button variant="ghost" className="mlam-track-mini-title" onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })} aria-label="Return to the top">MLaM<small>{fmt(time)} / {fmt(duration)}</small></Button>
+    <div className="mlam-track-bars" aria-hidden="true">{[0,1,2,3,4,5].map(i => <i key={i} style={{ transform: `scaleY(calc(.12 + var(--b${i}, var(--beat, 0)) * .88))` }} />)}</div>
+    <Button variant="ghost" className="mlam-track-mini-title" onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })} aria-label="Return to the top">Market like a Mystic<small>{playing ? 'Now playing' : 'Paused'} · {fmt(time)} / {fmt(duration)}</small></Button>
+    <span className="mlam-track-mini-progress" aria-hidden="true" style={{ '--progress': duration ? Math.min(1, time / duration) : 0 } as CSSProperties} />
   </div>;
 
   return <div ref={root} className="mlam-track" data-mini={mini} data-playing={playing} data-started={started} style={{ '--player-opacity': designStarted || playerEngaged ? 1 : .46 } as CSSProperties}>
@@ -291,6 +301,6 @@ export function MlamTrack({ textColor, background, font, designStarted, toolbarE
     </div>
     <p className="mlam-track-hint mlam-design-hint" data-show={designHintReady && !mini && !toolbarEngaged} aria-hidden="true">Design your experience</p>
     <p className="mlam-track-hint mlam-play-hint" data-show={playHintReady && !started} aria-hidden="true">Tap play<ArrowDown size={16} /></p>
-    {mounted && createPortal(miniPlayer, document.body)}
+    {mounted && createPortal(miniPlayer, document.querySelector('.mlam-bar-player') ?? document.body)}
   </div>;
 }
