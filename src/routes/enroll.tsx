@@ -52,7 +52,7 @@ function Checkout({ href, children }: { href: string; children: string }) {
 }
 
 function JoinPage() {
-  // The cutout beside the price drifts and swings as the card moves through the screen (--p runs from 1 below to -1 above).
+  // The cutout beside the price drifts a little slower than the page (parallax) (--p runs from 1 below to -1 above).
   const card = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = card.current;

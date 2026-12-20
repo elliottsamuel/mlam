@@ -1,5 +1,10 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Pause, Play, ArrowDown } from 'lucide-react';
+
+// Play and pause icons stacked, crossfading (never an abrupt swap).
+function PlayPause({ playing, size }: { playing: boolean; size: number }) {
+  return <span className="mlam-pp" data-playing={playing || undefined} aria-hidden="true"><Play size={size} className="mlam-pp-play" /><Pause size={size} className="mlam-pp-pause" /></span>;
+}
 import { createPortal } from 'react-dom';
 import { Button } from '@/components/ui/button';
 import { fitLyric, touchesLyric } from '@/lib/mlam-lyric-layout';
@@ -283,16 +288,16 @@ export function MlamTrack({ textColor, background, font, designStarted, toolbarE
     window.dispatchEvent(new CustomEvent('mlam-player', { detail }));
   }, [miniVisible, playing]);
   const miniPlayer = <div ref={miniRoot} className="mlam-track-mini" data-visible={miniVisible} aria-hidden={!miniVisible} inert={!miniVisible} onPointerEnter={event => { if (event.pointerType === 'mouse') setInteracting(true); }} onPointerLeave={() => setInteracting(false)} onFocusCapture={event => { if (event.target.matches(':focus-visible')) setInteracting(true); }} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setInteracting(false); }} style={{ '--doc-font': font, '--doc-bg': background, '--doc-color': textColor } as CSSProperties}>
-    <Button type="button" variant="ghost" className="mlam-track-mini-play" onClick={toggle} aria-label={`${state} Market like a Mystic`}>{playing ? <Pause size={18} /> : <Play size={18} />}</Button>
+    <Button type="button" variant="ghost" className="mlam-track-mini-play" onClick={toggle} aria-label={`${state} Market like a Mystic`}><PlayPause playing={playing} size={18} /></Button>
     <div className="mlam-track-bars" aria-hidden="true">{[0,1,2,3,4,5].map(i => <i key={i} style={{ transform: `scaleY(calc(.12 + var(--b${i}, var(--beat, 0)) * .88))` }} />)}</div>
-    <Button variant="ghost" className="mlam-track-mini-title" onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })} aria-label="Return to the top">Market like a Mystic<small>{playing ? 'Now playing' : 'Paused'} · {fmt(time)} / {fmt(duration)}</small></Button>
+    <Button variant="ghost" className="mlam-track-mini-title" onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })} aria-label="Return to the top">Market like a Mystic<small>{fmt(time)} / {fmt(duration)} · <span className="mlam-swap"><span data-on={playing || undefined}>Now playing</span><span data-on={!playing || undefined}>Paused</span></span></small></Button>
     <span className="mlam-track-mini-progress" aria-hidden="true" style={{ '--progress': duration ? Math.min(1, time / duration) : 0 } as CSSProperties} />
   </div>;
 
   return <div ref={root} className="mlam-track" data-mini={mini} data-playing={playing} data-started={started} style={{ '--player-opacity': designStarted || playerEngaged ? 1 : .46 } as CSSProperties}>
     <audio ref={audio} loop src={trackUrl} preload="auto" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onTimeUpdate={e => setTime(e.currentTarget.currentTime)} onLoadedMetadata={e => setDuration(e.currentTarget.duration || 60)} />
     <div className="mlam-track-embed" aria-hidden={mini} inert={mini} onPointerDownCapture={() => setPlayerEngaged(true)} onFocusCapture={() => setPlayerEngaged(true)}>
-      <Button type="button" variant="ghost" className="mlam-track-play" onClick={toggle} aria-label={`${state} Market like a Mystic`}>{playing ? <Pause size={14} /> : <Play size={14} />}<span className="mlam-track-play-label">{started ? state : 'Press'}</span></Button>
+      <Button type="button" variant="ghost" className="mlam-track-play" onClick={toggle} aria-label={`${state} Market like a Mystic`}><PlayPause playing={playing} size={14} /><span className="mlam-track-play-label mlam-swap"><span data-on={!started || undefined}>Press</span><span data-on={(started && !playing) || undefined}>Play</span><span data-on={(started && playing) || undefined}>Pause</span></span></Button>
       <div className="mlam-track-body">
         
         <div className="mlam-track-meta"><span>MLaM—Side A</span><input aria-label="Seek" type="range" min={0} max={duration} step={0.1} value={time} onChange={e => seek(Number(e.target.value))} /><span>{fmt(time)} / {fmt(duration)}</span></div>

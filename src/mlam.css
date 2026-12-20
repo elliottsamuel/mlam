@@ -1048,3 +1048,17 @@ html:has(.mlam-page), body:has(.mlam-page) { background:var(--mlam-night); }
 .mlam-studio .mlam-toolbar { top:70px; }
 @media(max-width:700px) { .mlam-studio .mlam-toolbar { top:70px; } }
 @media(max-width:700px) { .mlam-bar .mlam-track-mini-title small { display:block!important; } }
+
+/* Crossfades: play/pause icons and swapped words */
+.mlam-pp { display:inline-grid; place-items:center; flex:none; }
+.mlam-pp > svg { grid-area:1/1; transition:opacity 260ms ease,transform 320ms cubic-bezier(.45,0,.55,1); }
+.mlam-pp .mlam-pp-pause { opacity:0; transform:scale(.6) rotate(-30deg); }
+.mlam-pp[data-playing] .mlam-pp-play { opacity:0; transform:scale(.6) rotate(30deg); }
+.mlam-pp[data-playing] .mlam-pp-pause { opacity:1; transform:none; }
+.mlam-swap { display:inline-grid; justify-items:start; }
+.mlam-swap > span { grid-area:1/1; opacity:0; transition:opacity 300ms ease; white-space:nowrap; }
+.mlam-swap > span[data-on] { opacity:1; }
+.mlam-track-play-label.mlam-swap { justify-items:center; }
+@media (prefers-reduced-motion:reduce) { .mlam-pp > svg { transform:none!important; } }
+/* Enroll in the player bar: a solid drop shadow in the player's color */
+.mlam-bar[data-player] .mlam-bar-cta { box-shadow:3px 3px 0 var(--doc-color,var(--mlam-ink)); transition:filter 200ms,box-shadow 520ms cubic-bezier(.45,0,.55,1); }
