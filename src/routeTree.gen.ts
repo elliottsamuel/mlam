@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as EnrollRouteImport } from './routes/enroll'
 import { Route as GroupRouteImport } from './routes/group'
 import { Route as PrivateRouteImport } from './routes/private'
 import { Route as ApiPublicKitSyncRouteImport } from './routes/api/public/kit-sync'
@@ -19,6 +20,11 @@ import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/l
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnrollRoute = EnrollRouteImport.update({
+  id: '/enroll',
+  path: '/enroll',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GroupRoute = GroupRouteImport.update({
@@ -51,6 +57,7 @@ const LovableEmailTransactionalPreviewRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/enroll': typeof EnrollRoute
   '/group': typeof GroupRoute
   '/private': typeof PrivateRoute
   '/api/public/kit-sync': typeof ApiPublicKitSyncRoute
@@ -59,6 +66,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/enroll': typeof EnrollRoute
   '/group': typeof GroupRoute
   '/private': typeof PrivateRoute
   '/api/public/kit-sync': typeof ApiPublicKitSyncRoute
@@ -68,6 +76,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/enroll': typeof EnrollRoute
   '/group': typeof GroupRoute
   '/private': typeof PrivateRoute
   '/api/public/kit-sync': typeof ApiPublicKitSyncRoute
@@ -78,6 +87,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/enroll'
     | '/group'
     | '/private'
     | '/api/public/kit-sync'
@@ -86,6 +96,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/enroll'
     | '/group'
     | '/private'
     | '/api/public/kit-sync'
@@ -94,6 +105,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/enroll'
     | '/group'
     | '/private'
     | '/api/public/kit-sync'
@@ -103,6 +115,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  EnrollRoute: typeof EnrollRoute
   GroupRoute: typeof GroupRoute
   PrivateRoute: typeof PrivateRoute
   ApiPublicKitSyncRoute: typeof ApiPublicKitSyncRoute
@@ -117,6 +130,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/enroll': {
+      id: '/enroll'
+      path: '/enroll'
+      fullPath: '/enroll'
+      preLoaderRoute: typeof EnrollRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/group': {
@@ -159,6 +179,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  EnrollRoute: EnrollRoute,
   GroupRoute: GroupRoute,
   PrivateRoute: PrivateRoute,
   ApiPublicKitSyncRoute: ApiPublicKitSyncRoute,

@@ -1,0 +1,79 @@
+/* /enroll: the sign-up page. Simple and minimal, in the homepage's language: Georgia headlines, the pink Caveat signature,
+   blush paper, turquoise and violet fields, and the watercolor step art used as quiet accents. */
+.join-page { background:var(--mlam-blush); color:var(--mlam-ink); overflow-x:clip; }
+.join-page h1, .join-page h2 { font-family:Georgia,serif; font-weight:400; text-wrap:balance; }
+.join-page .mlam-signature { display:block; margin-top:.15em; line-height:1.05; }
+
+.join-hero { max-width:900px; margin:0 auto; padding:56px 24px 40px; text-align:center; }
+.join-logo { display:block; width:min(260px,62vw); margin:0 auto 40px; }
+.join-logo img { width:100%; height:auto; border-radius:10px; box-shadow:var(--mlam-shadow); }
+.join-hero .mlam-kicker { color:var(--mlam-violet); margin-bottom:18px; letter-spacing:.06em; }
+.join-hero h1 { font-size:clamp(40px,6.4vw,68px); line-height:1.04; margin:0 0 28px; }
+.join-hero h1 .mlam-signature { font-size:.78em; }
+.join-lead { font:clamp(20px,2.4vw,25px)/1.5 Georgia,serif; max-width:720px; margin:0 auto; }
+.join-lead em { color:var(--mlam-violet); }
+
+.join-offer { padding:30px 24px 90px; }
+.join-card { position:relative; max-width:620px; margin:0 auto; background:var(--mlam-paper); border-radius:14px; box-shadow:var(--mlam-shadow); padding:48px 44px 40px; text-align:center; }
+.join-card-art { position:absolute; top:-34px; right:-22px; width:68px; height:auto; transform:rotate(9deg); filter:drop-shadow(0 8px 10px oklch(.18 0 0 / .15)); pointer-events:none; }
+.join-card-label { font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--brand-pink); margin:0 0 6px; }
+.join-price { font:clamp(64px,10vw,96px)/1 Georgia,serif; letter-spacing:-.02em; margin:0; }
+.join-price-note { color:var(--mlam-muted); font-size:15px; margin:12px 0 30px; }
+.join-limited { display:grid; gap:8px; background:var(--mlam-blush); border:1px solid color-mix(in oklch, var(--brand-pink) 35%, transparent); border-radius:10px; padding:20px 22px; margin:0 0 30px; text-align:left; }
+.join-limited strong { font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:var(--mlam-violet); }
+.join-limited span { font:18px/1.5 Georgia,serif; }
+.join-list { list-style:none; padding:0; margin:0 0 32px; text-align:left; }
+.join-list li { display:flex; gap:14px; align-items:flex-start; border-top:1px solid var(--mlam-line); padding:16px 0; font-size:17px; line-height:1.5; }
+.join-list li svg { flex:none; margin-top:3px; color:var(--brand-pink); }
+.join-cta { width:100%; justify-content:center; font-size:17px; font-weight:600; }
+
+.join-proof { position:relative; background:var(--mlam-turquoise); padding:90px max(24px,calc((100% - 900px)/2)); text-align:center; }
+.join-proof h2 { font-size:clamp(30px,4.4vw,46px); line-height:1.15; max-width:820px; margin:0 auto 50px; }
+.join-proof-art { position:absolute; left:max(10px,calc((100% - 1060px)/2)); top:-40px; width:60px; height:auto; transform:rotate(-8deg); }
+.join-stats { list-style:none; padding:0; margin:0 auto 56px; display:grid; grid-template-columns:repeat(3,1fr); gap:30px; max-width:860px; }
+.join-stats strong { display:block; font:clamp(38px,5vw,54px)/1 Georgia,serif; margin-bottom:10px; }
+.join-stats span { display:block; font-size:15px; line-height:1.45; max-width:220px; margin:0 auto; }
+.join-person { display:flex; gap:28px; align-items:center; max-width:720px; margin:0 auto; text-align:left; }
+.join-person img { flex:none; width:120px; height:120px; border-radius:50%; object-fit:cover; object-position:center 30%; }
+.join-person p { font:20px/1.55 Georgia,serif; margin:0; }
+.join-sign { display:block; font-family:'Caveat',cursive; font-size:30px; color:var(--mlam-violet); margin-top:10px; }
+
+.join-direct { position:relative; background:var(--mlam-violet); color:var(--mlam-paper); padding:90px max(24px,calc((100% - 760px)/2)); text-align:center; }
+.join-direct .mlam-kicker { color:var(--brand-yellow); letter-spacing:.06em; }
+.join-direct h2 { font-size:clamp(36px,5vw,54px); line-height:1.08; margin:0 0 22px; }
+.join-direct h2 .mlam-signature { color:var(--brand-yellow); font-size:.9em; }
+.join-direct > p:not(.mlam-kicker):not(.mlam-consent) { font:21px/1.5 Georgia,serif; margin:0 auto 34px; max-width:560px; }
+.join-direct-art { position:absolute; right:max(14px,calc((100% - 1000px)/2)); bottom:-36px; width:62px; height:auto; transform:rotate(10deg); z-index:1; }
+.join-direct-row { display:flex; align-items:center; justify-content:center; gap:28px; flex-wrap:wrap; }
+.join-direct .join-price { font-size:clamp(52px,7vw,72px); }
+.join-direct .join-cta { width:auto; min-width:260px; }
+.join-direct .mlam-consent { color:oklch(1 0 0 / .72); }
+
+.join-notify { padding:90px 24px; }
+.join-notify h2 { font-size:clamp(32px,4.4vw,44px); margin:0 0 14px; }
+.join-notify .mlam-call-inner > p { font-size:18px; margin:0 0 14px; }
+.join-promises { list-style:none; padding:0; margin:0 0 30px; display:grid; gap:14px; }
+.join-promises li { display:flex; gap:14px; align-items:flex-start; font:19px/1.5 Georgia,serif; }
+.join-promises span { flex:none; display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:var(--brand-pink); color:var(--mlam-paper); font:700 14px/1 'DM Sans',sans-serif; margin-top:1px; }
+
+.join-footer { display:flex; gap:22px; flex-wrap:wrap; align-items:center; }
+.join-footer a { color:inherit; }
+
+@media (max-width:700px) {
+  .join-hero { padding:36px 22px 28px; }
+  .join-logo { margin-bottom:30px; }
+  .join-offer { padding:24px 16px 70px; }
+  .join-card { padding:36px 22px 30px; }
+  .join-card-art { width:52px; top:-28px; right:-4px; }
+  .join-limited span { font-size:17px; }
+  .join-list li { font-size:16px; }
+  .join-proof, .join-direct, .join-notify { padding-top:70px; padding-bottom:70px; }
+  .join-proof-art, .join-direct-art { display:none; }   /* no room beside the copy on a phone */
+  .join-stats { grid-template-columns:1fr; gap:26px; margin-bottom:44px; }
+  .join-person { flex-direction:column; text-align:center; gap:18px; }
+  .join-person p { font-size:18px; }
+  .join-direct-row { flex-direction:column; gap:20px; }
+  .join-direct .join-cta { width:100%; }
+  .join-promises li { font-size:17px; }
+  .join-notify .mlam-form-row { flex-direction:column; }
+}

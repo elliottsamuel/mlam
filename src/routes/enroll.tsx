@@ -1,0 +1,132 @@
+import { useRef, useState, type FormEvent } from 'react';
+import { createFileRoute } from '@tanstack/react-router';
+import { useServerFn } from '@tanstack/react-start';
+import { ArrowUpRight, Check } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { submitMlamSignup } from '@/lib/mlam-signup.functions';
+import { liveEmailSchema } from '@/lib/live';
+import { isTrackingOptedOut, visitSource } from '@/lib/track';
+import glam from '@/assets/mlam/market-like-a-mystic.jpg';
+import step1 from '@/assets/mlam/step-1.jpg';
+import step4 from '@/assets/mlam/step-4.jpg';
+import step5 from '@/assets/mlam/step-5.jpg';
+import portrait from '@/assets/mystic-portrait.jpeg.asset.json';
+import '@fontsource/caveat/400.css';
+import '@/mlam.css';
+import '@/join.css';
+
+// Stripe Payment Links. The group link is still to come: until it's set, its button takes people to the email signup below.
+const CHECKOUT = { group: '', direct: 'https://buy.stripe.com/bJe00j6KZbPWbOb4MF7ok01' };
+const START = 'Starts January 11, 2027';
+
+const GROUP_INCLUDES = [
+  'Weekly live interactive workshops with me, with times offered for different time zones.',
+  'Two guided hypnotherapy sessions with a licensed clinical hypnotherapist, with recordings that are yours for life.',
+  'A live panel, handpicked by me, to react to your Mystic Message in Week 5.',
+  'A community of peers going through the journey with you, and a safe space to ask for help along the way.',
+  '1 year of Mystic Method Membership, including replays of this and other programs I’ll host in 2027.',
+];
+
+export const Route = createFileRoute('/enroll')({
+  head: () => ({
+    meta: [
+      { title: 'Enroll · Market like a Mystic' },
+      { name: 'description', content: 'Leave 5 weeks with your marketing plan for 2027. Market like a Mystic starts January 11, 2027. Enrollment is limited.' },
+      { property: 'og:title', content: 'Enroll · Market like a Mystic' },
+      { property: 'og:description', content: 'Leave 5 weeks with your marketing plan for 2027. Enrollment is limited.' },
+      { property: 'og:image', content: 'https://marketlikeamystic.com/market-like-a-mystic.jpg' },
+      { property: 'og:type', content: 'website' },
+      { name: 'twitter:card', content: 'summary_large_image' },
+    ],
+  }),
+  component: JoinPage,
+});
+
+function Checkout({ href, children }: { href: string; children: string }) {
+  if (!href) return <Button asChild className="mlam-cta join-cta"><a href="#join-notify">{children}<ArrowUpRight size={18} /></a></Button>;
+  return <Button asChild className="mlam-cta join-cta"><a href={href} target="_blank" rel="noopener noreferrer">{children}<ArrowUpRight size={18} /></a></Button>;
+}
+
+function JoinPage() {
+  return <main className="mlam-page join-page">
+    <section className="join-hero">
+      <a className="join-logo" href={import.meta.env.BASE_URL} aria-label="Market like a Mystic home"><img src={glam} alt="Market like a Mystic" width={1152} height={768} /></a>
+      <p className="mlam-kicker">5 weeks · {START}</p>
+      <h1>Leave with your marketing plan for 2027.<span className="mlam-signature">Then grow as big as you can imagine.</span></h1>
+      <p className="join-lead">Over 5 weeks, you’ll find your <em>Mystic Message</em>—your story, your value and your personality—and turn it into a practical marketing plan you’ll put to work all year. How far it takes you is up to your imagination.</p>
+    </section>
+
+    <section className="join-offer" aria-labelledby="join-group-title">
+      <div className="join-card">
+        <img className="join-card-art" src={step4} alt="" width={303} height={1024} />
+        <p className="join-card-label" id="join-group-title">The group program</p>
+        <p className="join-price">$5,000</p>
+        <p className="join-price-note">5 weeks · {START}</p>
+        <div className="join-limited"><strong>Enrollment is limited</strong><span>I’m keeping the group small on purpose. My goal is for everyone who joins to get far more out of these 5 weeks than they put in.</span></div>
+        <ul className="join-list">{GROUP_INCLUDES.map(item => <li key={item}><Check size={20} aria-hidden="true" /><span>{item}</span></li>)}</ul>
+        <Checkout href={CHECKOUT.group}>Enroll in the group program</Checkout>
+        <p className="mlam-consent">Secure checkout with Stripe.</p>
+      </div>
+    </section>
+
+    <section className="join-proof" aria-labelledby="join-proof-title">
+      <img className="join-proof-art" src={step1} alt="" width={303} height={1024} />
+      <p className="mlam-kicker">Where it comes from</p>
+      <h2 id="join-proof-title">Everything you’ll learn comes from 25 years of doing this work at the highest level.</h2>
+      <ul className="join-stats">
+        <li><strong>25 years</strong><span>creating for the world’s biggest brands</span></li>
+        <li><strong>$1 billion</strong><span>acquisition of an early-stage startup I helped build</span></li>
+        <li><strong>100+</strong><span>patents as a named inventor</span></li>
+      </ul>
+      <div className="join-person"><img src={portrait.url} alt="Mystic smiling outdoors" width={443} height={614} loading="lazy" /><p>I’ve led creative work at the world’s biggest companies, designed at Tesla and taught at Stanford. The 5-step process at the heart of this program is how I’ve done that work, made simple enough to use on your own business.<span className="join-sign">–Mystic</span></p></div>
+    </section>
+
+    <section className="join-direct" aria-labelledby="join-direct-title">
+      <img className="join-direct-art" src={step5} alt="" width={303} height={1024} />
+      <p className="mlam-kicker">For those who want more</p>
+      <h2 id="join-direct-title">Work directly with me.<span className="mlam-signature">Only 5 spots.</span></h2>
+      <p>Join the group program and work with me directly throughout the 5 weeks.</p>
+      <div className="join-direct-row"><p className="join-price">$10,000</p><Checkout href={CHECKOUT.direct}>Claim one of 5 spots</Checkout></div>
+      <p className="mlam-consent">Includes everything in the group program. Secure checkout with Stripe.</p>
+    </section>
+
+    <JoinNotify />
+
+    <footer className="mlam-footer join-footer"><a href={import.meta.env.BASE_URL}>Market like a Mystic</a><a className="mlam-footer-method" href="https://mysticmethod.com" target="_blank" rel="noopener noreferrer">The Mystic Method</a><span>{START}</span></footer>
+  </main>;
+}
+
+function JoinNotify() {
+  const send = useServerFn(submitMlamSignup);
+  const [email, setEmail] = useState('');
+  const [state, setState] = useState<'idle' | 'saving' | 'sent' | 'no-email'>('idle');
+  const [error, setError] = useState('');
+  const engaged = useRef(false);
+  const engage = () => { if (engaged.current || isTrackingOptedOut()) return; engaged.current = true; window.__lovableEvents?.track?.('project.mlam_form_engaged', { form_id: 'mlam-enroll-page' }); };
+  const submit = async (event: FormEvent) => {
+    event.preventDefault(); if (state === 'saving') return;
+    const parsed = liveEmailSchema.safeParse(email);
+    if (!parsed.success) { setError('Please enter a valid email address.'); return; }
+    setState('saving'); setError('');
+    try {
+      const result = await send({ data: { email: parsed.data, formId: 'mlam-enroll-page', source: visitSource() ?? 'mlam-enroll' } });
+      setState(result.sent ? 'sent' : 'no-email');
+      if (!isTrackingOptedOut()) window.__lovableEvents?.track?.('project.mlam_call_signup', { form_id: 'mlam-enroll-page', returning: result.returning });
+    } catch { setState('idle'); setError('We couldn’t save your email. Please try again.'); }
+  };
+  return <section className="mlam-call join-notify" id="join-notify" aria-labelledby="join-notify-title"><div className="mlam-call-inner">
+    <h2 id="join-notify-title">Not ready to decide?</h2>
+    {state === 'sent' || state === 'no-email'
+      ? <div className="mlam-feedback" role="status"><p><Check size={20} />You’re in.</p><p>{state === 'sent' ? 'Check your inbox for the first step, and watch for your info call invite.' : 'Your email is saved, but your confirmation couldn’t be sent.'}</p></div>
+      : <>
+        <p>Leave your email and I’ll:</p>
+        <ul className="join-promises"><li><span>1</span>Invite you to the next info call, where I’ll teach some of the material so you can get a real feel for the program.</li><li><span>2</span>Email you the first step of The Mystic Method, free.</li></ul>
+        <form className="mlam-form" onSubmit={submit} noValidate onFocus={engage}>
+          <label htmlFor="join-email">Your email address</label>
+          <div className="mlam-form-row"><input id="join-email" type="email" autoComplete="email" required maxLength={255} placeholder="you@example.com" value={email} onChange={e => { setEmail(e.target.value); setError(''); }} disabled={state === 'saving'} aria-invalid={Boolean(error)} /><Button className="mlam-cta" type="submit" disabled={state === 'saving'}>{state === 'saving' ? 'Saving…' : 'Count me in'}<ArrowUpRight size={18} /></Button></div>
+          {error && <p role="alert">{error}</p>}
+          <p className="mlam-consent">Get the info call invite, the first step of The Mystic Method, and updates from Mystic. Unsubscribe anytime.</p>
+        </form>
+      </>}
+  </div></section>;
+}

@@ -98,6 +98,15 @@ function MlamCall({ formId, onMethod, panel = false }: { formId: 'mlam-enroll' |
   </div></section>;
 }
 
+// Where the free-lesson signup used to be: a call to sign up, leading to the enrollment page (which also keeps an email signup for people not ready yet).
+function MlamJoin({ id }: { id: string }) {
+  return <section className="mlam-section mlam-call mlam-join" aria-labelledby={`${id}-title`} data-section={id}><div className="mlam-call-inner">
+    <h2 id={`${id}-title`}>Ready to find your <em>Mystic Message?</em></h2>
+    <p>5 weeks, starting January 11, 2027. Enrollment is limited, so everyone who joins gets the most out of it.</p>
+    <Button asChild className="mlam-cta mlam-join-cta"><a href={`${import.meta.env.BASE_URL}enroll/`} onClick={() => { if (!isTrackingOptedOut()) window.__lovableEvents?.track?.('project.mlam_enroll_click', { from: id }); }}>Sign up<ArrowUpRight size={18} /></a></Button>
+  </div></section>;
+}
+
 const METHOD_STEPS = [['Clarify','Clarify your destination'],['Visualize','Visualize the path'],['Feel','Feel the transformation'],['Follow','Follow your strategy'],['Be','Be yourself']] as const;
 const LIVE_LINE = 'The session is led by a licensed clinical hypnotherapist in a live virtual group, and you’ll receive a take-home recording that’s yours for life.';
 const HYPNO_COPY = {
@@ -345,10 +354,10 @@ function MlamPage() {
       <div className="mlam-week-journey"><div className="mlam-week-stack">{MLAM_WEEKS.map(renderWeek)}</div></div>
     </section>
     <section className="mlam-section mlam-teacher"><div><p className="mlam-kicker">Who’s the instructor?</p><h2>Hi, I’m<br /><span className="mlam-signature">Mystic.</span></h2><img src={portrait.url} alt="Mystic smiling outdoors" width={443} height={614} loading="eager" /><div className="mlam-credentials"><div><strong>25+</strong>years in design</div><div><strong>100+</strong>Patents as an inventor</div></div></div><div><p>I spent my career creating work that reached global audiences—from art-directing global ad campaigns for the world’s biggest brands to designing product experiences used by millions around the world.</p><p>Along the way, I developed a simple 5-step process for producing outstanding creative work. <strong>I’ve taught it at Stanford University.</strong></p><p>And now I’m excited to teach it to you.</p><p className="mlam-loose">–Mystic</p></div></section>
-    <MlamCall formId="mlam-enroll" onMethod={() => openModal('method')} />
+    <MlamJoin id="mlam-join-1" />
     <MlamTeam formId="mlam-team-1" />
     <section className="mlam-section mlam-testimonials"><h2>What have others said?</h2><p className="mlam-testimonials-intro">The warm words of participants from past programs.</p><ul className="mlam-quotes">{TESTIMONIALS.map(item=><li key={item.name}><img className="mlam-quote-photo" src={item.photo.url} alt={item.alt} width={176} height={176} loading="eager" /><blockquote>{item.quote.split(/\n\n/).map((paragraph, i) => <p key={i}>{paragraph}</p>)}</blockquote><div className="mlam-quote-person"><p>{item.name}<small>{item.role}</small></p></div></li>)}</ul></section>
-    <MlamCall formId="mlam-after-testimonials" onMethod={() => openModal('method')} />
+    <MlamJoin id="mlam-join-2" />
     <MlamTeam formId="mlam-team-2" />
     <footer className="mlam-footer"><a className="mlam-footer-method" href="https://mysticmethod.com" target="_blank" rel="noopener noreferrer">The Mystic Method</a><span>MLaM · January 2027</span></footer>
     <Dialog open={modalOpen} onOpenChange={setModalOpen}><DialogContent className="mlam-dialog" overlayClassName="mlam-dialog-overlay" onOpenAutoFocus={e=>e.preventDefault()}>

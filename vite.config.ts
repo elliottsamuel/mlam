@@ -49,6 +49,6 @@ export default defineConfig({
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
-    ...(STATIC ? { prerender: { enabled: true, crawlLinks: false }, pages: [{ path: "/" }, { path: "/group" }, { path: "/private" }] } : {}),
+    ...(STATIC ? { prerender: { enabled: true, crawlLinks: false }, pages: [{ path: "/" }, { path: "/enroll" }, { path: "/group" }, { path: "/private" }] } : {}),
   },
 });
