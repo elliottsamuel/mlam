@@ -35,9 +35,9 @@ export const Route = createFileRoute('/enroll')({
   head: () => ({
     meta: [
       { title: 'Enroll · Market like a Mystic' },
-      { name: 'description', content: 'Leave 5 weeks with your marketing plan for 2027. Market like a Mystic starts January 11, 2027. Enrollment is limited.' },
+      { name: 'description', content: 'Start 2027 knowing exactly how to market your work. Market like a Mystic starts January 11, 2027. Enrollment is limited.' },
       { property: 'og:title', content: 'Enroll · Market like a Mystic' },
-      { property: 'og:description', content: 'Leave 5 weeks with your marketing plan for 2027. Enrollment is limited.' },
+      { property: 'og:description', content: 'Start 2027 knowing exactly how to market your work. Enrollment is limited.' },
       { property: 'og:image', content: 'https://marketlikeamystic.com/market-like-a-mystic.jpg' },
       { property: 'og:type', content: 'website' },
       { name: 'twitter:card', content: 'summary_large_image' },
@@ -68,7 +68,7 @@ function JoinPage() {
     <section className="join-hero">
       <a className="join-logo" href={import.meta.env.BASE_URL} aria-label="Market like a Mystic home"><img src={glam} alt="Market like a Mystic" width={1152} height={768} /></a>
       <p className="mlam-kicker">5 weeks · {START}</p>
-      <h1>Leave with your marketing plan for 2027.<span className="mlam-signature">Then grow as big as you can imagine.</span></h1>
+      <h1>Start 2027 knowing exactly how to market your work.<span className="mlam-signature">A clear message, and a plan you’ll actually follow.</span></h1>
       <p className="join-lead">Over 5 weeks, you’ll find your <em>Mystic Message</em>—your story, your value and your personality—and turn it into a practical marketing plan you’ll put to work all year. How far it takes you is up to your imagination.</p>
     </section>
 
