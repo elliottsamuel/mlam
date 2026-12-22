@@ -1,7 +1,7 @@
 import { Fragment } from 'react';
 import { createFileRoute } from '@tanstack/react-router';
 import { useServerFn } from '@tanstack/react-start';
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type FormEvent, type MouseEvent as ReactMouseEvent, type TransitionEvent as ReactTransitionEvent } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type FormEvent, type MouseEvent as ReactMouseEvent } from 'react';
 import { ArrowRight, ArrowUpRight, Check, Info, Shuffle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
@@ -295,7 +295,7 @@ function MlamPage() {
         el.parentElement?.style.setProperty('--a-bg', String(a.enter * (1 - a.exit)));
         Object.entries({ enter: a.enter, impact: a.impact, recede: a.recede, promise: a.promise, exit: a.exit, drift: a.drift, i0: a.items[0] ?? 0, i1: a.items[1] ?? 0, i2: a.items[2] ?? 0 }).forEach(([k, v]) => el.style.setProperty(`--a-${k}`, String(v)));
       }
-      const weeks = page.current?.querySelector<HTMLElement>('.mlam-week-journey');
+      const weeks = page.current?.querySelector<HTMLElement>('.mlam-week-journey:not([data-deck])');
       if (weeks) {
         const timeline = mlamWeeksTimeline(-weeks.getBoundingClientRect().top, weekHeight, weekOverflows);
         weeks.querySelectorAll<HTMLElement>('.mlam-week').forEach((card, index) => {
@@ -322,13 +322,12 @@ function MlamPage() {
   let marks = 0;
   const hl = (text: string) => mlamHighlights(text).map((part, i) => part.mark ? <mark className="mlam-hl" data-style={marks++ % 6} key={i}>{part.text}</mark> : <Fragment key={i}>{part.text}</Fragment>);
   /* The weeks and the three parts of a Mystic Message open on a tap: an overview first, the detail when they want it.
-     What gets opened is counted, so we can see what people are curious about. Once a week has finished opening, the
-     scroll journey re-measures, so its pinned scenes account for the new height. */
+     What gets opened is counted, so we can see what people are curious about. The weeks are a short deck of cards in the page’s
+     own scroll, so a reader can move through them quickly. */
   const [openWeeks, setOpenWeeks] = useState<number[]>([]);
   const [openParts, setOpenParts] = useState<number[]>([]);
   const toggleWeek = (n: number) => setOpenWeeks(list => { const on = !list.includes(n); if (on) track('week_expanded', { week: n }); return on ? [...list, n] : list.filter(x => x !== n); });
   const togglePart = (i: number, title: string) => setOpenParts(list => { const on = !list.includes(i); if (on) track('mystic_message_part_expanded', { part: title }); return on ? [...list, i] : list.filter(x => x !== i); });
-  const remeasure = (e: ReactTransitionEvent) => { if (e.propertyName === 'grid-template-rows') window.dispatchEvent(new Event('resize')); };
   const renderWeek = (week: (typeof MLAM_WEEKS)[number]) => {
     // The first `follows` points complete the summary sentence; the rest stand alone.
     const clauses = week.bullets.slice(0, week.follows);
@@ -336,10 +335,9 @@ function MlamPage() {
     const open = openWeeks.includes(week.number);
     return <article className="mlam-week mlam-week-revised" data-week={week.number} data-open={open || undefined} key={week.number}>
     <div className="mlam-week-content">
-      <header className="mlam-week-heading"><div className="mlam-week-art"><img src={STEP_ART[week.number - 1]} alt={STEP_ALT[week.number - 1]} width={303} height={1024} loading="eager" /></div><div><p className="mlam-kicker">Week {week.number}: {week.title}</p><h3>{week.headline}</h3></div></header>
+      <header className="mlam-week-heading"><div className="mlam-week-art"><img src={STEP_ART[week.number - 1]} alt={STEP_ALT[week.number - 1]} width={303} height={1024} loading="eager" /></div><div><p className="mlam-kicker"><b>Week {week.number} / Step {week.number}</b><span className="mlam-step"><i aria-hidden="true"> · </i>{week.step}</span></p><h3>{week.headline}</h3><p className="mlam-week-sub">{week.sub}</p></div></header>
+      <div className="mlam-disclose" id={`mlam-week-more-${week.number}`} data-open={open || undefined} inert={!open || undefined}><div className="mlam-disclose-in">
       <p className="mlam-week-summary">{week.summary}</p>
-      <button type="button" className="mlam-week-toggle" aria-expanded={open} aria-controls={`mlam-week-more-${week.number}`} onClick={() => toggleWeek(week.number)}>{open ? 'Show less' : 'See what’s inside'}<i className="mlam-chev" aria-hidden="true" /></button>
-      <div className="mlam-disclose" id={`mlam-week-more-${week.number}`} data-open={open || undefined} onTransitionEnd={remeasure} inert={!open || undefined}><div className="mlam-disclose-in">
       {clauses.length > 0 && <ul className="mlam-week-points mlam-week-follows">{clauses.map((bullet, index) => <li key={bullet}><span className="mlam-point-mark" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><span className="mlam-point-clause">{hl(bullet)}</span></li>)}</ul>}
       {clauses.length > 0 && <hr className="mlam-point-break" />}
       <ul className="mlam-week-points">{alone.map((bullet, index) => <li key={bullet}><span className="mlam-point-mark" aria-hidden="true">{String(week.follows + index + 1).padStart(2, '0')}</span><span>{hl(bullet)}</span></li>)}
@@ -349,6 +347,7 @@ function MlamPage() {
       {week.number === 5 && <div className="mlam-week-panel"><p>In Week 5, you’ll present your <em className="mlam-panel-script">Mystic Message</em> to a diverse group of people handpicked by Mystic. Their live reactions and feedback will help you keep evolving it.</p><Button className="mlam-panel-cta" onClick={() => openModal('panel')}>Meet your audience<ArrowUpRight size={18} /></Button></div>}
       </div></div>
     </div>
+    <button type="button" className="mlam-week-bar" aria-expanded={open} aria-controls={`mlam-week-more-${week.number}`} aria-label={`${open ? 'Close' : 'Open'} Week ${week.number}: ${week.step}`} onClick={() => toggleWeek(week.number)}><i className="mlam-chev" aria-hidden="true" /></button>
   </article>;
   };
   return <main className="mlam-page" ref={page} style={{ '--doc-font':font, '--doc-size':size, '--doc-color':textColor, '--doc-bg':background } as CSSProperties}>
@@ -398,7 +397,7 @@ function MlamPage() {
       <p className="mlam-callout"><span className="mlam-callout-kicker" aria-hidden="true">✦</span><span className="mlam-callout-opening mlam-reveal"><em className="mlam-callout-title" data-text="Market like a Mystic">Market like a Mystic</em>{' '}is a <span className="mlam-callout-strong">new approach</span> to marketing, created by a</span>{' '}<span className="mlam-callout-credentials mlam-reveal"><em>former Tesla designer,</em>{' '}<em>Stanford lecturer,</em></span>{' '}<span className="mlam-callout-inventor mlam-reveal">named inventor on over <span className="mlam-callout-patents"><span className="mlam-callout-num">100</span>{' '}patents,</span></span>{' '}<span className="mlam-callout-belief mlam-reveal">and believer in the power of <em>good ideas</em>{' '}to change the world.</span></p>
     </section>
     <section className="mlam-section mlam-agenda"><div className="mlam-agenda-head"><h2>Find your Mystic Message in 5 weeks</h2><p className="mlam-agenda-date">Starting January 11, 2027</p></div>
-      <div className="mlam-week-journey"><div className="mlam-week-stack">{MLAM_WEEKS.map(renderWeek)}</div></div>
+      <div className="mlam-week-journey" data-deck><div className="mlam-week-stack">{MLAM_WEEKS.map(renderWeek)}</div></div>
     </section>
     {/* Instructor section, hidden for now (Mystic wants to bring it back later).
     <section className="mlam-section mlam-teacher"><div><p className="mlam-kicker">Who’s the instructor?</p><h2>Hi, I’m<br /><span className="mlam-signature">Mystic.</span></h2><img src={portrait.url} alt="Mystic smiling outdoors" width={443} height={614} loading="eager" /><div className="mlam-credentials"><div><strong>25+</strong>years in design</div><div><strong>100+</strong>Patents as an inventor</div></div></div><div><p>I spent my career creating work that reached global audiences—from art-directing global ad campaigns for the world’s biggest brands to designing product experiences used by millions around the world.</p><p>Along the way, I developed a simple 5-step process for producing outstanding creative work. <strong>I’ve taught it at Stanford University.</strong></p><p>And now I’m excited to teach it to you.</p><p className="mlam-loose">–Mystic</p></div></section> */}

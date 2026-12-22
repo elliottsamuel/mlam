@@ -77,7 +77,7 @@ describe('Market like a Mystic', () => {
   it('uses the revised Week 1 points with no summary continuations', () => {
     expect(MLAM_WEEKS.map(week => week.follows)).toEqual([0, 0, 0, 0, 0]);
     expect(MLAM_WEEKS[0]?.bullets).toHaveLength(3);
-    expect(MLAM_WEEKS[4]?.headline).toBe('Make your work an expression of your life.');
+    expect(MLAM_WEEKS[4]?.headline).toBe('Turn who you are into your greatest draw.');
     expect(MLAM_WEEKS[4]?.summary).toBe('Discover how showing up naturally as who you are can fuel everything you do and expand your reach.');
     expect(MLAM_WEEKS[4]?.bullets).toHaveLength(3);
     expect(MLAM_WEEKS[4]?.bullets[2]).toBe('Turn your audience into a community where **people feel they belong**');
