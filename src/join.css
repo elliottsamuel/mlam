@@ -29,7 +29,7 @@
 
 .join-proof { position:relative; background:var(--mlam-turquoise); padding:90px max(24px,calc((100% - 900px)/2)); text-align:center; }
 .join-proof h2 { font-size:clamp(30px,4.4vw,46px); line-height:1.15; max-width:820px; margin:0 auto 50px; }
-.join-proof-art { position:absolute; left:max(10px,calc((100% - 1060px)/2)); top:-40px; width:60px; height:auto; transform:rotate(-8deg); }
+.join-proof-art { position:absolute; left:max(10px,calc(50% - 545px)); top:96px; width:60px; height:auto; transform:rotate(-8deg); }
 .join-stats { list-style:none; padding:0; margin:0 auto 56px; display:grid; grid-template-columns:repeat(3,1fr); gap:30px; max-width:860px; }
 .join-stats strong { display:block; font:clamp(38px,5vw,54px)/1 Georgia,serif; margin-bottom:10px; }
 .join-stats span { display:block; font-size:15px; line-height:1.45; max-width:220px; margin:0 auto; }
@@ -85,3 +85,20 @@
 .join-card { --p:0; }
 .join-card-art { translate:0 calc(var(--p) * 22px); will-change:translate; }
 @media (prefers-reduced-motion:reduce) { .join-card-art { translate:none; } }
+
+/* after signing up: the confirmation, then The Mystic Method */
+.join-after { animation:join-after-in .8s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes join-after-in { from { opacity:0; transform:translateY(14px); } }
+.join-after-note { display:flex; align-items:flex-start; gap:10px; margin:0 0 26px; font:17px/1.5 'DM Sans',sans-serif; }
+.join-after-note svg { flex:none; margin-top:3px; color:var(--brand-pink); }
+.join-mm { display:block; border-radius:22px; overflow:hidden; background:#1b1420; color:#f4ede3; text-decoration:none; box-shadow:0 24px 50px -28px rgba(40,10,40,.6); transition:transform .3s ease, box-shadow .3s ease; }
+.join-mm:hover { transform:translateY(-3px); box-shadow:0 30px 60px -28px rgba(40,10,40,.7); }
+.join-mm-art { display:block; height:clamp(180px,30vw,280px); background:center 58%/cover no-repeat; -webkit-mask:linear-gradient(#000 60%,transparent); mask:linear-gradient(#000 60%,transparent); }
+.join-mm-body { display:grid; gap:10px; padding:0 30px 30px; margin-top:-36px; position:relative; text-align:center; justify-items:center; }
+.join-mm-kick { display:inline-block; padding:6px 13px; border-radius:999px; background:#ffd43b; color:#1b1420; font:700 11px/1 'DM Sans',sans-serif; letter-spacing:.14em; text-transform:uppercase; }
+.join-mm-title { font:32px/1.15 Georgia,serif; text-wrap:balance; }
+.join-mm-title em { color:#ff7fb6; }
+.join-mm-line { max-width:30em; font:16px/1.5 'DM Sans',sans-serif; opacity:.8; text-wrap:balance; }
+.join-mm-cta { display:inline-flex; align-items:center; gap:8px; margin-top:8px; padding:13px 22px; border-radius:999px; background:var(--brand-pink); color:#fff; font:600 15px/1 'DM Sans',sans-serif; }
+@media (max-width:700px) { .join-mm-body { padding:0 20px 24px; } .join-mm-title { font-size:26px; } }
+@media (prefers-reduced-motion:reduce) { .join-after { animation:none; } .join-mm, .join-mm:hover { transition:none; transform:none; } }

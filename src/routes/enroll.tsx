@@ -10,6 +10,7 @@ import glam from '@/assets/mlam/market-like-a-mystic.jpg';
 import step1 from '@/assets/mlam/step-1.jpg';
 import step4 from '@/assets/mlam/step-4.jpg';
 import step5 from '@/assets/mlam/step-5.jpg';
+import mmPath from '@/assets/mlam/mm-path-wide.jpg';
 import portrait from '@/assets/mystic-portrait.jpeg.asset.json';
 import '@fontsource/caveat/400.css';
 import '@/mlam.css';
@@ -134,15 +135,27 @@ function JoinNotify() {
   return <section className="mlam-call join-notify" id="join-notify" aria-labelledby={state === 'sent' || state === 'no-email' ? undefined : 'join-notify-title'} aria-label={state === 'sent' || state === 'no-email' ? 'Signed up' : undefined}><div className="mlam-call-inner">
     {state !== 'sent' && state !== 'no-email' && <h2 id="join-notify-title">Not ready to decide?</h2>}
     {state === 'sent' || state === 'no-email'
-      ? <div className="mlam-feedback" role="status"><p><Check size={20} />You’re in.</p><p>{state === 'sent' ? 'Check your inbox for the first step, and watch for your info call invite.' : 'Your email is saved, but your confirmation couldn’t be sent.'}</p></div>
+      ? <div className="join-after" role="status">
+          {/* once they’ve left their email: a short confirmation, then a taste of The Mystic Method */}
+          <p className="join-after-note"><Check size={18} />{state === 'sent' ? 'You’re in. Check your inbox for your free course, and watch for your info call invite.' : 'Your email is saved, but your confirmation couldn’t be sent.'}</p>
+          <a className="join-mm" href="https://mysticmethod.com" target="_blank" rel="noopener" onClick={() => { if (!isTrackingOptedOut()) window.__lovableEvents?.track?.('project.mlam_enroll_mystic_method_click', {}); }}>
+            <span className="join-mm-art" style={{ backgroundImage: `url(${mmPath})` }} aria-hidden="true" />
+            <span className="join-mm-body">
+              <span className="join-mm-kick">5-day mini course · $5 pre-order</span>
+              <span className="join-mm-title">Want a taste first? Try <em>The Mystic Method.</em></span>
+              <span className="join-mm-line">The same 5-step process, one short lesson a day, applied to your own work.</span>
+              <span className="join-mm-cta">See the course<ArrowUpRight size={18} /></span>
+            </span>
+          </a>
+        </div>
       : <>
         <p>Leave your email and I’ll:</p>
-        <ul className="join-promises"><li><span>1</span>Invite you to the next info call, where I’ll teach some of the material so you can get a real feel for the program.</li><li><span>2</span>Email you the first step of The Mystic Method, free.</li></ul>
+        <ul className="join-promises"><li><span>1</span><div>Invite you to the next info call, where I’ll teach some of the material so you can get a real feel for the program.</div></li><li><span>2</span><div>Send you my free 5-day mini course, <i>Align with Your Desire</i>.</div></li></ul>
         <form className="mlam-form" onSubmit={submit} noValidate onFocus={engage}>
           <label htmlFor="join-email">Your email address</label>
           <div className="mlam-form-row"><input id="join-email" type="email" autoComplete="email" required maxLength={255} placeholder="you@example.com" value={email} onChange={e => { setEmail(e.target.value); setError(''); }} disabled={state === 'saving'} aria-invalid={Boolean(error)} /><Button className="mlam-cta" type="submit" disabled={state === 'saving'}>{state === 'saving' ? 'Saving…' : 'Count me in'}<ArrowUpRight size={18} /></Button></div>
           {error && <p role="alert">{error}</p>}
-          <p className="mlam-consent">Get the info call invite, the first step of The Mystic Method, and updates from Mystic. Unsubscribe anytime.</p>
+          <p className="mlam-consent">Get the info call invite, my free 5-day mini course, and updates from Mystic. Unsubscribe anytime.</p>
         </form>
       </>}
   </div></section>;
