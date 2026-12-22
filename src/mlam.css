@@ -309,6 +309,7 @@ html:has(.mlam-page), body:has(.mlam-page) { background:var(--mlam-night); }
 .mlam-glam { opacity:calc(var(--glam) * (1 - var(--glam-exit,0))); transform:none; }
 .mlam-glam-atmosphere { position:absolute; inset:0; background-image:var(--glam-art); background-position:center; background-size:cover; }
 .mlam-glam > img { position:relative; mix-blend-mode:lighten; width:100%; height:auto; max-height:100%; object-fit:contain; transform:scale(calc(1.09 + var(--beat,0) * .009)); animation:mlam-logo-breathe 2s ease-in-out infinite; }
+@media(min-width:701px) { .mlam-glam > img { width:min(72vw,calc(68svh * 1.5),1040px); } }   /* desktop: the logo sits inside the screen with room around it */
 @keyframes mlam-logo-breathe { 0%,100% { scale:1; } 12%,62% { scale:1.025; } 24%,74% { scale:1; } }
 .mlam-program { position:relative; z-index:5; margin-top:-160svh; background:transparent; }
 .mlam-program-pin { padding-top:30svh; }
