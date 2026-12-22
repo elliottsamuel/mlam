@@ -1,7 +1,7 @@
 import { Fragment } from 'react';
 import { createFileRoute } from '@tanstack/react-router';
 import { useServerFn } from '@tanstack/react-start';
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type FormEvent, type MouseEvent as ReactMouseEvent } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type FormEvent, type MouseEvent as ReactMouseEvent, type TransitionEvent as ReactTransitionEvent } from 'react';
 import { ArrowRight, ArrowUpRight, Check, Info, Shuffle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
@@ -28,7 +28,7 @@ import { randomDocumentDesign } from '@/lib/mlam-random-design';
 import { MLAM_WEEKS, mlamOpening, mlamLogoFade, mlamFourthShade, mlamCardJourney, mlamWeeksTimeline, mlamAudienceJourney, mlamHighlights } from '@/lib/mlam';
 import { submitMlamSignup } from '@/lib/mlam-signup.functions';
 import { liveEmailSchema } from '@/lib/live';
-import { isTrackingOptedOut, visitSource } from '@/lib/track';
+import { isTrackingOptedOut, track, visitSource } from '@/lib/track';
 import { TESTIMONIALS } from '@/lib/testimonials';
 import portrait from '@/assets/mystic-portrait.jpeg.asset.json';
 import heart from '@/assets/mlam/heart-world.jpg';
@@ -321,14 +321,25 @@ function MlamPage() {
   }, []);
   let marks = 0;
   const hl = (text: string) => mlamHighlights(text).map((part, i) => part.mark ? <mark className="mlam-hl" data-style={marks++ % 6} key={i}>{part.text}</mark> : <Fragment key={i}>{part.text}</Fragment>);
+  /* The weeks and the three parts of a Mystic Message open on a tap: an overview first, the detail when they want it.
+     What gets opened is counted, so we can see what people are curious about. Once a week has finished opening, the
+     scroll journey re-measures, so its pinned scenes account for the new height. */
+  const [openWeeks, setOpenWeeks] = useState<number[]>([]);
+  const [openParts, setOpenParts] = useState<number[]>([]);
+  const toggleWeek = (n: number) => setOpenWeeks(list => { const on = !list.includes(n); if (on) track('week_expanded', { week: n }); return on ? [...list, n] : list.filter(x => x !== n); });
+  const togglePart = (i: number, title: string) => setOpenParts(list => { const on = !list.includes(i); if (on) track('mystic_message_part_expanded', { part: title }); return on ? [...list, i] : list.filter(x => x !== i); });
+  const remeasure = (e: ReactTransitionEvent) => { if (e.propertyName === 'grid-template-rows') window.dispatchEvent(new Event('resize')); };
   const renderWeek = (week: (typeof MLAM_WEEKS)[number]) => {
     // The first `follows` points complete the summary sentence; the rest stand alone.
     const clauses = week.bullets.slice(0, week.follows);
     const alone = week.bullets.slice(week.follows);
-    return <article className="mlam-week mlam-week-revised" data-week={week.number} key={week.number}>
+    const open = openWeeks.includes(week.number);
+    return <article className="mlam-week mlam-week-revised" data-week={week.number} data-open={open || undefined} key={week.number}>
     <div className="mlam-week-content">
       <header className="mlam-week-heading"><div className="mlam-week-art"><img src={STEP_ART[week.number - 1]} alt={STEP_ALT[week.number - 1]} width={303} height={1024} loading="eager" /></div><div><p className="mlam-kicker">Week {week.number}: {week.title}</p><h3>{week.headline}</h3></div></header>
       <p className="mlam-week-summary">{week.summary}</p>
+      <button type="button" className="mlam-week-toggle" aria-expanded={open} aria-controls={`mlam-week-more-${week.number}`} onClick={() => toggleWeek(week.number)}>{open ? 'Show less' : 'See what’s inside'}<i className="mlam-chev" aria-hidden="true" /></button>
+      <div className="mlam-disclose" id={`mlam-week-more-${week.number}`} data-open={open || undefined} onTransitionEnd={remeasure} inert={!open || undefined}><div className="mlam-disclose-in">
       {clauses.length > 0 && <ul className="mlam-week-points mlam-week-follows">{clauses.map((bullet, index) => <li key={bullet}><span className="mlam-point-mark" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><span className="mlam-point-clause">{hl(bullet)}</span></li>)}</ul>}
       {clauses.length > 0 && <hr className="mlam-point-break" />}
       <ul className="mlam-week-points">{alone.map((bullet, index) => <li key={bullet}><span className="mlam-point-mark" aria-hidden="true">{String(week.follows + index + 1).padStart(2, '0')}</span><span>{hl(bullet)}</span></li>)}
@@ -336,6 +347,7 @@ function MlamPage() {
       </ul>
       {week.immersive && <p className="mlam-session-access">A live virtual group session with a licensed clinical hypnotherapist, and a take-home recording that’s yours for life.</p>}
       {week.number === 5 && <div className="mlam-week-panel"><p>In Week 5, you’ll present your <em className="mlam-panel-script">Mystic Message</em> to a diverse group of people handpicked by Mystic. Their live reactions and feedback will help you keep evolving it.</p><Button className="mlam-panel-cta" onClick={() => openModal('panel')}>Meet your audience<ArrowUpRight size={18} /></Button></div>}
+      </div></div>
     </div>
   </article>;
   };
@@ -382,7 +394,7 @@ function MlamPage() {
       <h2 className="mlam-outcomes-heading">What is a Mystic Message?</h2>
       <p className="mlam-outcomes-lead">Your Mystic Message is what marketers refer to as a brand. But your Mystic Message is much more than a brand.</p>
       <p className="mlam-outcomes-bridge mlam-reveal">Your Mystic Message<br />includes your&hellip;</p>
-      <ol className="mlam-outcomes">{([['Story','You already know your personal story is a critical ingredient to your success. The question is, what’s the right way to share it?'],['Value','Reaching a larger audience requires being exceedingly clear—on an intuitive level—about the unique benefit you offer.'],['Personality','This is where you get to not just have fun, but do it in a way that’s good for business.']] as const).map(([title,text],i)=><li className="mlam-reveal" key={title}><div className="mlam-outcome-art"><img src={[step2, step1, step3][i]} alt="" width={303} height={1024} loading="eager" /><span>0{i+1}</span></div><div className="mlam-outcome-copy"><h3>{title}</h3><p>{text}</p></div></li>)}</ol>
+      <ol className="mlam-outcomes">{([['Story','You already know your personal story is a critical ingredient to your success. The question is, what’s the right way to share it?'],['Value','Reaching a larger audience requires being exceedingly clear—on an intuitive level—about the unique benefit you offer.'],['Personality','This is where you get to not just have fun, but do it in a way that’s good for business.']] as const).map(([title,text],i)=><li className="mlam-reveal" key={title} data-open={openParts.includes(i) || undefined}><div className="mlam-outcome-art"><img src={[step2, step1, step3][i]} alt="" width={303} height={1024} loading="eager" /><span>0{i+1}</span></div><div className="mlam-outcome-copy"><h3><button type="button" className="mlam-part-toggle" aria-expanded={openParts.includes(i)} aria-controls={`mlam-part-${i}`} onClick={() => togglePart(i, title)}>{title}<i className="mlam-chev" aria-hidden="true" /></button></h3><div className="mlam-disclose" id={`mlam-part-${i}`} data-open={openParts.includes(i) || undefined} inert={!openParts.includes(i) || undefined}><div className="mlam-disclose-in"><p>{text}</p></div></div></div></li>)}</ol>
       <p className="mlam-callout"><span className="mlam-callout-kicker" aria-hidden="true">✦</span><span className="mlam-callout-opening mlam-reveal"><em className="mlam-callout-title" data-text="Market like a Mystic">Market like a Mystic</em>{' '}is a <span className="mlam-callout-strong">new approach</span> to marketing, created by a</span>{' '}<span className="mlam-callout-credentials mlam-reveal"><em>former Tesla designer,</em>{' '}<em>Stanford lecturer,</em></span>{' '}<span className="mlam-callout-inventor mlam-reveal">named inventor on over <span className="mlam-callout-patents"><span className="mlam-callout-num">100</span>{' '}patents,</span></span>{' '}<span className="mlam-callout-belief mlam-reveal">and believer in the power of <em>good ideas</em>{' '}to change the world.</span></p>
     </section>
     <section className="mlam-section mlam-agenda"><div className="mlam-agenda-head"><h2>Find your Mystic Message in 5 weeks</h2><p className="mlam-agenda-date">Starting January 11, 2027</p></div>

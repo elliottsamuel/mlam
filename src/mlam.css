@@ -1063,3 +1063,25 @@ html:has(.mlam-page), body:has(.mlam-page) { background:var(--mlam-night); }
 @media (prefers-reduced-motion:reduce) { .mlam-pp > svg { transform:none!important; } }
 /* Enroll in the player bar: a solid drop shadow in the player's color */
 .mlam-bar[data-player] .mlam-bar-cta { box-shadow:3px 3px 0 var(--doc-color,var(--mlam-ink)); transition:filter 200ms,box-shadow 520ms cubic-bezier(.45,0,.55,1); }
+
+/* Tap to open: the weeks show their overview, the three parts of a Mystic Message show their names; the detail opens smoothly */
+.mlam-disclose { display:grid; grid-template-rows:0fr; transition:grid-template-rows .55s cubic-bezier(.45,0,.2,1); }
+.mlam-disclose[data-open] { grid-template-rows:1fr; }
+.mlam-disclose-in { min-height:0; overflow:hidden; opacity:0; transition:opacity .35s ease; }
+.mlam-disclose[data-open] > .mlam-disclose-in { opacity:1; transition:opacity .5s ease .2s; }
+.mlam-chev { display:inline-block; flex:none; width:10px; height:10px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:translateY(-3px) rotate(45deg); transition:transform .4s ease; }
+[aria-expanded=true] > .mlam-chev { transform:translateY(2px) rotate(-135deg); }
+.mlam-week-toggle { display:inline-flex; align-items:center; gap:12px; margin:22px 0 4px; padding:12px 22px; border:1.5px solid currentColor; border-radius:999px; background:transparent; color:inherit; font:600 15px/1 'DM Sans',sans-serif; letter-spacing:.02em; cursor:pointer; transition:background .25s,color .25s; }
+.mlam-week-toggle:hover { background:var(--brand-pink); border-color:var(--brand-pink); color:#fff; }
+.mlam-week[data-open] .mlam-week-toggle { margin-bottom:22px; }
+.mlam-part-toggle { all:unset; display:inline-flex; align-items:center; gap:18px; cursor:pointer; }
+.mlam-part-toggle:focus-visible,.mlam-week-toggle:focus-visible { outline:2px solid var(--brand-pink); outline-offset:4px; }
+.mlam-part-toggle .mlam-chev { width:14px; height:14px; border-width:0 3px 3px 0; color:var(--brand-pink); }
+.mlam-outcome-copy h3 { margin-bottom:0!important; }
+.mlam-outcome-copy .mlam-disclose-in > p { padding-top:18px; }
+.mlam-outcomes li:not([data-open]) { min-height:0; padding:44px 0; }
+@media(max-width:700px) { .mlam-outcomes li:not([data-open]) { padding:34px 0; } .mlam-week-toggle { font-size:14px; padding:11px 18px; } }
+@media(prefers-reduced-motion:reduce) { .mlam-disclose,.mlam-disclose-in { transition:none; } }
+/* With the detail folded away, each week sits in the middle of its screen; opening it grows the card evenly both ways */
+.mlam-week-stack > .mlam-week-revised { display:flex; flex-direction:column; }
+.mlam-week-stack > .mlam-week-revised > .mlam-week-content { width:100%; margin:auto; }
