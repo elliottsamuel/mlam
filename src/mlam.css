@@ -1079,8 +1079,10 @@ html:has(.mlam-page), body:has(.mlam-page) { background:var(--mlam-night); }
 .mlam-part-toggle .mlam-chev { width:14px; height:14px; border-width:0 3px 3px 0; color:var(--brand-pink); }
 .mlam-outcome-copy h3 { margin-bottom:0!important; }
 .mlam-outcome-copy .mlam-disclose-in > p { padding-top:18px; }
-.mlam-outcomes li:not([data-open]) { min-height:0; padding:44px 0; }
-@media(max-width:700px) { .mlam-outcomes li:not([data-open]) { padding:34px 0; } .mlam-week-toggle { font-size:14px; padding:11px 18px; } }
+/* open or closed, a row keeps its size and its picture stays put; only the paragraph grows beneath the name */
+.mlam-outcomes li,.mlam-outcomes li:nth-child(2) { min-height:0; padding:44px 0; align-items:start; }
+.mlam-outcome-copy { padding-top:90px; }
+@media(max-width:700px) { .mlam-outcomes li,.mlam-outcomes li:nth-child(2) { padding:34px 0; } .mlam-outcome-copy { padding-top:66px; } .mlam-week-toggle { font-size:14px; padding:11px 18px; } }
 @media(prefers-reduced-motion:reduce) { .mlam-disclose,.mlam-disclose-in { transition:none; } }
 /* With the detail folded away, each week sits in the middle of its screen; opening it grows the card evenly both ways */
 .mlam-week-stack > .mlam-week-revised { display:flex; flex-direction:column; }
