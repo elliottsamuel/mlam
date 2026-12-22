@@ -335,7 +335,7 @@ function MlamPage() {
     const open = openWeeks.includes(week.number);
     return <article className="mlam-week mlam-week-revised" data-week={week.number} data-open={open || undefined} key={week.number}>
     <div className="mlam-week-content">
-      <header className="mlam-week-heading"><div className="mlam-week-art"><img src={STEP_ART[week.number - 1]} alt={STEP_ALT[week.number - 1]} width={303} height={1024} loading="eager" /></div><div><p className="mlam-kicker"><b>Week {week.number} / Step {week.number}</b><span className="mlam-step"><i aria-hidden="true"> · </i>{week.step}</span></p><h3>{week.headline}</h3><p className="mlam-week-sub">{week.sub}</p></div></header>
+      <header className="mlam-week-heading"><div className="mlam-week-art"><img src={STEP_ART[week.number - 1]} alt={STEP_ALT[week.number - 1]} width={303} height={1024} loading="eager" /></div><div><p className="mlam-kicker"><b>Week {week.number} / Step {week.number}</b><span className="mlam-step"><i aria-hidden="true"> · </i>{week.step}</span></p><h3>{week.headline}</h3><p className="mlam-week-sub">{week.sub}</p></div><button type="button" className="mlam-week-bar" aria-expanded={open} aria-controls={`mlam-week-more-${week.number}`} aria-label={`${open ? 'Close' : 'Open'} Week ${week.number}: ${week.step}`} onClick={() => toggleWeek(week.number)}><i className="mlam-chev" aria-hidden="true" /></button></header>
       <div className="mlam-disclose" id={`mlam-week-more-${week.number}`} data-open={open || undefined} inert={!open || undefined}><div className="mlam-disclose-in">
       <p className="mlam-week-summary">{week.summary}</p>
       {clauses.length > 0 && <ul className="mlam-week-points mlam-week-follows">{clauses.map((bullet, index) => <li key={bullet}><span className="mlam-point-mark" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><span className="mlam-point-clause">{hl(bullet)}</span></li>)}</ul>}
@@ -347,7 +347,6 @@ function MlamPage() {
       {week.number === 5 && <div className="mlam-week-panel"><p>In Week 5, you’ll present your <em className="mlam-panel-script">Mystic Message</em> to a diverse group of people handpicked by Mystic. Their live reactions and feedback will help you keep evolving it.</p><Button className="mlam-panel-cta" onClick={() => openModal('panel')}>Meet your audience<ArrowUpRight size={18} /></Button></div>}
       </div></div>
     </div>
-    <button type="button" className="mlam-week-bar" aria-expanded={open} aria-controls={`mlam-week-more-${week.number}`} aria-label={`${open ? 'Close' : 'Open'} Week ${week.number}: ${week.step}`} onClick={() => toggleWeek(week.number)}><i className="mlam-chev" aria-hidden="true" /></button>
   </article>;
   };
   return <main className="mlam-page" ref={page} style={{ '--doc-font':font, '--doc-size':size, '--doc-color':textColor, '--doc-bg':background } as CSSProperties}>

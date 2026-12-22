@@ -1107,3 +1107,25 @@ html:has(.mlam-page), body:has(.mlam-page) { background:var(--mlam-night); }
 .mlam-week-sub { margin:10px 0 0; font:17px/1.45 'DM Sans',sans-serif; opacity:.78; max-width:34em; }
 @media(max-width:700px) { .mlam-week-sub { font-size:15px; margin-top:8px; } }
 @media(max-width:700px) { .mlam-step { display:block; margin-top:2px; } .mlam-step i { display:none; } .mlam-week-journey[data-deck] .mlam-week-heading h3 { margin-top:6px; } }
+/* the arrow sits to the right of the headline; the whole top of the card opens it */
+.mlam-week-journey[data-deck] .mlam-week-stack > .mlam-week-revised { padding-bottom:26px; }
+.mlam-week-journey[data-deck] .mlam-week-heading { position:relative; display:grid; grid-template-columns:auto 1fr auto; gap:0 32px; }
+.mlam-week-journey[data-deck] .mlam-week-bar { all:unset; display:grid; place-items:center; width:44px; height:44px; border-radius:50%; background:rgba(255,255,255,.45); cursor:pointer; transition:background .25s; }
+.mlam-week-journey[data-deck] .mlam-week-bar::after { content:''; position:absolute; inset:-26px -28px; }
+.mlam-week-journey[data-deck] .mlam-week-bar:hover { background:rgba(255,255,255,.75); }
+.mlam-week-journey[data-deck] .mlam-week-bar:focus-visible { outline:2px solid var(--brand-pink); outline-offset:3px; }
+@media(max-width:700px) { .mlam-week-journey[data-deck] .mlam-week-stack > .mlam-week-revised { padding-bottom:20px; } .mlam-week-journey[data-deck] .mlam-week-heading { gap:0 16px; } .mlam-week-journey[data-deck] .mlam-week-bar { width:36px; height:36px; } .mlam-week-journey[data-deck] .mlam-week-bar::after { inset:-20px; } }
+/* Week / Step as a pill, the step's name beside it; room before the section that follows */
+.mlam-week-journey[data-deck] .mlam-kicker { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; }
+.mlam-week-journey[data-deck] .mlam-kicker b { display:inline-block; padding:5px 11px; border-radius:999px; background:color-mix(in srgb,currentColor 12%,transparent); border:1px solid color-mix(in srgb,currentColor 35%,transparent); font-weight:700; line-height:1.1; }
+.mlam-week-journey[data-deck] .mlam-step i { display:none; }
+.mlam-week-journey[data-deck] { margin-bottom:72px; }
+@media(max-width:700px) {
+  .mlam-week-journey[data-deck] { margin-bottom:56px; }
+  .mlam-week-journey[data-deck] .mlam-week-heading { grid-template-columns:68px minmax(0,1fr); }
+  .mlam-week-journey[data-deck] .mlam-week-bar { position:absolute; top:-6px; right:-8px; }
+  .mlam-week-journey[data-deck] .mlam-kicker { padding-right:34px; }
+  .mlam-step { display:block; width:100%; margin-top:0; }
+}
+.mlam-agenda:has(.mlam-week-journey[data-deck]) { padding-bottom:80px!important; }
+@media(max-width:700px) { .mlam-agenda:has(.mlam-week-journey[data-deck]) { padding-bottom:56px!important; } }
