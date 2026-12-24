@@ -27,7 +27,7 @@ const OFFER: { href: string; price: string; was: string; bonuses: string[] } | n
   price: '$2,500',
   was: '$5,000',
   bonuses: [
-    'A bonus ticket to Market like a Mystic. It’s fully transferable: give it to a friend, or pass it on however you like.',
+    'A bonus ticket. It’s fully transferable: give it to a friend, or pass it on however you like.',
     'A seat in Cosmic Creativity, my 5-week experience design workshop, starting March 22, 2027 ($25,000 value). This one is just for you.',
     'The Mystic Method, the program I’m building now, when it’s ready.',
   ],
@@ -94,7 +94,7 @@ function JoinPage() {
           <p className="join-xmas-tag">Mystic Christmas Miracle · through the end of this week</p>
           <p className="join-price"><s className="join-was">{OFFER.was}</s> {OFFER.price}</p>
           <p className="join-price-note">50% off · 5 weeks · {START}</p>
-          <div className="join-xmas"><strong>Everyone who enrolls this week also gets</strong><ul>{OFFER.bonuses.map(b => <li key={b}><Check size={18} aria-hidden="true" /><span>{b}</span></li>)}</ul></div>
+          <div className="join-xmas"><strong>Enroll this week and get</strong><ul>{OFFER.bonuses.map(b => <li key={b}><Check size={18} aria-hidden="true" /><span>{b}</span></li>)}</ul></div>
         </> : <>
           <p className="join-price">$5,000</p>
           <p className="join-price-note">5 weeks · {START}</p>
