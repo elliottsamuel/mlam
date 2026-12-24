@@ -102,3 +102,14 @@
 .join-mm-cta { display:inline-flex; align-items:center; gap:8px; margin-top:8px; padding:13px 22px; border-radius:999px; background:var(--brand-pink); color:#fff; font:600 15px/1 'DM Sans',sans-serif; }
 @media (max-width:700px) { .join-mm-body { padding:0 20px 24px; } .join-mm-title { font-size:26px; } }
 @media (prefers-reduced-motion:reduce) { .join-after { animation:none; } .join-mm, .join-mm:hover { transition:none; transform:none; } }
+
+/* Mystic Christmas Miracle */
+.join-xmas-tag { display:inline-block; margin:0 0 14px; padding:6px 12px; border-radius:999px; background:#ec4c8c; color:#fff; font:600 12px/1.2 'DM Sans',sans-serif; letter-spacing:.06em; text-transform:uppercase; }
+.join-was { font-size:.45em; color:var(--mlam-muted); text-decoration-thickness:2px; vertical-align:middle; margin-right:.15em; }
+.join-xmas { border:2px solid #ec4c8c; border-radius:16px; padding:18px 18px 8px; margin:0 0 28px; background:rgba(236,76,140,.06); }
+.join-xmas strong { display:block; color:#c8246a; font-size:15px; margin-bottom:10px; }
+.join-xmas ul { list-style:none; padding:0; margin:0; }
+.join-xmas li { display:flex; gap:10px; align-items:flex-start; font-size:15px; line-height:1.45; margin-bottom:12px; }
+.join-xmas li svg { flex:none; margin-top:2px; color:#ec4c8c; }
+.join-xmas-tag { max-width:calc(100% - 70px); }
+.join-xmas, .join-xmas li { text-align:left; }

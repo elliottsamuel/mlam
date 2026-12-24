@@ -20,6 +20,19 @@ import '@/join.css';
 const CHECKOUT = { group: 'https://buy.stripe.com/eVq6oH8T79HO8BZ3IB7ok05', direct: 'https://buy.stripe.com/bJe00j6KZbPWbOb4MF7ok01' };
 const START = 'Starts January 11, 2027';
 
+// Mystic Christmas Miracle: through Sunday, December 27, 2026 (shown only as “the end of this week”).
+// After it ends, set OFFER to null; the regular $5,000 checkout comes back.
+const OFFER: { href: string; price: string; was: string; bonuses: string[] } | null = {
+  href: 'https://buy.stripe.com/dRm8wPglzcU005tcf77ok0a',
+  price: '$2,500',
+  was: '$5,000',
+  bonuses: [
+    'A bonus ticket to Market like a Mystic. It’s fully transferable: give it to a friend, or pass it on however you like.',
+    'A seat in Cosmic Creativity, my 5-week experience design workshop, starting March 22, 2027 ($25,000 value). This one is just for you.',
+    'The Mystic Method, the program I’m building now, when it’s ready.',
+  ],
+};
+
 const GROUP_INCLUDES = [
   'Weekly live interactive workshops with me, with times offered for different time zones.',
   'Two guided hypnotherapy sessions with a licensed clinical hypnotherapist, with recordings that are yours for life.',
@@ -77,11 +90,18 @@ function JoinPage() {
       <div className="join-card" ref={card}>
         <img className="join-card-art" src={step4} alt="" width={303} height={1024} />
         <p className="join-card-label" id="join-group-title">The group program</p>
-        <p className="join-price">$5,000</p>
-        <p className="join-price-note">5 weeks · {START}</p>
+        {OFFER ? <>
+          <p className="join-xmas-tag">Mystic Christmas Miracle · through the end of this week</p>
+          <p className="join-price"><s className="join-was">{OFFER.was}</s> {OFFER.price}</p>
+          <p className="join-price-note">50% off · 5 weeks · {START}</p>
+          <div className="join-xmas"><strong>Everyone who enrolls this week also gets</strong><ul>{OFFER.bonuses.map(b => <li key={b}><Check size={18} aria-hidden="true" /><span>{b}</span></li>)}</ul></div>
+        </> : <>
+          <p className="join-price">$5,000</p>
+          <p className="join-price-note">5 weeks · {START}</p>
+        </>}
         <div className="join-limited"><strong>Enrollment is limited</strong><span>I’m keeping the group small on purpose. My goal is for everyone who joins to get far more out of these 5 weeks than they put in.</span></div>
         <ul className="join-list">{GROUP_INCLUDES.map(item => <li key={item}><Check size={20} aria-hidden="true" /><span>{item}</span></li>)}</ul>
-        <Checkout href={CHECKOUT.group}>Enroll in the group program</Checkout>
+        <Checkout href={OFFER ? OFFER.href : CHECKOUT.group}>Enroll in the group program</Checkout>
         <p className="mlam-consent">Secure checkout with Stripe.</p>
       </div>
     </section>
