@@ -163,3 +163,16 @@ html.bv-lock, html.bv-lock body { overflow: hidden; }
 .bv { top: calc(56px + env(safe-area-inset-top)); padding-top: 14px; --bv-chrome: 352px; }
 @media (min-height: 820px) { .bv { --bv-chrome: 382px; } }
 body:has(.bv) .mlam-bar { z-index: 310; }
+
+/* email row on the thank-you sheet: the field takes the room, the button stays its own size */
+.bv-row .bv-field { min-width: 0; }
+.bv-quiet .bv-post { width: auto; flex: none; padding: 0 22px; height: 48px; min-height: 48px; }
+/* room for the keyboard only while typing, so at rest the sheet can end and a swipe up moves on */
+.bv-after-in { padding-bottom: 40px; }
+.bv-after:has(input:focus, textarea:focus) .bv-after-in { padding-bottom: 42vh; }
+/* the title sits on one line */
+.bv .bv-title { font-size: min(42px, 8.4vw); white-space: nowrap; }
+.bv { --bv-chrome: 302px; }
+@media (min-height: 820px) { .bv { --bv-chrome: 332px; } }
+.bv { --bv-chrome: 322px; }
+@media (min-height: 820px) { .bv { --bv-chrome: 352px; } }

@@ -160,19 +160,29 @@ export function MlamBrandVote() {
     if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 12) { swipe.current = null; return; }
     if (dy < -56) { swipe.current = null; close(); } };
   const onWheel = (e: React.WheelEvent) => { if (stage === 'cards' && e.deltaY > 24 && Math.abs(e.deltaY) > Math.abs(e.deltaX)) close(); };
+  /* on the thank-you sheet: swipe down at its top to go back to the posters, swipe up at its end to go on to the page */
+  const sheetSwipe = useRef<{ y: number; top: boolean; end: boolean } | null>(null);
+  const typing = () => { const a = document.activeElement; return !!a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA'); };
+  const edges = () => { const el = sheet.current; if (!el) return { top: true, end: true }; return { top: el.scrollTop <= 1, end: el.scrollTop + el.clientHeight >= el.scrollHeight - 2 }; };
+  const onSheetTouchStart = (e: React.TouchEvent) => { if (typing()) { sheetSwipe.current = null; return; } sheetSwipe.current = { y: e.touches[0]!.clientY, ...edges() }; };
+  const onSheetTouchMove = (e: React.TouchEvent) => { const s0 = sheetSwipe.current; if (!s0) return; const dy = e.touches[0]!.clientY - s0.y;
+    if (dy > 70 && s0.top) { sheetSwipe.current = null; setStage('cards'); }
+    else if (dy < -70 && s0.end) { sheetSwipe.current = null; close(); } };
+  const onSheetWheel = (e: React.WheelEvent) => { if (typing() || Math.abs(e.deltaY) < 24) return; const { top, end } = edges();
+    if (e.deltaY < 0 && top) setStage('cards'); else if (e.deltaY > 0 && end) close(); };
 
   if (!open) return null;
   const voted = saved?.direction;
   return <div className={`bv${leaving ? ' bv-leave' : ''}${voted ? ' bv-voted' : ''}`} onTouchStart={onTouchStart} onTouchMove={onTouchMove} onTouchEnd={() => { swipe.current = null; }} onWheel={onWheel} role="dialog" aria-modal="true" aria-label="Choose the direction of the Market Like a Mystic brand">
     <div className="bv-head">
       <p className="bv-word" aria-label="Market Like a Mystic">{WORD.split('').map((ch, i) => <span key={i} className={ARTIST_AT.includes(i) ? 'bv-a' : undefined} style={{ '--k': ARTIST_AT.indexOf(i) } as React.CSSProperties}>{ch === ' ' ? '\u00a0' : ch}</span>)}</p>
-      <h2 className="bv-title">Vote on your favorite.</h2>
+      <h2 className="bv-title">Choose your favorite.</h2>
       <p className="bv-sub">Three directions for the brand. Your choice is a vote for the one we take.</p>
     </div>
     <div className="bv-track" ref={track} onScroll={onScroll}>
       {DIRECTIONS.map((d, i) => {
         const pct = tally && total ? Math.round(((tally[d.key] || 0) / total) * 100) : 0;
-        return <article key={d.key} className={`bv-card bv-${d.key}${voted === d.key ? ' bv-mine' : ''}${i === active ? ' bv-on' : ''}`} onClick={() => { if (i !== active) { setActive(i); go(i); } }} aria-label={d.name}>
+        return <article key={d.key} className={`bv-card bv-${d.key}${voted && i === active ? ' bv-mine' : ''}${i === active ? ' bv-on' : ''}`} onClick={() => { if (i !== active) { setActive(i); go(i); } }} aria-label={d.name}>
           <div className="bv-poster"><img src={d.art} alt={d.alt} loading={i ? 'lazy' : 'eager'} decoding="async" draggable={false} /></div>
           <div className="bv-id">
             <p className="bv-name"><span className="bv-num">{d.numeral}</span>{d.name}</p>
@@ -192,7 +202,7 @@ export function MlamBrandVote() {
       {error && <p className="bv-err" role="alert">{error}</p>}
       {!voted && <button type="button" className="bv-pick" disabled={!!sending} onClick={() => vote(DIRECTIONS[active].key)}>{sending ? 'Casting your vote…' : <>Vote for {DIRECTIONS[active].name}</>}</button>}
       {voted && <>
-        <p className="bv-thanks">{voted === DIRECTIONS[active].key ? 'This one has your vote.' : <button type="button" className="bv-change" disabled={!!sending} onClick={() => vote(DIRECTIONS[active].key)}>Change my vote to {DIRECTIONS[active].name}</button>}</p>
+        {voted === DIRECTIONS[active]!.key ? <p className="bv-thanks">This one has your vote.</p> : <button type="button" className="bv-pick" disabled={!!sending} onClick={() => vote(DIRECTIONS[active]!.key)}>{sending ? 'Changing your vote…' : 'Change my vote'}</button>}
         {stage === 'cards' && <button type="button" className="bv-skip" onClick={() => setStage('after')}>Results and comments</button>}</>}
       <button type="button" className="bv-up" onClick={close} aria-label="Go to the program"><span aria-hidden="true">⌃</span>Swipe up for the program</button>
     </div>
@@ -202,7 +212,7 @@ export function MlamBrandVote() {
   function afterSheet() {
     const mine = DIRECTIONS.find(d => d.key === voted)!;
     const show = !!saved?.email && total >= SHOW_RESULTS_AT;
-    return <div className={`bv-after${stage === 'after' ? ' bv-after-on' : ''}`} ref={sheet} aria-hidden={stage !== 'after'} inert={stage !== 'after' || undefined}>
+    return <div className={`bv-after${stage === 'after' ? ' bv-after-on' : ''}`} ref={sheet} onTouchStart={onSheetTouchStart} onTouchMove={onSheetTouchMove} onTouchEnd={() => { sheetSwipe.current = null; }} onWheel={onSheetWheel} aria-hidden={stage !== 'after'} inert={stage !== 'after' || undefined}>
       <div className="bv-after-in">
         <div className="bv-cast">
           <img src={mine.art} alt="" />

@@ -12,6 +12,9 @@ import step4 from '@/assets/mlam/step-4.jpg';
 import step5 from '@/assets/mlam/step-5.jpg';
 import mmPath from '@/assets/mlam/mm-path-wide.jpg';
 import portrait from '@/assets/mystic-portrait.jpeg.asset.json';
+import mysticCard from '@/assets/mlam/calligrapher-mystic-card.webp.asset.json';
+import cosmicThumb from '@/assets/mlam/cosmic-thumb.webp';
+import mmLake from '@/assets/mlam/mm-app-lake.webp';
 import '@fontsource/caveat/400.css';
 import '@/mlam.css';
 import '@/join.css';
@@ -22,14 +25,17 @@ const START = 'Starts January 11, 2027';
 
 // Mystic Christmas Miracle: through Sunday, December 27, 2026 (shown only as “the end of this week”).
 // After it ends, set OFFER to null; the regular $5,000 checkout comes back.
-const OFFER: { href: string; price: string; was: string; bonuses: string[] } | null = {
+const OFFER: { href: string; price: string; was: string; directHref: string; directPrice: string; directWas: string; bonuses: { art: string; title: string; text: string; kind: string }[] } | null = {
   href: 'https://buy.stripe.com/dRm8wPglzcU005tcf77ok0a',
   price: '$2,500',
   was: '$5,000',
+  directHref: 'https://buy.stripe.com/bJe00j6KZbPWbOb4MF7ok01?prefilled_promo_code=CIRCLEMIRACLE',
+  directPrice: '$5,000',
+  directWas: '$10,000',
   bonuses: [
-    'A bonus ticket. It’s fully transferable: give it to a friend, or sell it.',
-    'A seat in Cosmic Creativity, my 5-week experience design workshop, starting March 22, 2027 ($25,000 value).',
-    'The Mystic Method, a new tool for developing a marketing and design strategy for your business.',
+    { kind: 'ticket', art: mysticCard.url, title: 'A bonus ticket', text: 'Fully transferable: give it to a friend, or sell it.' },
+    { kind: 'cosmic', art: cosmicThumb, title: 'A seat in Cosmic Creativity', text: 'My 5-week experience design workshop, starting March 22, 2027. A $25,000 value.' },
+    { kind: 'method', art: mmLake, title: 'The Mystic Method', text: 'A new tool for updating your business’s marketing or design strategy on your own, anytime you want.' },
   ],
 };
 
@@ -94,7 +100,7 @@ function JoinPage() {
           <p className="join-xmas-tag">Mystic Christmas Miracle</p><p className="join-xmas-when">Through the end of this week</p>
           <p className="join-price"><s className="join-was">{OFFER.was}</s> {OFFER.price}</p>
           <p className="join-price-note">50% off · 5 weeks · {START}</p>
-          <div className="join-xmas"><strong>Enroll this week and get</strong><ul>{OFFER.bonuses.map(b => <li key={b}><Check size={18} aria-hidden="true" /><span>{b}</span></li>)}</ul></div>
+          <div className="join-xmas"><strong>Enroll this week and get</strong><ul>{OFFER.bonuses.map(b => <li key={b.title} className={`join-bonus join-bonus-${b.kind}`}><span className="join-bonus-art"><img src={b.art} alt="" loading="lazy" /></span><span className="join-bonus-text"><b>{b.title}</b><span>{b.text}</span></span></li>)}</ul></div>
         </> : <>
           <p className="join-price">$5,000</p>
           <p className="join-price-note">5 weeks · {START}</p>
@@ -124,11 +130,13 @@ function JoinPage() {
       <h2 id="join-direct-title">Work directly with me.<span className="mlam-signature">Only 5 spots.</span></h2>
       <p>For 5 weeks, I’ll work with you privately on the marketing in your business, alongside the group program and four other members.</p>
       <ul className="join-list join-direct-list">{DIRECT_INCLUDES.map(item => <li key={item}><Check size={20} aria-hidden="true" /><span>{item}</span></li>)}</ul>
-      <div className="join-direct-row"><p className="join-price">$10,000</p><Checkout href={CHECKOUT.direct}>Claim one of 5 spots</Checkout></div>
+      {OFFER && <div className="join-direct-xmas"><p className="join-xmas-tag">Mystic Christmas Miracle</p><p className="join-xmas-when">Only through the end of this week</p>
+        <p className="join-direct-bonus">Plus everything above: a bonus ticket to the group program, a seat in Cosmic Creativity and the Mystic Method.</p></div>}
+      <div className="join-direct-row"><p className="join-price">{OFFER ? <><s className="join-was">{OFFER.directWas}</s> {OFFER.directPrice}</> : '$10,000'}</p><Checkout href={OFFER ? OFFER.directHref : CHECKOUT.direct}>Claim one of 5 spots</Checkout></div>
       <p className="mlam-consent">Secure checkout with Stripe.</p>
     </section>
 
-    <JoinNotify />
+    {!OFFER && <JoinNotify />}
 
     <footer className="mlam-footer join-footer"><a href={import.meta.env.BASE_URL}>Market like a Mystic</a><a className="mlam-footer-method" href="https://mysticmethod.com" target="_blank" rel="noopener noreferrer">The Mystic Method</a><span>{START}</span></footer>
   </main>;
