@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { submitMlamSignup } from '@/lib/mlam-signup.functions';
 import { liveEmailSchema } from '@/lib/live';
 import { isTrackingOptedOut, visitSource } from '@/lib/track';
-import glam from '@/assets/mlam/market-like-a-mystic.jpg';
+import rebel from '@/assets/mlam/brand-punk-square.webp';
 import step1 from '@/assets/mlam/step-1.jpg';
 import step4 from '@/assets/mlam/step-4.jpg';
 import step5 from '@/assets/mlam/step-5.jpg';
@@ -34,7 +34,7 @@ const OFFER: { href: string; price: string; was: string; directHref: string; dir
   directWas: '$10,000',
   bonuses: [
     { kind: 'ticket', art: mysticCard.url, title: 'A bonus ticket', text: 'Fully transferable: give it to a friend, or sell it.' },
-    { kind: 'cosmic', art: cosmicThumb, title: 'A seat in Cosmic Creativity', text: 'My 5-week experience design workshop, starting March 22, 2027. A $25,000 value.' },
+    { kind: 'cosmic', art: cosmicThumb, title: 'A seat in Cosmic Creativity', text: 'For the next 5 people only. My 5-week experience design workshop, starting March 22, 2027. A $25,000 value.' },
     { kind: 'method', art: mmLake, title: 'The Mystic Method', text: 'A new tool for updating your business’s marketing or design strategy on your own, anytime you want.' },
   ],
 };
@@ -55,9 +55,9 @@ export const Route = createFileRoute('/enroll')({
   head: () => ({
     meta: [
       { title: 'Enroll · Market like a Mystic' },
-      { name: 'description', content: 'Start 2027 knowing exactly how to market your work. Market like a Mystic starts January 11, 2027. Enrollment is limited.' },
+      { name: 'description', content: 'Start 2027 with a message that brings the right people to you. Market like a Mystic starts January 11, 2027. Enrollment is limited.' },
       { property: 'og:title', content: 'Enroll · Market like a Mystic' },
-      { property: 'og:description', content: 'Start 2027 knowing exactly how to market your work. Enrollment is limited.' },
+      { property: 'og:description', content: 'Start 2027 with a message that brings the right people to you. Enrollment is limited.' },
       { property: 'og:image', content: 'https://marketlikeamystic.com/market-like-a-mystic.jpg' },
       { property: 'og:type', content: 'website' },
       { name: 'twitter:card', content: 'summary_large_image' },
@@ -86,9 +86,9 @@ function JoinPage() {
   }, []);
   return <main className="mlam-page join-page">
     <section className="join-hero">
-      <a className="join-logo" href={import.meta.env.BASE_URL} aria-label="Market like a Mystic home"><img src={glam} alt="Market like a Mystic" width={1152} height={768} /></a>
+      <a className="join-logo" href={import.meta.env.BASE_URL} aria-label="Market like a Mystic home"><img src={rebel} alt="Market like a Mystic, hand-lettered in ink" width={1080} height={1080} /></a>
       <p className="mlam-kicker">5 weeks · {START}</p>
-      <h1>Start 2027 knowing exactly how to market your work.<span className="mlam-signature">Learn it by doing it, with marketing you make during the program.</span></h1>
+      <h1>Start 2027 with a message that brings the right people to you.<span className="mlam-signature">Find your Mystic Message, and learn by putting it to work in real marketing during the program.</span></h1>
       <p className="join-lead">Over 5 weeks, you’ll find your <em>Mystic Message</em>—your story, your value and your personality—and learn to market your work by doing it. During the program, you’ll create real marketing that reaches your audience in new ways.</p>
       <p className="join-lead join-lead-after"><i>You’ll leave with marketing you’ve already made, and the know-how to keep making more.</i></p>
     </section>

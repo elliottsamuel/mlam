@@ -134,3 +134,6 @@
 .join-direct .join-was { color:rgba(255,255,255,.62); }
 .join-hero h1 .mlam-signature { display:block; margin-top:18px; line-height:1.15; }
 .join-lead-after { margin-top:22px; }
+
+/* Rebel logo: square poster crop */
+.join-logo { width:min(220px,54vw); }
