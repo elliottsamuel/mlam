@@ -55,7 +55,7 @@ function GiftPage() {
         <p>Hi friend,</p>
         <p>I just signed up for Market like a Mystic, a 5-week program on a new approach to marketing, starting January 11, 2027. The host gifted me an extra seat to give to someone I believe in, and I thought of you.</p>
         <p>It’s about finding your <em>Mystic Message</em>: who you are at a deeper level, how you show up, and how you’re seen. Then we put it to work in real marketing, together, during the program.</p>
-        <p>I’m so excited about it, and it would mean a lot to go through it with you. Want to join me?</p>
+        <p>I’m so excited about it, and I’d love for us to go through it together: to cheer each other on, trade ideas, and grow what we’re each building side by side.</p>
         <p className="gift-from">Your friend</p>
       </div>
 
