@@ -41,11 +41,11 @@ const OFFER: { href: string; price: string; was: string; directHref: string; dir
 
 // Draft explanations for Mystic to change.
 const SHARE = [
-  { label: 'On social media', text: 'Stop chasing the algorithm. When your posts sound like you, the right people stop scrolling and start following.' },
+  { label: 'On social media', text: 'Stop chasing the algorithm. When your posts sound like you, the right people stop scrolling and start leaning in.' },
+  { label: 'On your website', text: 'Your website is where someone curious about what you do comes to learn more. You’ll learn to make saying yes the natural choice.' },
   { label: 'Through email', text: 'Your list is the people who already raised their hand. You’ll write emails they look forward to opening, and actually read.' },
-  { label: 'On your website', text: 'Your website is where people who are already curious about what you do come to decide. You’ll learn to make saying yes the natural choice.' },
   { label: 'In in-person conversations', text: 'You’ll confidently talk about what you do in a way that comes from your own passion, and sparks curiosity in the people you’re talking with.' },
-  { label: 'Anywhere else your work deserves to be seen', text: 'Pitches, stages, podcasts, collaborations: once your Mystic Message is clear, it goes with you everywhere you show up.' },
+  { label: 'Anywhere else your work deserves to be seen', text: 'Pitches, stages, podcasts, collaborations: your work becomes an extension of you, and talking about it becomes an extension of who you are and how you show up in the world.' },
 ];
 
 const GROUP_INCLUDES = [
