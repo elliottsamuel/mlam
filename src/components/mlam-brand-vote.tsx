@@ -5,9 +5,11 @@ import punk from '@/assets/mlam/brand-punk.webp';
 import '@/mlam-brand-vote.css';
 
 /* The first thing people see: three directions for the Market Like a Mystic brand, each a poster.
-   Choosing one is a vote for what the brand becomes. Votes go to the midlife-mystic Supabase project
-   through two functions only (cast_brand_vote, brand_vote_tally): one vote per browser, changeable,
-   no names or emails. Counts show once enough people have voted. */
+   Choosing one is a vote for what the brand becomes. Everything goes to the midlife-mystic Supabase project
+   through security-definer functions only: cast_brand_vote and brand_vote_tally (one vote per browser,
+   changeable), brand_vote_email (the voter’s email, for the results), brand_comment and brand_comments_list
+   (one comment per voter; set brand_comments.hidden to take one down). After voting, people leave their email
+   to see the results: shown at once past SHOW_RESULTS_AT votes, otherwise sent on RESULTS_DATE. */
 
 type Key = 'cubist' | 'classic' | 'punk';
 type Direction = { key: Key; numeral: string; name: string; art: string; alt: string; mood: string; palette: [string, string][]; type: string; typeFont: string };
@@ -28,10 +30,14 @@ const DIRECTIONS: Direction[] = [
 ];
 
 const SB = 'https://gnxytgyakfpplgbwnbij.supabase.co/rest/v1/rpc/', SBK = 'sb_publishable_ZCNNbOQYQL9xx_wuzZUciA_BW7q6IH3';
-const STORE = 'mlam-brand-vote', SHOW_RESULTS_AT = 25;
+const STORE = 'mlam-brand-vote', SHOW_RESULTS_AT = 25, RESULTS_DATE = 'Thursday, January 7';
 const rpc = (fn: string, body: object) => fetch(SB + fn, { method: 'POST', headers: { apikey: SBK, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
 const capture = (event: string, props: Record<string, string>) => { try { (window as unknown as { posthog?: { capture: (e: string, p: object) => void } }).posthog?.capture(event, props); } catch { /* analytics is optional */ } };
-type Saved = { visitor: string; direction?: Key; seen?: boolean };
+type Saved = { visitor: string; direction?: Key; seen?: boolean; email?: string; commented?: boolean };
+type Note = { direction: Key; name: string | null; body: string; created_at: string };
+const EMAIL_OK = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+const ago = (iso: string) => { const m = Math.max(1, Math.round((Date.now() - Date.parse(iso)) / 60000)); return m < 60 ? `${m}m` : m < 1440 ? `${Math.round(m / 60)}h` : `${Math.round(m / 1440)}d`; };
+const noBlur = (e: React.MouseEvent) => e.preventDefault(); // keeps the keyboard up when a button is tapped mid-typing
 const load = (): Saved => {
   try { const s = JSON.parse(localStorage.getItem(STORE) || 'null'); if (s?.visitor) return s; } catch { /* fresh */ }
   return { visitor: (crypto.randomUUID?.() || String(Math.random()).slice(2) + Date.now()).replace(/-/g, '') };
@@ -49,17 +55,67 @@ export function MlamBrandVote() {
   const [tally, setTally] = useState<Record<string, number> | null>(null);
   const [sending, setSending] = useState<Key | null>(null);
   const [error, setError] = useState('');
+  const [stage, setStage] = useState<'cards' | 'after'>('cards');
+  const [email, setEmail] = useState('');
+  const [emailErr, setEmailErr] = useState(false);
+  const [notes, setNotes] = useState<Note[]>([]);
+  const [name, setName] = useState('');
+  const [body, setBody] = useState('');
+  const [bodyErr, setBodyErr] = useState(false);
+  const [busy, setBusy] = useState('');
   const track = useRef<HTMLDivElement>(null);
+  const sheet = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const s = load(); setSaved(s);
+    const s = load(); setSaved(s); if (s.email) setEmail(s.email);
     const forced = /[?&]vote\b/.test(location.search);
-    if (!s.direction && !s.seen || forced) { setOpen(true); document.documentElement.classList.add('bv-lock'); }
+    if (!s.direction && !s.seen || forced) { setOpen(true); document.documentElement.classList.add('bv-lock'); if (s.direction) { refresh(); loadNotes(); } }
     capture('brand_vote_shown', { voted: s.direction || 'none' });
   }, []);
 
   const total = tally ? Object.values(tally).reduce((a, b) => a + b, 0) : 0;
   const refresh = () => rpc('brand_vote_tally', {}).then(r => r.ok ? r.json() : []).then((rows: { direction: string; votes: number }[]) => setTally(Object.fromEntries(rows.map(r => [r.direction, Number(r.votes)])))).catch(() => {});
+
+  const loadNotes = () => rpc('brand_comments_list', {}).then(r => r.ok ? r.json() : []).then((rows: Note[]) => setNotes(rows)).catch(() => {});
+
+  const sendEmail = async () => {
+    if (!saved || busy) return;
+    const v = email.trim();
+    if (!EMAIL_OK.test(v)) { setEmailErr(true); return; }
+    setBusy('email'); setError('');
+    try {
+      const r = await rpc('brand_vote_email', { p_visitor: saved.visitor, p_email: v });
+      if (!r.ok) throw new Error(String(r.status));
+      const next = { ...saved, email: v.toLowerCase() }; setSaved(next); save(next);
+      capture('brand_vote_email', { direction: saved.direction || '' });
+      refresh();
+    } catch { setError('That didn’t go through. Check your connection and try again.'); }
+    setBusy('');
+  };
+
+  const sendNote = async () => {
+    if (!saved || busy) return;
+    if (body.trim().length < 2) { setBodyErr(true); return; }
+    setBusy('note'); setError('');
+    try {
+      const r = await rpc('brand_comment', { p_visitor: saved.visitor, p_name: name.trim().slice(0, 40), p_body: body.trim().slice(0, 400) });
+      if (!r.ok) throw new Error(String(r.status));
+      const next = { ...saved, commented: true }; setSaved(next); save(next);
+      capture('brand_vote_comment', { direction: saved.direction || '' });
+      setBody(''); loadNotes();
+    } catch { setError('That didn’t go through. Check your connection and try again.'); }
+    setBusy('');
+  };
+
+  /* forms-on-phones rule 8: once the tap has focused a field, glide it to the middle of the space above the keyboard */
+  const lift = (e: React.FocusEvent<HTMLElement>) => {
+    const el = e.currentTarget, box = sheet.current; if (!box) return;
+    setTimeout(() => {
+      const vh = window.visualViewport?.height || window.innerHeight, r = el.getBoundingClientRect();
+      const want = vh / 2 - r.height / 2, off = r.top - want;
+      if (Math.abs(off) > 14) box.scrollBy({ top: off, behavior: 'smooth' });
+    }, 320);
+  };
 
   const vote = async (k: Key) => {
     if (!saved || sending) return;
@@ -70,7 +126,8 @@ export function MlamBrandVote() {
       if (!r.ok) throw new Error(String(r.status));
       const next = { ...saved, direction: k, seen: true }; setSaved(next); save(next);
       capture('brand_vote_cast', { direction: k });
-      refresh();
+      refresh(); loadNotes(); setStage('after');
+      setTimeout(() => sheet.current?.scrollTo({ top: 0 }), 0);
     } catch { setError('That didn’t go through. Check your connection and try again.'); }
     setSending(null);
   };
@@ -107,7 +164,7 @@ export function MlamBrandVote() {
               <span className="bv-type" style={{ fontFamily: d.typeFont }}>Aa <small>{d.type}</small></span>
             </div>
             {voted === d.key && <p className="bv-yours">Your vote <span aria-hidden="true">✓</span></p>}
-            {voted && total >= SHOW_RESULTS_AT && <div className="bv-bar" aria-label={`${pct}% of votes`}><b style={{ width: pct + '%' }} /><span>{pct}%</span></div>}
+            {voted && saved?.email && total >= SHOW_RESULTS_AT && <div className="bv-bar" aria-label={`${pct}% of votes`}><b style={{ width: pct + '%' }} /><span>{pct}%</span></div>}
           </div>
         </article>;
       })}
@@ -117,10 +174,67 @@ export function MlamBrandVote() {
       {error && <p className="bv-err" role="alert">{error}</p>}
       {!voted && <button type="button" className="bv-pick" disabled={!!sending} onClick={() => vote(DIRECTIONS[active].key)}>{sending ? 'Casting your vote…' : <>Vote for {DIRECTIONS[active].name}</>}</button>}
       {voted && <>
-        <p className="bv-thanks">{voted === DIRECTIONS[active].key ? 'Thank you. ' : <button type="button" className="bv-change" disabled={!!sending} onClick={() => vote(DIRECTIONS[active].key)}>Change my vote to {DIRECTIONS[active].name}</button>}
-          {voted === DIRECTIONS[active].key && (total >= SHOW_RESULTS_AT ? `${total} votes so far.` : `Results open at ${SHOW_RESULTS_AT} votes.`)}</p>
+        <p className="bv-thanks">{voted === DIRECTIONS[active].key ? 'This one has your vote.' : <button type="button" className="bv-change" disabled={!!sending} onClick={() => vote(DIRECTIONS[active].key)}>Change my vote to {DIRECTIONS[active].name}</button>}</p>
         <button type="button" className="bv-enter" onClick={close}>See the program <span aria-hidden="true">→</span></button></>}
       {!voted && <button type="button" className="bv-skip" onClick={close}>Skip to the program</button>}
+      {voted && stage === 'cards' && <button type="button" className="bv-skip" onClick={() => setStage('after')}>Results and comments</button>}
     </div>
+    {voted && afterSheet()}
   </div>;
+
+  function afterSheet() {
+    const mine = DIRECTIONS.find(d => d.key === voted)!;
+    const show = !!saved?.email && total >= SHOW_RESULTS_AT;
+    return <div className={`bv-after${stage === 'after' ? ' bv-after-on' : ''}`} ref={sheet} aria-hidden={stage !== 'after'} inert={stage !== 'after' || undefined}>
+      <div className="bv-after-in">
+        <div className="bv-cast">
+          <img src={mine.art} alt="" />
+          <div><p className="bv-cast-k">Your vote is in</p><p className="bv-cast-name">{mine.name}</p>
+            <button type="button" className="bv-change" onClick={() => setStage('cards')}>Look again or change it</button></div>
+        </div>
+
+        <section className="bv-block">
+          {!saved?.email ? <>
+            <h3>See where the brand is heading.</h3>
+            <p>Leave your email and you’ll see the results. If the votes are still coming in, they’ll be in your inbox on {RESULTS_DATE}.</p>
+            <form className="bv-form" noValidate onSubmit={e => { e.preventDefault(); sendEmail(); }}>
+              <label className={`bv-field${emailErr ? ' bv-bad' : ''}`}><span className="sr-only">Email</span>
+                <input type="email" inputMode="email" autoComplete="email" placeholder="you@example.com" value={email} onFocus={lift} onChange={e => { setEmail(e.target.value); setEmailErr(false); }} /></label>
+              {emailErr && <p className="bv-hint">That email doesn’t look quite right.</p>}
+              <button type="submit" className="bv-pick" onMouseDown={noBlur} disabled={busy === 'email'}>{busy === 'email' ? 'Sending…' : 'Show me the results'}</button>
+            </form>
+          </> : show ? <>
+            <h3>Where it stands</h3>
+            <ul className="bv-results">{DIRECTIONS.map(d => { const pct = Math.round(((tally?.[d.key] || 0) / total) * 100); return <li key={d.key} className={d.key === voted ? 'bv-res-mine' : undefined}>
+              <img src={d.art} alt="" /><div><p>{d.name}<b>{pct}%</b></p><div className="bv-bar"><b style={{ width: pct + '%' }} /></div></div></li>; })}</ul>
+            <p className="bv-small">{total} votes so far. The final count goes to your inbox on {RESULTS_DATE}.</p>
+          </> : <>
+            <h3>The votes are still coming in.</h3>
+            <p>Thank you. You’ll get the results by email on {RESULTS_DATE}.</p>
+          </>}
+        </section>
+
+        <section className="bv-block">
+          <h3>{saved?.commented ? 'Thanks for adding your voice.' : `Why ${mine.name}?`}</h3>
+          <p>{saved?.commented ? 'You can change what you wrote any time.' : 'What did it make you feel? Others will see what you write, next to your vote.'}</p>
+          <form className="bv-form" noValidate onSubmit={e => { e.preventDefault(); sendNote(); }}>
+            <label className={`bv-field bv-area${bodyErr ? ' bv-bad' : ''}`}><span className="sr-only">Your comment</span>
+              <textarea rows={3} maxLength={400} placeholder="It made me feel…" value={body} onFocus={lift} onChange={e => { setBody(e.target.value); setBodyErr(false); }} /></label>
+            {bodyErr && <p className="bv-hint">Write a few words first.</p>}
+            <div className="bv-row">
+              <label className="bv-field"><span className="sr-only">Your first name (optional)</span>
+                <input type="text" autoComplete="given-name" maxLength={40} placeholder="First name (optional)" value={name} onFocus={lift} onChange={e => setName(e.target.value)} /></label>
+              <button type="submit" className="bv-pick bv-post" onMouseDown={noBlur} disabled={busy === 'note'}>{busy === 'note' ? 'Posting…' : 'Post'}</button>
+            </div>
+          </form>
+          {notes.length > 0 && <ul className="bv-notes">{notes.map((n, i) => { const d = DIRECTIONS.find(x => x.key === n.direction); return <li key={i}>
+            <p className="bv-note-head"><span className={`bv-chip bv-chip-${n.direction}`}>{d?.name}</span><b>{n.name || 'Someone'}</b><time>{ago(n.created_at)}</time></p>
+            <p className="bv-note-body">{n.body}</p></li>; })}</ul>}
+        </section>
+
+        {error && <p className="bv-err" role="alert">{error}</p>}
+        <div className="bv-after-foot"><button type="button" className="bv-enter" onMouseDown={noBlur} onClick={close}>See the program <span aria-hidden="true">→</span></button></div>
+      </div>
+    </div>;
+  }
 }

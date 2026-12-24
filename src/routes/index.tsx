@@ -386,17 +386,27 @@ function MlamPage() {
       <div className="mlam-audience" ref={audience}><div className="mlam-audience-frame">
         <div className="mlam-audience-who">
           <p className="mlam-audience-kicker">Market Like a Mystic is for</p>
-          <ul className="mlam-audience-list"><li style={{'--i':'var(--a-i0)'} as CSSProperties}><span>creatives,</span></li><li style={{'--i':'var(--a-i1)'} as CSSProperties}><span>free thinkers,</span></li><li style={{'--i':'var(--a-i2)'} as CSSProperties}><span>and <em>visionaries,</em></span></li></ul>
-          <p className="mlam-audience-impact">who are ready to<br />have a bigger impact.</p>
+          <ul className="mlam-audience-list"><li style={{'--i':'var(--a-i0)'} as CSSProperties}><span>artists,</span></li><li style={{'--i':'var(--a-i1)'} as CSSProperties}><span>creators,</span></li><li style={{'--i':'var(--a-i2)'} as CSSProperties}><span>and <em>visionaries,</em></span></li></ul>
+          <p className="mlam-audience-impact">who are already<br />good enough.</p>
         </div>
-        <p className="mlam-audience-promise">In 5 weeks, you’ll clarify your <em>Mystic Message</em> and learn a new approach to drawing <strong>valuable customers</strong> to <strong>your work</strong>.</p>
+        <p className="mlam-audience-promise">In 5 weeks, you’ll clarify your <em>Mystic Message</em> and use it to make <strong>five real pieces of marketing</strong>: an email, a social post, your website copy, a paid ad, and one of your choosing.</p>
       </div></div>
+      <div className="mlam-greats">
+        <p className="mlam-greats-kicker">The thing nobody tells artists</p>
+        <h2 className="mlam-greats-title">You don’t need to get any better.</h2>
+        <p className="mlam-reveal">Marketing is shaping perception. That’s all it is. Every post, every email, every word on your website shapes how people see you.</p>
+        <p className="mlam-reveal">Look at the artists we call legendary. Their work was extraordinary, and so was the way the world came to see them. Part of what made them legends is something you could call marketing.</p>
+        <p className="mlam-reveal mlam-greats-turn">There’s no connection between the quality of your work and what you get paid for it.</p>
+        <p className="mlam-reveal">What you’re paid comes from how people value you. And how people value you is shaped by how you market yourself.</p>
+        <p className="mlam-reveal mlam-greats-land">So you don’t need to work harder. You’re already so good. Learn to shape how you’re seen, and you get to go back to simply loving your craft.</p>
+      </div>
       <h2 className="mlam-outcomes-heading">What is a Mystic Message?</h2>
       <p className="mlam-outcomes-lead">Your Mystic Message is what marketers refer to as a brand. But your Mystic Message is much more than a brand.</p>
       <p className="mlam-outcomes-bridge mlam-reveal">Your Mystic Message<br />includes your&hellip;</p>
       <ol className="mlam-outcomes">{([['Story','You already know your personal story is a critical ingredient to your success. The question is, what’s the right way to share it?'],['Value','Reaching a larger audience requires being exceedingly clear—on an intuitive level—about the unique benefit you offer.'],['Personality','This is where you get to not just have fun, but do it in a way that’s good for business.']] as const).map(([title,text],i)=><li className="mlam-reveal" key={title} data-open={openParts.includes(i) || undefined}><div className="mlam-outcome-art"><img src={[step2, step1, step3][i]} alt="" width={303} height={1024} loading="eager" /><span>0{i+1}</span></div><div className="mlam-outcome-copy"><h3><button type="button" className="mlam-part-toggle" aria-expanded={openParts.includes(i)} aria-controls={`mlam-part-${i}`} onClick={() => togglePart(i, title)}>{title}<i className="mlam-chev" aria-hidden="true" /></button></h3><div className="mlam-disclose" id={`mlam-part-${i}`} data-open={openParts.includes(i) || undefined} inert={!openParts.includes(i) || undefined}><div className="mlam-disclose-in"><p>{text}</p></div></div></div></li>)}</ol>
       <p className="mlam-callout"><span className="mlam-callout-kicker" aria-hidden="true">✦</span><span className="mlam-callout-opening mlam-reveal"><em className="mlam-callout-title" data-text="Market like a Mystic">Market like a Mystic</em>{' '}is a <span className="mlam-callout-strong">new approach</span> to marketing, created by a</span>{' '}<span className="mlam-callout-credentials mlam-reveal"><em>former Tesla designer,</em>{' '}<em>Stanford lecturer,</em></span>{' '}<span className="mlam-callout-inventor mlam-reveal">named inventor on over <span className="mlam-callout-patents"><span className="mlam-callout-num">100</span>{' '}patents,</span></span>{' '}<span className="mlam-callout-belief mlam-reveal">and believer in the power of <em>good ideas</em>{' '}to change the world.</span></p>
     </section>
+    <section className="mlam-section mlam-look"><p className="mlam-reveal mlam-look-big">Take a good look around.</p><p className="mlam-reveal">This is the last time you’ll be right here. Once you take charge of how you’re seen, it’s up to you to decide who you want to be.</p><p className="mlam-reveal">One day you’ll look back on this moment and miss it. It’s a special one.</p></section>
     <section className="mlam-section mlam-agenda"><div className="mlam-agenda-head"><h2>Find your Mystic Message in 5 weeks</h2><p className="mlam-agenda-date">Starting January 11, 2027</p></div>
       <div className="mlam-week-journey" data-deck><div className="mlam-week-stack">{MLAM_WEEKS.map(renderWeek)}</div></div>
     </section>
