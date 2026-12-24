@@ -9,6 +9,7 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/compone
 import { MlamTrack } from '@/components/mlam-track';
 import { MlamTeam } from '@/components/mlam-team';
 import { MlamIntro } from '@/components/mlam-intro';
+import { MlamBrandVote } from '@/components/mlam-brand-vote';
 import { MlamIcons } from '@/components/mlam-icons';
 import { mlamIconsJourney, MLAM_ICONS_START, MLAM_ICONS_SPAN, MLAM_ICONS_COUNT } from '@/lib/mlam-icons';
 import { MlamScenicVideo } from '@/components/mlam-scenic-video';
@@ -351,6 +352,7 @@ function MlamPage() {
   };
   return <main className="mlam-page" ref={page} style={{ '--doc-font':font, '--doc-size':size, '--doc-color':textColor, '--doc-bg':background } as CSSProperties}>
     <MlamIntro />
+    <MlamBrandVote />
     <MlamBar />
     <h1 className="sr-only">Market like a Mystic</h1>
     <section className="mlam-opening" ref={opening} aria-label="From the document to the heart"><div className="mlam-stage" ref={stage}>
