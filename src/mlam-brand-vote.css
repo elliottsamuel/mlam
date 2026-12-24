@@ -158,3 +158,8 @@ html.bv-lock, html.bv-lock body { overflow: hidden; }
 .bv-up span { font-size: 18px; line-height: .8; animation: bvNudge 2.4s ease-in-out 2.6s infinite; }
 @keyframes bvNudge { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-5px); } }
 .bv-foot { touch-action: pan-y; }
+
+/* the site’s header bar (with Enroll) stays visible above the vote */
+.bv { top: calc(56px + env(safe-area-inset-top)); padding-top: 14px; --bv-chrome: 352px; }
+@media (min-height: 820px) { .bv { --bv-chrome: 382px; } }
+body:has(.bv) .mlam-bar { z-index: 310; }
