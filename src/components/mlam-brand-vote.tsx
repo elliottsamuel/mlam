@@ -47,6 +47,16 @@ const save = (s: Saved) => { try { localStorage.setItem(STORE, JSON.stringify(s)
 /* MARKET LIKE A MYSTIC, with the six letters that spell ARTIST marked */
 const WORD = 'MARKET LIKE A MYSTIC', ARTIST_AT = [1, 2, 5, 8, 16, 17];
 
+/* the poster this visitor voted for (or null), kept in step when they vote or change it */
+export function useBrandPick() {
+  const [pick, setPick] = useState<{ key: Key; name: string; art: string; alt: string } | null>(null);
+  useEffect(() => {
+    const read = () => { const k = load().direction; const d = DIRECTIONS.find(x => x.key === k); setPick(d ? { key: d.key, name: d.name, art: d.art, alt: d.alt } : null); };
+    read(); addEventListener('mlam-brand-vote', read); return () => removeEventListener('mlam-brand-vote', read);
+  }, []);
+  return pick;
+}
+
 export function MlamBrandVote() {
   const [open, setOpen] = useState(false);
   const [leaving, setLeaving] = useState(false);
@@ -125,7 +135,7 @@ export function MlamBrandVote() {
       const src = new URLSearchParams(location.search).get('ref') || '';
       const r = await rpc('cast_brand_vote', { p_visitor: saved.visitor, p_direction: k, p_source: src || null });
       if (!r.ok) throw new Error(String(r.status));
-      const next = { ...saved, direction: k, seen: true }; setSaved(next); save(next);
+      const next = { ...saved, direction: k, seen: true }; setSaved(next); save(next); dispatchEvent(new Event('mlam-brand-vote'));
       capture('brand_vote_cast', { direction: k });
       refresh(); loadNotes(); setStage('after');
       setTimeout(() => sheet.current?.scrollTo({ top: 0 }), 0);
@@ -156,7 +166,7 @@ export function MlamBrandVote() {
   return <div className={`bv${leaving ? ' bv-leave' : ''}${voted ? ' bv-voted' : ''}`} onTouchStart={onTouchStart} onTouchMove={onTouchMove} onTouchEnd={() => { swipe.current = null; }} onWheel={onWheel} role="dialog" aria-modal="true" aria-label="Choose the direction of the Market Like a Mystic brand">
     <div className="bv-head">
       <p className="bv-word" aria-label="Market Like a Mystic">{WORD.split('').map((ch, i) => <span key={i} className={ARTIST_AT.includes(i) ? 'bv-a' : undefined} style={{ '--k': ARTIST_AT.indexOf(i) } as React.CSSProperties}>{ch === ' ' ? '\u00a0' : ch}</span>)}</p>
-      <h2 className="bv-title">Choose what this becomes.</h2>
+      <h2 className="bv-title">Vote on your favorite.</h2>
       <p className="bv-sub">Three directions for the brand. Your choice is a vote for the one we take.</p>
     </div>
     <div className="bv-track" ref={track} onScroll={onScroll}>

@@ -1141,3 +1141,8 @@ html:has(.mlam-page), body:has(.mlam-page) { background:var(--mlam-night); }
 .mlam-look p { max-width:620px; margin:0 auto 18px; font:22px/1.5 Georgia,serif!important; }
 .mlam-look .mlam-look-big { margin-bottom:28px; font:italic 56px/1.1 Georgia,serif!important; color:var(--brand-pink); }
 @media(max-width:700px) { .mlam-greats { margin:60px 0 80px; }.mlam-greats-title { font-size:42px!important; }.mlam-greats p:not(.mlam-greats-kicker) { font-size:19px!important; }.mlam-greats .mlam-greats-turn { font-size:26px!important; }.mlam-look .mlam-look-big { font-size:38px!important; }.mlam-look p { font-size:18px!important; } }
+
+/* the logo frame shows the poster this visitor voted for */
+.mlam-glam-pick { position:relative; margin:0; display:flex; flex-direction:column; align-items:center; gap:12px; }
+.mlam-glam-pick img { width:auto; height:min(64svh, 118vw); aspect-ratio:4 / 5; object-fit:cover; border-radius:14px; box-shadow:0 0 0 2px #ec4c8c, 0 30px 70px -20px rgba(236,76,140,.7); transform:scale(calc(1 + var(--beat,0) * .006)); }
+.mlam-glam-pick figcaption { font:600 11px/1 'DM Sans', sans-serif; letter-spacing:.16em; text-transform:uppercase; color:#ff8fc0; }

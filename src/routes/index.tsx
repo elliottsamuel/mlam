@@ -9,7 +9,7 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/compone
 import { MlamTrack } from '@/components/mlam-track';
 import { MlamTeam } from '@/components/mlam-team';
 import { MlamIntro } from '@/components/mlam-intro';
-import { MlamBrandVote } from '@/components/mlam-brand-vote';
+import { MlamBrandVote, useBrandPick } from '@/components/mlam-brand-vote';
 import { MlamIcons } from '@/components/mlam-icons';
 import { mlamIconsJourney, MLAM_ICONS_START, MLAM_ICONS_SPAN, MLAM_ICONS_COUNT } from '@/lib/mlam-icons';
 import { MlamScenicVideo } from '@/components/mlam-scenic-video';
@@ -153,6 +153,7 @@ function brandPhrase() {
 
 function MlamPage() {
   const stage = useRef<HTMLDivElement>(null), opening = useRef<HTMLElement>(null), page = useRef<HTMLElement>(null), pin = useRef<HTMLDivElement>(null), audience = useRef<HTMLDivElement>(null);
+  const pick = useBrandPick();
   const [font, setFont] = useState(FONTS[1]?.value ?? 'Arial'); const [size, setSize] = useState(80);
   const [fontMenuOpen, setFontMenuOpen] = useState(false);
   const fontTag = useRef<HTMLSpanElement>(null);
@@ -380,7 +381,7 @@ function MlamPage() {
         const destination = index < 0 ? 2.2 : index >= MLAM_ICONS_COUNT ? MLAM_ICONS_START + MLAM_ICONS_SPAN + .8 : MLAM_ICONS_START + index * 1.25 + .6;
         window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().top + destination * h, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
       }} />
-      <div className="mlam-glam" role="img" aria-label="Market like a Mystic—chrome lettering and glowing pink and yellow neon."><div className="mlam-glam-atmosphere" style={{ '--glam-art': `url(${glamAtmosphere})` } as CSSProperties} /><img src={glam} alt="" width={1152} height={768} fetchPriority="high" /><span className="mlam-glam-caption">A 5-week experiential program · January 2027</span></div>
+      <div className="mlam-glam" role="img" aria-label="Market like a Mystic—chrome lettering and glowing pink and yellow neon."><div className="mlam-glam-atmosphere" style={{ '--glam-art': `url(${glamAtmosphere})` } as CSSProperties} />{pick ? <figure className="mlam-glam-pick"><img src={pick.art} alt={pick.alt} width={1080} height={1350} /><figcaption>Your pick · {pick.name}</figcaption></figure> : <img src={glam} alt="" width={1152} height={768} fetchPriority="high" />}<span className="mlam-glam-caption">A 5-week experiential program · January 2027</span></div>
     </div></section>
     <section className="mlam-section mlam-program"><div className="mlam-audience-backdrop" aria-hidden="true" /><div className="mlam-program-pin" ref={pin}><div className="mlam-program-frame"><img className="mlam-program-card" src={mysticCard.url} alt="Find your Mystic Message in 5 Weeks. With The Midlife Mystic." width={1060} height={1484} loading="eager" /></div></div>
       <div className="mlam-audience" ref={audience}><div className="mlam-audience-frame">
