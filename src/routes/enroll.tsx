@@ -6,7 +6,8 @@ import { Button } from '@/components/ui/button';
 import { submitMlamSignup } from '@/lib/mlam-signup.functions';
 import { liveEmailSchema } from '@/lib/live';
 import { isTrackingOptedOut, visitSource } from '@/lib/track';
-import rebel from '@/assets/mlam/brand-punk-square.webp';
+import rebel from '@/assets/mlam/brand-punk.webp';
+import cosmicWide from '@/assets/mlam/cosmic-wide.webp';
 import step1 from '@/assets/mlam/step-1.jpg';
 import step4 from '@/assets/mlam/step-4.jpg';
 import step5 from '@/assets/mlam/step-5.jpg';
@@ -33,11 +34,12 @@ const OFFER: { href: string; price: string; was: string; directHref: string; dir
   directPrice: '$5,000',
   directWas: '$10,000',
   bonuses: [
-    { kind: 'ticket', art: mysticCard.url, title: 'A bonus ticket', text: 'Fully transferable: give it to a friend, or sell it.' },
-    { kind: 'cosmic', art: cosmicThumb, title: 'A seat in Cosmic Creativity', text: 'For the next 5 people only. My 5-week experience design workshop, starting March 22, 2027. A $25,000 value.' },
-    { kind: 'method', art: mmLake, title: 'The Mystic Method', text: 'A new tool for updating your business’s marketing or design strategy on your own, anytime you want.' },
+    { kind: 'ticket', art: mysticCard.url, title: 'A bonus ticket', text: 'The perfect holiday present for a friend, or for someone in your life who’s also committed to building a meaningful dream. Bring them along, or sell it.' },
+    { kind: 'method', art: mmLake, title: 'The Mystic Method', text: 'A tool I’m currently working on for evolving your marketing or design strategy anytime you want, even after the program.' },
   ],
 };
+
+const SHARE = ['On social media', 'Through email', 'On your website', 'In in-person conversations', 'Anywhere else your work deserves to be seen'];
 
 const GROUP_INCLUDES = [
   'Weekly live interactive workshops with me, with times offered for different time zones.',
@@ -86,10 +88,12 @@ function JoinPage() {
   }, []);
   return <main className="mlam-page join-page">
     <section className="join-hero">
-      <a className="join-logo" href={import.meta.env.BASE_URL} aria-label="Market like a Mystic home"><img src={rebel} alt="Market like a Mystic, hand-lettered in ink" width={1080} height={1080} /></a>
+      <a className="join-logo" href={import.meta.env.BASE_URL} aria-label="Market like a Mystic home"><img src={rebel} alt="Market like a Mystic, hand-lettered in ink on a sketchbook page" width={1080} height={1350} /></a>
       <p className="mlam-kicker">5 weeks · {START}</p>
       <h1>Start 2027 with a message that brings the right people to you.<span className="mlam-signature">Find your Mystic Message, and learn by putting it to work in real marketing during the program.</span></h1>
-      <p className="join-lead">Over 5 weeks, you’ll find your <em>Mystic Message</em>—your story, your value and your personality—and learn to market your work by doing it. During the program, you’ll create real marketing that reaches your audience in new ways.</p>
+      <p className="join-lead"><b>It isn’t about working harder.</b> When your message is clear, the right people find you.</p>
+      <p className="join-lead join-lead-next">Your <em>Mystic Message</em> is who you are at a deeper level: how you show up, and how you’re seen. When you dial that in, you attract your people, and they naturally want to say yes.</p>
+      <div className="join-share"><strong>You’ll know exactly how to share your work, wherever you show up:</strong><ul>{SHARE.map(item => <li key={item}>{item}</li>)}</ul></div>
       <p className="join-lead join-lead-after"><i>You’ll leave with marketing you’ve already made, and the know-how to keep making more.</i></p>
     </section>
 
@@ -102,6 +106,8 @@ function JoinPage() {
           <p className="join-price"><s className="join-was">{OFFER.was}</s> {OFFER.price}</p>
           <p className="join-price-note">50% off · 5 weeks · {START}</p>
           <div className="join-xmas"><strong>Enroll this week and get</strong><ul>{OFFER.bonuses.map(b => <li key={b.title} className={`join-bonus join-bonus-${b.kind}`}><span className="join-bonus-art"><img src={b.art} alt="" loading="lazy" /></span><span className="join-bonus-text"><b>{b.title}</b><span>{b.text}</span></span></li>)}</ul></div>
+          <p className="join-gift">If there’s someone in your life who’s building something, and you’d love to go through this together, this might be the most meaningful gift you give this year.<b>Enroll by the end of this week, and their seat is on me.</b></p>
+          <div className="join-cosmic"><img src={cosmicWide} alt="Cosmic Creativity" loading="lazy" width={1000} height={620} /><p className="join-cosmic-tag">For the next 5 people only</p><p className="join-cosmic-title">A seat in Cosmic Creativity</p><p>My 5-week experience design workshop, starting March 22, 2027.</p><p className="join-cosmic-value">I’ll be selling this program for $25,000.</p></div>
         </> : <>
           <p className="join-price">$5,000</p>
           <p className="join-price-note">5 weeks · {START}</p>
