@@ -29,7 +29,7 @@ const OFFER: { href: string; price: string; was: string; bonuses: string[] } | n
   bonuses: [
     'A bonus ticket. It’s fully transferable: give it to a friend, or pass it on however you like.',
     'A seat in Cosmic Creativity, my 5-week experience design workshop, starting March 22, 2027 ($25,000 value). This one is just for you.',
-    'The Mystic Method, the program I’m building now, when it’s ready.',
+    'The Mystic Method, a new tool for developing a marketing and design strategy for your business.',
   ],
 };
 
