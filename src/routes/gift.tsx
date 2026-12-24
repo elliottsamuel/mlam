@@ -1,4 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
+import { useServerFn } from '@tanstack/react-start';
+import { submitMlamSignup } from '@/lib/mlam-signup.functions';
+import { liveEmailSchema } from '@/lib/live';
 import { createFileRoute } from '@tanstack/react-router';
 import { track } from '@/lib/track';
 import mysticCard from '@/assets/mlam/calligrapher-mystic-card.webp.asset.json';
@@ -9,7 +12,6 @@ import '@/gift.css';
 
 // The bonus ticket, as an invitation the buyer shares with the person they’re giving it to.
 // Draft words for Mystic to change.
-const CLAIM = 'mailto:guide@midlife-mystic.com?subject=' + encodeURIComponent('Claiming my Market like a Mystic seat');
 
 export const Route = createFileRoute('/gift')({
   head: () => ({
@@ -67,10 +69,37 @@ function GiftPage() {
         <div className="gift-paid"><dt>Paid</dt><dd>In full, with love</dd></div>
       </dl>
 
-      <a className="gift-claim" href={CLAIM} onClick={() => track('gift_claim')}>Claim my seat</a>
-      <p className="gift-note">Let the host know you’re in, and your seat will be saved, with everything you need before we start.</p>
+      <GiftClaim />
     </article>
 
     <a className="gift-home" href={import.meta.env.BASE_URL} target="_blank" rel="noopener"><img src={rebel} alt="" width={1080} height={1350} />See what the program is about</a>
   </main>;
+}
+
+// The friend claims the seat with their email: it goes to the existing Kit form, marked “gift-claim”.
+// Follows patterns/forms-on-phones.md: no focus moves, the keyboard stays up, errors glow instead of grabbing focus.
+function GiftClaim() {
+  const send = useServerFn(submitMlamSignup);
+  const [email, setEmail] = useState('');
+  const [state, setState] = useState<'idle' | 'saving' | 'done'>('idle');
+  const [error, setError] = useState('');
+  const submit = async (event: FormEvent) => {
+    event.preventDefault(); if (state === 'saving') return;
+    const parsed = liveEmailSchema.safeParse(email);
+    if (!parsed.success) { setError('Please enter a valid email address.'); return; }
+    setState('saving'); setError('');
+    try {
+      await send({ data: { email: parsed.data, formId: 'gift-claim', source: 'mlam-gift' } });
+      setState('done'); track('gift_claim');
+    } catch { setState('idle'); setError('We couldn’t save your email. Please try again.'); }
+  };
+  if (state === 'done') return <div className="gift-claimed" role="status"><b>Your seat is saved.</b><span>Watch your inbox: everything you need will arrive before we start on January 11.</span></div>;
+  return <form className="gift-form" onSubmit={submit} noValidate>
+    <label htmlFor="gift-email">Claim your seat with your email</label>
+    <div className="gift-form-row">
+      <input id="gift-email" type="email" inputMode="email" autoComplete="email" enterKeyHint="send" autoCapitalize="off" spellCheck={false} placeholder="you@example.com" value={email} aria-invalid={error ? true : undefined} aria-describedby={error ? 'gift-email-error' : undefined} data-error={error ? true : undefined} onChange={e => { setEmail(e.target.value); if (error) setError(''); }} />
+      <button type="submit" disabled={state === 'saving'}>{state === 'saving' ? 'Saving…' : 'Claim my seat'}</button>
+    </div>
+    <p className="gift-form-error" id="gift-email-error" aria-live="polite">{error}</p>
+  </form>;
 }
