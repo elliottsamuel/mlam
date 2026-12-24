@@ -141,3 +141,20 @@ html.bv-lock, html.bv-lock body { overflow: hidden; }
 .bv-chip-classic { background: #f3ead8; color: #141414; }
 .bv-chip-punk { background: #ffe24a; color: #111; }
 .bv-after-foot { display: flex; justify-content: center; margin-top: 26px; }
+
+/* after voting: a thank-you, not a form. One quiet line for the result, and other people’s words with a small, optional way in */
+.bv-quiet { margin-top: 22px; }
+.bv-quiet p, .bv-quiet-done { margin: 0 0 10px; font-size: 15px; line-height: 1.45; color: rgba(246, 239, 226, .82); }
+.bv-quiet-done { margin-top: 22px; }
+.bv-voices { margin-top: 28px; }
+.bv-voices h3 { margin: 0 0 10px; font: 400 20px/1.2 'Fraunces', Georgia, serif; }
+.bv-voices .bv-add { display: inline-block; margin-top: 10px; padding: 6px 0; font-size: 14px; color: rgba(246, 239, 226, .7); }
+.bv-voices .bv-form { margin-top: 10px; }
+
+/* leaving: the posters lift up and away, uncovering the first frame of the page */
+.bv-leave { opacity: 0; transform: translateY(-100%); transition: transform .7s cubic-bezier(.6, 0, .25, 1), opacity .7s ease-in; }
+.bv-up { display: flex; flex-direction: column; align-items: center; gap: 2px; margin-top: 6px; padding: 6px 12px; border: 0; background: none; cursor: pointer;
+  color: rgba(246, 239, 226, .55); font: 500 12px/1 'DM Sans', sans-serif; letter-spacing: .04em; }
+.bv-up span { font-size: 18px; line-height: .8; animation: bvNudge 2.4s ease-in-out 2.6s infinite; }
+@keyframes bvNudge { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-5px); } }
+.bv-foot { touch-action: pan-y; }

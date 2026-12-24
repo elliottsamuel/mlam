@@ -63,13 +63,14 @@ export function MlamBrandVote() {
   const [body, setBody] = useState('');
   const [bodyErr, setBodyErr] = useState(false);
   const [busy, setBusy] = useState('');
+  const [noteOpen, setNoteOpen] = useState(false);
   const track = useRef<HTMLDivElement>(null);
   const sheet = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const s = load(); setSaved(s); if (s.email) setEmail(s.email);
     const forced = /[?&]vote\b/.test(location.search);
-    if (!s.direction && !s.seen || forced) { setOpen(true); document.documentElement.classList.add('bv-lock'); if (s.direction) { refresh(); loadNotes(); } }
+    void forced; setOpen(true); document.documentElement.classList.add('bv-lock'); if (s.direction) { refresh(); loadNotes(); }
     capture('brand_vote_shown', { voted: s.direction || 'none' });
   }, []);
 
@@ -102,7 +103,7 @@ export function MlamBrandVote() {
       if (!r.ok) throw new Error(String(r.status));
       const next = { ...saved, commented: true }; setSaved(next); save(next);
       capture('brand_vote_comment', { direction: saved.direction || '' });
-      setBody(''); loadNotes();
+      setBody(''); setNoteOpen(false); loadNotes();
     } catch { setError('That didn’t go through. Check your connection and try again.'); }
     setBusy('');
   };
@@ -141,11 +142,18 @@ export function MlamBrandVote() {
 
   const onScroll = () => { const el = track.current; if (!el) return; const w = el.firstElementChild ? (el.firstElementChild as HTMLElement).offsetWidth : el.clientWidth; setActive(Math.max(0, Math.min(2, Math.round(el.scrollLeft / (w + 16))))); };
   const go = (i: number) => { const el = track.current; if (!el) return; const card = el.children[i] as HTMLElement; el.scrollTo({ left: card.offsetLeft - (el.clientWidth - card.offsetWidth) / 2, behavior: 'smooth' }); };
-  useEffect(() => { if (open) setTimeout(() => go(0), 0); }, [open]);
+  useEffect(() => { if (!open) return; const i = Math.max(0, DIRECTIONS.findIndex(d => d.key === saved?.direction)); setActive(i); setTimeout(() => go(i), 0); }, [open]);
+  /* not voting is fine: swipe up (or scroll down) and the posters lift away to the page beneath */
+  const swipe = useRef<{ x: number; y: number } | null>(null);
+  const onTouchStart = (e: React.TouchEvent) => { if (stage !== 'cards') return; const t = e.touches[0]!; swipe.current = { x: t.clientX, y: t.clientY }; };
+  const onTouchMove = (e: React.TouchEvent) => { const s0 = swipe.current; if (!s0) return; const t = e.touches[0]!, dx = t.clientX - s0.x, dy = t.clientY - s0.y;
+    if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 12) { swipe.current = null; return; }
+    if (dy < -56) { swipe.current = null; close(); } };
+  const onWheel = (e: React.WheelEvent) => { if (stage === 'cards' && e.deltaY > 24 && Math.abs(e.deltaY) > Math.abs(e.deltaX)) close(); };
 
   if (!open) return null;
   const voted = saved?.direction;
-  return <div className={`bv${leaving ? ' bv-leave' : ''}${voted ? ' bv-voted' : ''}`} role="dialog" aria-modal="true" aria-label="Choose the direction of the Market Like a Mystic brand">
+  return <div className={`bv${leaving ? ' bv-leave' : ''}${voted ? ' bv-voted' : ''}`} onTouchStart={onTouchStart} onTouchMove={onTouchMove} onTouchEnd={() => { swipe.current = null; }} onWheel={onWheel} role="dialog" aria-modal="true" aria-label="Choose the direction of the Market Like a Mystic brand">
     <div className="bv-head">
       <p className="bv-word" aria-label="Market Like a Mystic">{WORD.split('').map((ch, i) => <span key={i} className={ARTIST_AT.includes(i) ? 'bv-a' : undefined} style={{ '--k': ARTIST_AT.indexOf(i) } as React.CSSProperties}>{ch === ' ' ? '\u00a0' : ch}</span>)}</p>
       <h2 className="bv-title">Choose what this becomes.</h2>
@@ -175,9 +183,8 @@ export function MlamBrandVote() {
       {!voted && <button type="button" className="bv-pick" disabled={!!sending} onClick={() => vote(DIRECTIONS[active].key)}>{sending ? 'Casting your vote…' : <>Vote for {DIRECTIONS[active].name}</>}</button>}
       {voted && <>
         <p className="bv-thanks">{voted === DIRECTIONS[active].key ? 'This one has your vote.' : <button type="button" className="bv-change" disabled={!!sending} onClick={() => vote(DIRECTIONS[active].key)}>Change my vote to {DIRECTIONS[active].name}</button>}</p>
-        <button type="button" className="bv-enter" onClick={close}>See the program <span aria-hidden="true">→</span></button></>}
-      {!voted && <button type="button" className="bv-skip" onClick={close}>Skip to the program</button>}
-      {voted && stage === 'cards' && <button type="button" className="bv-skip" onClick={() => setStage('after')}>Results and comments</button>}
+        {stage === 'cards' && <button type="button" className="bv-skip" onClick={() => setStage('after')}>Results and comments</button>}</>}
+      <button type="button" className="bv-up" onClick={close} aria-label="Go to the program"><span aria-hidden="true">⌃</span>Swipe up for the program</button>
     </div>
     {voted && afterSheet()}
   </div>;
@@ -193,43 +200,40 @@ export function MlamBrandVote() {
             <button type="button" className="bv-change" onClick={() => setStage('cards')}>Look again or change it</button></div>
         </div>
 
-        <section className="bv-block">
-          {!saved?.email ? <>
-            <h3>See where the brand is heading.</h3>
-            <p>Leave your email and you’ll see the results. If the votes are still coming in, they’ll be in your inbox on {RESULTS_DATE}.</p>
-            <form className="bv-form" noValidate onSubmit={e => { e.preventDefault(); sendEmail(); }}>
+        {!saved?.email ? <form className="bv-quiet" noValidate onSubmit={e => { e.preventDefault(); sendEmail(); }}>
+            <p>Curious which one wins? I’ll email you the result on {RESULTS_DATE}.</p>
+            <div className="bv-row">
               <label className={`bv-field${emailErr ? ' bv-bad' : ''}`}><span className="sr-only">Email</span>
-                <input type="email" inputMode="email" autoComplete="email" placeholder="you@example.com" value={email} onFocus={lift} onChange={e => { setEmail(e.target.value); setEmailErr(false); }} /></label>
-              {emailErr && <p className="bv-hint">That email doesn’t look quite right.</p>}
-              <button type="submit" className="bv-pick" onMouseDown={noBlur} disabled={busy === 'email'}>{busy === 'email' ? 'Sending…' : 'Show me the results'}</button>
-            </form>
-          </> : show ? <>
+                <input type="email" inputMode="email" autoComplete="email" placeholder="Your email" value={email} onFocus={lift} onChange={e => { setEmail(e.target.value); setEmailErr(false); }} /></label>
+              <button type="submit" className="bv-pick bv-post" onMouseDown={noBlur} disabled={busy === 'email'}>{busy === 'email' ? '…' : 'Tell me'}</button>
+            </div>
+            {emailErr && <p className="bv-hint">That email doesn’t look quite right.</p>}
+          </form>
+        : show ? <section className="bv-block">
             <h3>Where it stands</h3>
             <ul className="bv-results">{DIRECTIONS.map(d => { const pct = Math.round(((tally?.[d.key] || 0) / total) * 100); return <li key={d.key} className={d.key === voted ? 'bv-res-mine' : undefined}>
               <img src={d.art} alt="" /><div><p>{d.name}<b>{pct}%</b></p><div className="bv-bar"><b style={{ width: pct + '%' }} /></div></div></li>; })}</ul>
             <p className="bv-small">{total} votes so far. The final count goes to your inbox on {RESULTS_DATE}.</p>
-          </> : <>
-            <h3>The votes are still coming in.</h3>
-            <p>Thank you. You’ll get the results by email on {RESULTS_DATE}.</p>
-          </>}
-        </section>
+          </section>
+        : <p className="bv-quiet bv-quiet-done">Thank you. The result comes to your inbox on {RESULTS_DATE}.</p>}
 
-        <section className="bv-block">
-          <h3>{saved?.commented ? 'Thanks for adding your voice.' : `Why ${mine.name}?`}</h3>
-          <p>{saved?.commented ? 'You can change what you wrote any time.' : 'What did it make you feel? Others will see what you write, next to your vote.'}</p>
-          <form className="bv-form" noValidate onSubmit={e => { e.preventDefault(); sendNote(); }}>
-            <label className={`bv-field bv-area${bodyErr ? ' bv-bad' : ''}`}><span className="sr-only">Your comment</span>
-              <textarea rows={3} maxLength={400} placeholder="It made me feel…" value={body} onFocus={lift} onChange={e => { setBody(e.target.value); setBodyErr(false); }} /></label>
+        <section className="bv-voices">
+          {notes.length > 0 && <><h3>What people are saying</h3>
+          <ul className="bv-notes">{notes.map((n, i) => { const d = DIRECTIONS.find(x => x.key === n.direction); return <li key={i}>
+            <p className="bv-note-head"><span className={`bv-chip bv-chip-${n.direction}`}>{d?.name}</span><b>{n.name || 'Someone'}</b><time>{ago(n.created_at)}</time></p>
+            <p className="bv-note-body">{n.body}</p></li>; })}</ul></>}
+          {saved?.commented && !noteOpen ? <p className="bv-small">Thanks for adding your voice. <button type="button" className="bv-change" onClick={() => setNoteOpen(true)}>Change it</button></p>
+          : !noteOpen ? <button type="button" className="bv-change bv-add" onClick={() => setNoteOpen(true)}>+ Add a thought, if you like</button>
+          : <form className="bv-form" noValidate onSubmit={e => { e.preventDefault(); sendNote(); }}>
+            <label className={`bv-field bv-area${bodyErr ? ' bv-bad' : ''}`}><span className="sr-only">Your thought</span>
+              <textarea rows={3} maxLength={400} placeholder="Anything at all" value={body} onFocus={lift} onChange={e => { setBody(e.target.value); setBodyErr(false); }} /></label>
             {bodyErr && <p className="bv-hint">Write a few words first.</p>}
             <div className="bv-row">
               <label className="bv-field"><span className="sr-only">Your first name (optional)</span>
                 <input type="text" autoComplete="given-name" maxLength={40} placeholder="First name (optional)" value={name} onFocus={lift} onChange={e => setName(e.target.value)} /></label>
               <button type="submit" className="bv-pick bv-post" onMouseDown={noBlur} disabled={busy === 'note'}>{busy === 'note' ? 'Posting…' : 'Post'}</button>
             </div>
-          </form>
-          {notes.length > 0 && <ul className="bv-notes">{notes.map((n, i) => { const d = DIRECTIONS.find(x => x.key === n.direction); return <li key={i}>
-            <p className="bv-note-head"><span className={`bv-chip bv-chip-${n.direction}`}>{d?.name}</span><b>{n.name || 'Someone'}</b><time>{ago(n.created_at)}</time></p>
-            <p className="bv-note-body">{n.body}</p></li>; })}</ul>}
+          </form>}
         </section>
 
         {error && <p className="bv-err" role="alert">{error}</p>}
