@@ -93,7 +93,7 @@ function GiftClaim() {
       setState('done'); track('gift_claim');
     } catch { setState('idle'); setError('We couldn’t save your email. Please try again.'); }
   };
-  if (state === 'done') return <div className="gift-claimed" role="status"><b>Your seat is saved.</b><span>Watch your inbox: everything you need will arrive before we start on January 11.</span></div>;
+  if (state === 'done') return <div className="gift-claimed" role="status"><b>Your seat is saved.</b><span>We’ll send you more details about the program shortly.</span><span>You’ve also been added to <i>Align with your desire</i>, a free 5-day mini course, so you can get a head start before we begin.</span></div>;
   return <form className="gift-form" onSubmit={submit} noValidate>
     <label htmlFor="gift-email">Claim your seat with your email</label>
     <div className="gift-form-row">
