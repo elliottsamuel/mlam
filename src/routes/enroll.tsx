@@ -19,6 +19,7 @@ import mmLake from '@/assets/mlam/mm-app-lake.webp';
 import '@fontsource/caveat/400.css';
 import '@/mlam.css';
 import '@/join.css';
+import '@/gift.css';
 
 // Stripe Payment Links: group program $5,000; Circle of 5 $10,000 (the link stops selling after 5 purchases).
 const CHECKOUT = { group: 'https://buy.stripe.com/eVq6oH8T79HO8BZ3IB7ok05', direct: 'https://buy.stripe.com/bJe00j6KZbPWbOb4MF7ok01' };
@@ -26,7 +27,7 @@ const START = 'Starts January 11, 2027';
 
 // Mystic Christmas Miracle: through Sunday, December 27, 2026 (shown only as “the end of this week”).
 // After it ends, set OFFER to null; the regular $5,000 checkout comes back.
-const OFFER: { href: string; price: string; was: string; directHref: string; directPrice: string; directWas: string; bonuses: { art: string; title: string; text: string; kind: string }[] } | null = {
+const OFFER: { href: string; price: string; was: string; directHref: string; directPrice: string; directWas: string; bonuses: { art: string; title: string; text: string; kind: string; link?: { href: string; label: string } }[] } | null = {
   href: 'https://buy.stripe.com/eVq6oH8T79HO8BZ3IB7ok05?prefilled_promo_code=CHRISTMASMIRACLE',
   price: '$2,500',
   was: '$5,000',
@@ -34,7 +35,7 @@ const OFFER: { href: string; price: string; was: string; directHref: string; dir
   directPrice: '$5,000',
   directWas: '$10,000',
   bonuses: [
-    { kind: 'ticket', art: mysticCard.url, title: 'A bonus ticket', text: 'The perfect holiday present for a friend, or for someone in your life who’s also committed to building a meaningful dream. Bring them along, or sell it.' },
+    { kind: 'ticket', art: mysticCard.url, title: 'A bonus ticket', text: 'The perfect holiday present for a friend, or for someone in your life who’s also committed to building a meaningful dream. Bring them along, or sell it.', link: { href: `${import.meta.env.BASE_URL}gift/`, label: 'View invitation' } },
     { kind: 'method', art: mmLake, title: 'The Mystic Method', text: 'A tool I’m currently working on for evolving your marketing or design strategy anytime you want, even after the program.' },
   ],
 };
@@ -123,7 +124,7 @@ function JoinPage() {
           <p className="join-xmas-tag">Mystic Christmas Miracle</p><p className="join-xmas-when">Through the end of this week</p>
           <p className="join-price"><s className="join-was">{OFFER.was}</s> {OFFER.price}</p>
           <p className="join-price-note">50% off · 5 weeks · {START}</p>
-          <div className="join-xmas"><strong>Enroll this week and get</strong><ul>{OFFER.bonuses.map(b => <li key={b.title} className={`join-bonus join-bonus-${b.kind}`}><span className="join-bonus-art"><img src={b.art} alt="" loading="lazy" /></span><span className="join-bonus-text"><b>{b.title}</b><span>{b.text}</span></span></li>)}</ul></div>
+          <div className="join-xmas"><strong>Enroll this week and get</strong><ul>{OFFER.bonuses.map(b => <li key={b.title} className={`join-bonus join-bonus-${b.kind}`}><span className="join-bonus-art"><img src={b.art} alt="" loading="lazy" /></span><span className="join-bonus-text"><b>{b.title}</b><span>{b.text}</span>{b.link && <a className="join-bonus-link" href={b.link.href} onClick={() => track('enroll_view_invitation')}>{b.link.label}</a>}</span></li>)}</ul></div>
           <p className="join-gift">If there’s someone in your life who’s building something, and you’d love to go through this together, this might be the most meaningful gift you give this year.<b>Enroll by the end of this week, and their seat is on me.</b></p>
           <div className="join-cosmic"><img src={cosmicWide} alt="Cosmic Creativity" loading="lazy" width={1000} height={620} /><p className="join-cosmic-tag">For the next 5 people only</p><p className="join-cosmic-title">A seat in Cosmic Creativity</p><p>My 5-week experience design workshop, starting March 22, 2027.</p><p className="join-cosmic-value">I’ll be selling this program for $25,000.</p></div>
         </> : <>

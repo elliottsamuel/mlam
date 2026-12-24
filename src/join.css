@@ -178,3 +178,6 @@
 .join-lead-after[data-channel] i { color:#c8246a; }
 .join-share li button[aria-pressed="false"] { background:#fff; }
 @media (prefers-reduced-motion: reduce) { .join-lead-after { animation:none; } }
+
+/* Poster 30% smaller */
+.join-logo { width:min(336px,60vw); }
