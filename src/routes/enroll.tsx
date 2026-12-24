@@ -89,9 +89,9 @@ function JoinPage() {
     <section className="join-offer" aria-labelledby="join-group-title">
       <div className="join-card" ref={card}>
         <img className="join-card-art" src={step4} alt="" width={303} height={1024} />
-        <p className="join-card-label" id="join-group-title">The group program</p>
+        <p className={OFFER ? "sr-only" : "join-card-label"} id="join-group-title">The group program</p>
         {OFFER ? <>
-          <p className="join-xmas-tag">Mystic Christmas Miracle · through the end of this week</p>
+          <p className="join-xmas-tag">Mystic Christmas Miracle</p><p className="join-xmas-when">Through the end of this week</p>
           <p className="join-price"><s className="join-was">{OFFER.was}</s> {OFFER.price}</p>
           <p className="join-price-note">50% off · 5 weeks · {START}</p>
           <div className="join-xmas"><strong>Enroll this week and get</strong><ul>{OFFER.bonuses.map(b => <li key={b}><Check size={18} aria-hidden="true" /><span>{b}</span></li>)}</ul></div>

@@ -113,3 +113,5 @@
 .join-xmas li svg { flex:none; margin-top:2px; color:#ec4c8c; }
 .join-xmas-tag { max-width:calc(100% - 70px); }
 .join-xmas, .join-xmas li { text-align:left; }
+.join-xmas-tag { margin-bottom:8px; }
+.join-xmas-when { margin:0 0 16px; color:#c8246a; font:italic 16px/1.3 Georgia,serif; }
