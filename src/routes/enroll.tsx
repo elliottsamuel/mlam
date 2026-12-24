@@ -88,8 +88,9 @@ function JoinPage() {
     <section className="join-hero">
       <a className="join-logo" href={import.meta.env.BASE_URL} aria-label="Market like a Mystic home"><img src={glam} alt="Market like a Mystic" width={1152} height={768} /></a>
       <p className="mlam-kicker">5 weeks · {START}</p>
-      <h1>Start 2027 knowing exactly how to market your work.<span className="mlam-signature">A clear message, and a plan you’ll actually follow.</span></h1>
-      <p className="join-lead">Over 5 weeks, you’ll find your <em>Mystic Message</em>—your story, your value and your personality—and learn to market your work by doing it. During the program, you’ll create real marketing that reaches your audience in new ways.<br /><i>How far it takes you is up to your imagination.</i></p>
+      <h1>Start 2027 knowing exactly how to market your work.<span className="mlam-signature">Learn it by doing it, with marketing you make during the program.</span></h1>
+      <p className="join-lead">Over 5 weeks, you’ll find your <em>Mystic Message</em>—your story, your value and your personality—and learn to market your work by doing it. During the program, you’ll create real marketing that reaches your audience in new ways.</p>
+      <p className="join-lead join-lead-after"><i>You’ll leave with marketing you’ve already made, and the know-how to keep making more.</i></p>
     </section>
 
     <section className="join-offer" aria-labelledby="join-group-title">
