@@ -1,0 +1,1 @@
+import{A as e,D as t,j as n}from"./index-ByS6-6KT.js";var r=n(e()),i=t(),a=()=>`/enroll/`,o=function(){return(0,r.useEffect)(()=>{window.location.replace(a())},[]),(0,i.jsx)(`main`,{style:{padding:40,fontFamily:`Georgia, serif`},children:(0,i.jsx)(`a`,{href:a(),children:`Continue to enrollment`})})};export{o as component};
