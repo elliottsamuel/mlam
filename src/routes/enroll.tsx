@@ -39,7 +39,14 @@ const OFFER: { href: string; price: string; was: string; directHref: string; dir
   ],
 };
 
-const SHARE = ['On social media', 'Through email', 'On your website', 'In in-person conversations', 'Anywhere else your work deserves to be seen'];
+// Draft explanations for Mystic to change.
+const SHARE = [
+  { label: 'On social media', text: 'Stop chasing the algorithm. When your posts sound like you, the right people stop scrolling and start following.' },
+  { label: 'Through email', text: 'Your list is the people who already raised their hand. You’ll write emails they look forward to opening, and that make saying yes feel natural.' },
+  { label: 'On your website', text: 'It’s often where someone decides whether you’re for them. You’ll make it say who you are, and why it matters, in seconds.' },
+  { label: 'In in-person conversations', text: 'When someone asks what you do, you’ll have an answer that feels true, and makes them lean in.' },
+  { label: 'Anywhere else your work deserves to be seen', text: 'Pitches, stages, podcasts, collaborations: once your Mystic Message is clear, it goes with you everywhere you show up.' },
+];
 
 const GROUP_INCLUDES = [
   'Weekly live interactive workshops with me, with times offered for different time zones.',
@@ -74,6 +81,7 @@ function Checkout({ href, children }: { href: string; children: string }) {
 }
 
 function JoinPage() {
+  const [share, setShare] = useState(0);
   // The cutout beside the price drifts a little slower than the page (parallax) (--p runs from 1 below to -1 above).
   const card = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -91,10 +99,10 @@ function JoinPage() {
       <a className="join-logo" href={import.meta.env.BASE_URL} aria-label="Market like a Mystic home"><img src={rebel} alt="Market like a Mystic, hand-lettered in ink on a sketchbook page" width={1080} height={1350} /></a>
       <p className="mlam-kicker">5 weeks · {START}</p>
       <h1>Start 2027 with a message that brings the right people to you.<span className="mlam-signature">Find your Mystic Message, and learn by putting it to work in real marketing during the program.</span></h1>
-      <p className="join-lead"><b>It isn’t about working harder.</b> When your message is clear, the right people find you.</p>
+      <p className="join-lead"><b>It isn’t about working harder.</b><br />When your message is clear, the right people find you.</p>
       <p className="join-lead join-lead-next">Your <em>Mystic Message</em> is who you are at a deeper level: how you show up, and how you’re seen. When you dial that in, you attract your people, and they naturally want to say yes.</p>
-      <div className="join-share"><strong>You’ll know exactly how to share your work, wherever you show up:</strong><ul>{SHARE.map(item => <li key={item}>{item}</li>)}</ul></div>
-      <p className="join-lead join-lead-after"><i>You’ll leave with marketing you’ve already made, and the know-how to keep making more.</i></p>
+      <div className="join-share"><strong>You’ll know exactly how to share your work, wherever you show up:</strong><ul>{SHARE.map((item, i) => <li key={item.label}><button type="button" aria-pressed={share === i} aria-controls="join-share-text" onClick={() => setShare(i)}>{item.label}</button></li>)}</ul><p id="join-share-text" className="join-share-text" aria-live="polite" key={share}>{SHARE[share].text}</p></div>
+      <p className="join-lead join-lead-after"><i>You’ll leave with marketing you make during the program, and know how to keep making more.</i></p>
     </section>
 
     <section className="join-offer" aria-labelledby="join-group-title">
