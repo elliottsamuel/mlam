@@ -27,7 +27,7 @@ const START = 'Starts January 11, 2027';
 // Mystic Christmas Miracle: through Sunday, December 27, 2026 (shown only as “the end of this week”).
 // After it ends, set OFFER to null; the regular $5,000 checkout comes back.
 const OFFER: { href: string; price: string; was: string; directHref: string; directPrice: string; directWas: string; bonuses: { art: string; title: string; text: string; kind: string }[] } | null = {
-  href: 'https://buy.stripe.com/dRm8wPglzcU005tcf77ok0a',
+  href: 'https://buy.stripe.com/eVq6oH8T79HO8BZ3IB7ok05?prefilled_promo_code=CHRISTMASMIRACLE',
   price: '$2,500',
   was: '$5,000',
   directHref: 'https://buy.stripe.com/bJe00j6KZbPWbOb4MF7ok01?prefilled_promo_code=CIRCLEMIRACLE',
@@ -51,7 +51,7 @@ const SHARE = [
 const GROUP_INCLUDES = [
   'Weekly live interactive workshops with me, with times offered for different time zones.',
   'Two guided hypnotherapy sessions with a licensed clinical hypnotherapist, with recordings that are yours for life.',
-  'A live panel, handpicked by me, to react to your Mystic Message in Week 5.',
+  'A live panel, handpicked by me, to react to your Mystic Message during the program.',
   'A community of peers going through the journey with you, and a safe space to ask for help along the way.',
 ];
 const DIRECT_INCLUDES = [
