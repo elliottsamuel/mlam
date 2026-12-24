@@ -82,9 +82,8 @@
 .join-direct-list li svg { color:var(--brand-yellow); }
 
 /* Cutout beside the price: a gentle parallax, drifting slightly slower than the page */
-.join-card { --p:0; }
-.join-card-art { translate:0 calc(var(--p) * 22px); will-change:translate; }
-@media (prefers-reduced-motion:reduce) { .join-card-art { translate:none; } }
+[data-parallax] { --p:0; translate:0 calc(var(--p) * 56px); will-change:translate; }
+@media (prefers-reduced-motion:reduce) { [data-parallax] { translate:none; } }
 
 /* after signing up: the confirmation, then The Mystic Method */
 .join-after { animation:join-after-in .8s cubic-bezier(.2,.7,.2,1) both; }
@@ -170,3 +169,12 @@
 .join-share-text { min-height:5.2em; margin:18px auto 0; max-width:520px; padding:16px 20px; border-radius:16px; background:#fff5f9; border:1.5px solid #f3c6da; font:clamp(17px,2vw,19px)/1.5 Georgia,serif; text-align:center; color:var(--mlam-ink); animation:join-share-in .35s ease; }
 @keyframes join-share-in { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
 @media (prefers-reduced-motion: reduce) { .join-share-text { animation:none; } }
+
+/* Butterfly sits beside “Work directly with me”, not loose near the footer */
+.join-direct-art { top:64px; bottom:auto; right:max(14px,calc(50% - 470px)); width:66px; }
+
+/* Channel notes replace the closing line (hidden feature) */
+.join-lead-after { min-height:4.5em; animation:join-share-in .35s ease; }
+.join-lead-after[data-channel] i { color:#c8246a; }
+.join-share li button[aria-pressed="false"] { background:#fff; }
+@media (prefers-reduced-motion: reduce) { .join-lead-after { animation:none; } }

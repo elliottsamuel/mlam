@@ -5,7 +5,7 @@ import { ArrowUpRight, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { submitMlamSignup } from '@/lib/mlam-signup.functions';
 import { liveEmailSchema } from '@/lib/live';
-import { isTrackingOptedOut, visitSource } from '@/lib/track';
+import { isTrackingOptedOut, track, visitSource } from '@/lib/track';
 import rebel from '@/assets/mlam/brand-punk.webp';
 import cosmicWide from '@/assets/mlam/cosmic-wide.webp';
 import step1 from '@/assets/mlam/step-1.jpg';
@@ -42,9 +42,9 @@ const OFFER: { href: string; price: string; was: string; directHref: string; dir
 // Draft explanations for Mystic to change.
 const SHARE = [
   { label: 'On social media', text: 'Stop chasing the algorithm. When your posts sound like you, the right people stop scrolling and start following.' },
-  { label: 'Through email', text: 'Your list is the people who already raised their hand. You’ll write emails they look forward to opening, and that make saying yes feel natural.' },
-  { label: 'On your website', text: 'It’s often where someone decides whether you’re for them. You’ll make it say who you are, and why it matters, in seconds.' },
-  { label: 'In in-person conversations', text: 'When someone asks what you do, you’ll have an answer that feels true, and makes them lean in.' },
+  { label: 'Through email', text: 'Your list is the people who already raised their hand. You’ll write emails they look forward to opening, and actually read.' },
+  { label: 'On your website', text: 'Your website is where people who are already curious about what you do come to decide. You’ll learn to make saying yes the natural choice.' },
+  { label: 'In in-person conversations', text: 'You’ll confidently talk about what you do in a way that comes from your own passion, and sparks curiosity in the people you’re talking with.' },
   { label: 'Anywhere else your work deserves to be seen', text: 'Pitches, stages, podcasts, collaborations: once your Mystic Message is clear, it goes with you everywhere you show up.' },
 ];
 
@@ -81,14 +81,24 @@ function Checkout({ href, children }: { href: string; children: string }) {
 }
 
 function JoinPage() {
-  const [share, setShare] = useState(0);
-  // The cutout beside the price drifts a little slower than the page (parallax) (--p runs from 1 below to -1 above).
-  const card = useRef<HTMLDivElement>(null);
+  // Hidden feature: tapping a channel swaps the closing line for a note on that channel; tapping it again brings the line back.
+  const [share, setShare] = useState<number | null>(null);
+  const tapShare = (i: number) => setShare(cur => { const on = cur !== i; if (on) track('enroll_channel_tapped', { channel: SHARE[i]?.label ?? '' }); return on ? i : null; });
+  // The cutouts (sun beside the price, butterfly beside “Work directly with me”) drift slower than the page.
+  // Each one’s --p runs from 1 (low in the window) to -1 (high), measured from where it sits, not from its tall section.
   useEffect(() => {
-    const el = card.current;
-    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const arts = Array.from(document.querySelectorAll<HTMLElement>('[data-parallax]'));
     let frame = 0;
-    const update = () => { frame = 0; const r = el.getBoundingClientRect(); const p = ((r.top + r.height / 2) - window.innerHeight / 2) / (window.innerHeight / 2 + r.height / 2); el.style.setProperty('--p', Math.max(-1, Math.min(1, p)).toFixed(4)); };
+    const update = () => {
+      frame = 0;
+      const h = window.innerHeight;
+      for (const el of arts) {
+        const parent = el.parentElement; if (!parent) continue;
+        const y = parent.getBoundingClientRect().top + el.offsetTop + el.offsetHeight / 2;
+        el.style.setProperty('--p', Math.max(-1, Math.min(1, (y - h / 2) / (h / 2))).toFixed(4));
+      }
+    };
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
     update();
     window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', onScroll);
@@ -101,13 +111,13 @@ function JoinPage() {
       <h1>Start 2027 with a message that brings the right people to you.<span className="mlam-signature">Find your Mystic Message, and learn by putting it to work in real marketing during the program.</span></h1>
       <p className="join-lead"><b>It isn’t about working harder.</b><br />When your message is clear, the right people find you.</p>
       <p className="join-lead join-lead-next">Your <em>Mystic Message</em> is who you are at a deeper level: how you show up, and how you’re seen. When you dial that in, you attract your people, and they naturally want to say yes.</p>
-      <div className="join-share"><strong>You’ll know exactly how to share your work, wherever you show up:</strong><ul>{SHARE.map((item, i) => <li key={item.label}><button type="button" aria-pressed={share === i} aria-controls="join-share-text" onClick={() => setShare(i)}>{item.label}</button></li>)}</ul><p id="join-share-text" className="join-share-text" aria-live="polite" key={share}>{SHARE[share].text}</p></div>
-      <p className="join-lead join-lead-after"><i>You’ll leave with marketing you make during the program, and know how to keep making more.</i></p>
+      <div className="join-share"><strong>You’ll know exactly how to share your work, wherever you show up:</strong><ul>{SHARE.map((item, i) => <li key={item.label}><button type="button" aria-pressed={share === i} aria-controls="join-share-text" onClick={() => tapShare(i)}>{item.label}</button></li>)}</ul></div>
+      <p id="join-share-text" className="join-lead join-lead-after" aria-live="polite" key={share ?? -1} data-channel={share === null ? undefined : true}><i>{share === null ? 'You’ll leave the program with effective marketing you’ve created, and the know-how to keep making more.' : SHARE[share]?.text}</i></p>
     </section>
 
     <section className="join-offer" aria-labelledby="join-group-title">
-      <div className="join-card" ref={card}>
-        <img className="join-card-art" src={step4} alt="" width={303} height={1024} />
+      <div className="join-card">
+        <img className="join-card-art" data-parallax src={step4} alt="" width={303} height={1024} />
         <p className="join-card-label" id="join-group-title">Market like a Mystic</p>
         {OFFER ? <>
           <p className="join-xmas-tag">Mystic Christmas Miracle</p><p className="join-xmas-when">Through the end of this week</p>
@@ -140,7 +150,7 @@ function JoinPage() {
     </section>
 
     <section className="join-direct" aria-labelledby="join-direct-title">
-      <img className="join-direct-art" src={step5} alt="" width={303} height={1024} />
+      <img className="join-direct-art" data-parallax src={step5} alt="" width={303} height={1024} />
       <p className="mlam-kicker">For those who want more</p>
       <h2 id="join-direct-title">Work directly with me.<span className="mlam-signature">Only 5 spots.</span></h2>
       <p>For 5 weeks, I’ll work with you privately on the marketing in your business, alongside the group program and four other members.</p>
