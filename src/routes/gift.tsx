@@ -71,6 +71,6 @@ function GiftPage() {
       <p className="gift-note">Let the host know you’re in, and your seat will be saved, with everything you need before we start.</p>
     </article>
 
-    <a className="gift-home" href={import.meta.env.BASE_URL}><img src={rebel} alt="" width={1080} height={1350} />See what the program is about</a>
+    <a className="gift-home" href={import.meta.env.BASE_URL} target="_blank" rel="noopener"><img src={rebel} alt="" width={1080} height={1350} />See what the program is about</a>
   </main>;
 }
