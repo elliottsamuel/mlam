@@ -1,1 +1,0 @@
-var e=`/assets/brand-punk-DkqDV2JK.webp`;export{e as t};
