@@ -197,3 +197,28 @@
 .join-hero h1 .mlam-signature,h1 .mlam-signature{font-size:.72em;line-height:1.3;margin:46px auto 40px;max-width:10.4em;width:fit-content;display:block;text-wrap:balance;background:#ED248E;color:#fff;padding:10px 18px 12px;border-radius:6px;transform:rotate(-2.5deg);box-shadow:0 7px 0 -1px #F4EC4B,0 18px 34px -16px #ED248Eaa}
 .join-lead-big{display:block;font-size:30px;line-height:1.15;font-weight:400;font-style:italic;margin:26px 0 8px;text-wrap:balance}
 .join-lead-next{background:#FEF1F8;border:1.5px solid #ED248E33;border-radius:20px;padding:20px 22px;margin:30px 0;text-wrap:pretty;box-shadow:0 10px 30px -18px #ED248E66}
+
+/* “After our 5 months together”: one calm card, a list you open one row at a time */
+.join-sc{max-width:520px;margin:34px auto 0;text-align:left;background:#fff;border-radius:28px;padding:26px 22px 22px;box-shadow:0 1px 0 rgba(79,41,124,.06),0 24px 60px -30px rgba(79,41,124,.35),0 0 0 1px rgba(237,36,142,.08)}
+.join-sc-k{font:600 11.5px/1 'DM Sans',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#ED248E;margin:0 0 10px}
+.join-sc-h{font:400 clamp(22px,5.6vw,27px)/1.22 Georgia,serif;color:var(--mlam-ink);margin:0 0 18px;text-wrap:balance}
+.join-sc-list{list-style:none;margin:0;padding:0;border-top:1px solid #f4e3ec}
+.join-sc-list li{border-bottom:1px solid #f4e3ec}
+.join-sc-list button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:12px 2px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.join-sc-list button:focus-visible{outline:2px solid #ED248E;outline-offset:2px;border-radius:8px}
+.join-sc-n{font:500 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#c9a9bb;width:20px;transition:color .25s}
+.join-sc-l{flex:1;font:500 16.5px/1.3 'DM Sans',sans-serif;color:var(--mlam-ink);text-wrap:balance}
+.join-sc-x{position:relative;width:26px;height:26px;border-radius:50%;background:#FEF1F8;flex:none;transition:background .25s,transform .35s cubic-bezier(.2,.7,.2,1)}
+.join-sc-x::before,.join-sc-x::after{content:'';position:absolute;left:50%;top:50%;width:10px;height:1.6px;background:#ED248E;border-radius:2px;transform:translate(-50%,-50%)}
+.join-sc-x::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.join-sc-list li.on .join-sc-n{color:#ED248E}
+.join-sc-list li.on .join-sc-x{background:#ED248E;transform:rotate(180deg)}
+.join-sc-list li.on .join-sc-x::before,.join-sc-list li.on .join-sc-x::after{background:#fff}
+.join-sc-list li.on .join-sc-x::after{transform:translate(-50%,-50%) rotate(0deg)}
+.join-sc-p{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.2,.7,.2,1)}
+.join-sc-p>div{overflow:hidden}
+.join-sc-p p{margin:0;padding:0 34px 18px;font:400 15.5px/1.55 'DM Sans',sans-serif;color:#5b4a63;text-wrap:pretty;opacity:0;transition:opacity .3s}
+.join-sc-list li.on .join-sc-p{grid-template-rows:1fr}
+.join-sc-list li.on .join-sc-p p{opacity:1}
+.join-sc-f{margin:18px 0 0;font:italic 400 16px/1.5 Georgia,serif;color:#5b4a63;text-wrap:pretty}
+@media (prefers-reduced-motion:reduce){.join-sc-p,.join-sc-x,.join-sc-x::after{transition:none}}

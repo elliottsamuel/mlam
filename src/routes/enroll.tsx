@@ -58,8 +58,8 @@ const SHARE = [
   { label: 'On social media', text: 'Stop chasing the algorithm. When your posts sound like you, the right people stop scrolling and start listening.' },
   { label: 'On your website', text: 'Your website is where someone curious about what you do comes to learn more. You’ll learn to make saying yes the natural choice.' },
   { label: 'Through email', text: 'Your list is the people who already raised their hand. You’ll write emails they look forward to opening, and actually read.' },
-  { label: 'In in-person conversations', text: 'You’ll confidently talk about what you do in a way that comes from your own passion, and sparks curiosity in the people you’re talking with.' },
-  { label: 'Anywhere else your work deserves to be seen', text: 'Pitches, stages, podcasts, collaborations: your work becomes an extension of you, and talking about it becomes an extension of who you are and how you show up in the world.' },
+  { label: 'In person', text: 'You’ll confidently talk about what you do in a way that comes from your own passion, and sparks curiosity in the people you’re talking with.' },
+  { label: 'Anywhere else', text: 'Pitches, stages, podcasts, collaborations: your work becomes an extension of you, and talking about it becomes an extension of who you are and how you show up in the world.' },
 ];
 
 const GROUP_INCLUDES = [
@@ -124,9 +124,15 @@ function JoinPage() {
       <p className="mlam-kicker">5 months · {START}</p>
       <h1>What if 2027 was the most inspired year of your life?<span className="mlam-signature">Spent with the people you’d most love to work with.</span></h1>
       <p className="join-lead"><b className="join-lead-big">It isn’t about working harder.</b>It’s about finding the success<br />that’s uniquely yours.</p>
-      <p className="join-lead join-lead-next">Your <em>Mystic Message</em> is who you are at a deeper level: how you show up, and how you’re seen. When you dial that in, you attract your people, and they naturally want to say yes.</p>
-      <div className="join-share"><strong>After our 5 months together, you’ll know exactly how to share your work, wherever you show up:</strong><ul>{SHARE.map((item, i) => <li key={item.label}><button type="button" aria-pressed={share === i} aria-controls="join-share-text" onClick={() => tapShare(i)}>{item.label}</button></li>)}</ul></div>
-      <p id="join-share-text" className="join-lead join-lead-after" aria-live="polite" key={share ?? -1} data-channel={share === null ? undefined : true}><i>{share === null ? 'You’ll leave the program with effective marketing you’ve created, and the know-how to keep making more.' : SHARE[share]?.text}</i></p>
+      <div className="join-sc" role="group" aria-labelledby="join-sc-title">
+        <p className="join-sc-k">After our 5 months together</p>
+        <p className="join-sc-h" id="join-sc-title">You’ll know exactly how to share your work, wherever you show up.</p>
+        <ul className="join-sc-list">{SHARE.map((item, i) => <li key={item.label} className={share === i ? 'on' : undefined}>
+          <button type="button" aria-expanded={share === i} aria-controls={`join-sc-${i}`} onClick={() => tapShare(i)}><span className="join-sc-n">{String(i + 1).padStart(2, '0')}</span><span className="join-sc-l">{item.label}</span><span className="join-sc-x" aria-hidden="true" /></button>
+          <div className="join-sc-p" id={`join-sc-${i}`} role="region"><div><p>{item.text}</p></div></div>
+        </li>)}</ul>
+        <p className="join-sc-f">You’ll leave the program with effective marketing you’ve created, and the know-how to keep making more.</p>
+      </div>
     </section>
 
     <section className="join-offer" aria-labelledby="join-group-title">
