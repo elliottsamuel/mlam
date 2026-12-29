@@ -39,7 +39,7 @@ export function visitSource(): string | null {
 export function track(event: string, properties: Record<string, string | number | boolean> = {}, once = false) {
   if (typeof window === "undefined") return;
   if (isTrackingOptedOut()) return;
-  if (import.meta.env.VITE_MLAM_STATIC) return; // static copy on midlife-mystic.com: keep its visits out of the Lovable site's numbers
+  if (!/(^|\.)marketlikeamystic\.com$/.test(location.hostname)) return; // only the live site: copies elsewhere and local previews stay out of the numbers
   const key = event + JSON.stringify(properties);
   if (once) { if (sent.has(key)) return; sent.add(key); }
   const source = visitSource();
