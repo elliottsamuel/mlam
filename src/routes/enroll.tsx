@@ -62,6 +62,18 @@ const SHARE = [
   { label: 'You decide', text: 'Pitches, stages, podcasts, collaborations: your work becomes an extension of you, and talking about it becomes an extension of who you are and how you show up in the world.' },
 ];
 
+const DECIDE = ['Podcasts', 'Speaking on stage', 'Video and YouTube', 'Pitches and proposals', 'Sales conversations', 'Networking events', 'Collaborations', 'A book', 'Workshops I teach', 'Press and interviews'];
+function DecideVote() {
+  const [on, setOn] = useState<string[]>([]), [other, setOther] = useState(''), [sent, setSent] = useState(false);
+  const flip = (o: string) => setOn(cur => cur.includes(o) ? cur.filter(x => x !== o) : [...cur, o]);
+  if (sent) return <p className="join-dv-done"><Check size={18} aria-hidden="true" />Thank you. Your vote helps shape what we cover.</p>;
+  return <div className="join-dv"><p>Where else do you want your work to be seen? Choose any, and vote.</p>
+    <div className="join-dv-opts">{DECIDE.map(o => <button key={o} type="button" aria-pressed={on.includes(o)} onClick={() => flip(o)}>{o}</button>)}</div>
+    <input className="join-dv-other" type="text" value={other} onChange={e => setOther(e.target.value)} placeholder="Something else…" aria-label="Something else" autoComplete="off" />
+    <button type="button" className="join-dv-go" disabled={!on.length && !other.trim()} onClick={() => { track('enroll_you_decide_vote', { choices: on.join(', '), other: other.trim().slice(0, 200) }); setSent(true); }}>Submit my vote</button>
+  </div>;
+}
+
 const GROUP_INCLUDES = [
   'Weekly live interactive workshops with me, with times offered for different time zones.',
   'Two guided hypnotherapy sessions with a licensed clinical hypnotherapist, with recordings that are yours for life.',
@@ -129,7 +141,7 @@ function JoinPage() {
         <p className="join-sc-h" id="join-sc-title">You’ll know exactly how to share your work, wherever you show up.</p>
         <ul className="join-sc-list">{SHARE.map((item, i) => <li key={item.label} className={share === i ? 'on' : undefined}>
           <button type="button" aria-expanded={share === i} aria-controls={`join-sc-${i}`} onClick={() => tapShare(i)}><span className="join-sc-n">{String(i + 1).padStart(2, '0')}</span><span className="join-sc-l">{item.label}</span><span className="join-sc-x" aria-hidden="true" /></button>
-          <div className="join-sc-p" id={`join-sc-${i}`} role="region"><div><p>{item.text}</p></div></div>
+          <div className="join-sc-p" id={`join-sc-${i}`} role="region"><div>{i === SHARE.length - 1 ? <DecideVote /> : <p>{item.text}</p>}</div></div>
         </li>)}</ul>
         <p className="join-sc-f">You’ll leave the program with effective marketing you’ve created, and the know-how to keep making more.</p>
       </div>
