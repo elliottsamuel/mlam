@@ -13,7 +13,8 @@ import step4 from '@/assets/mlam/step-4.jpg';
 import step5 from '@/assets/mlam/step-5.jpg';
 import mmPath from '@/assets/mlam/mm-path-wide.jpg';
 import portrait from '@/assets/mystic-portrait.jpeg.asset.json';
-import mysticCard from '@/assets/mlam/calligrapher-mystic-card.webp.asset.json';
+import mysticCardUrl from '@/assets/mlam/mystic-card-5-months.webp';
+const mysticCard = { url: mysticCardUrl };
 import cosmicThumb from '@/assets/mlam/cosmic-thumb.webp';
 import mmLake from '@/assets/mlam/mm-app-lake.webp';
 import '@fontsource/caveat/400.css';
@@ -23,7 +24,7 @@ import '@/gift.css';
 
 // Stripe Payment Links: group program $5,000; Circle of 5 $10,000 (the link stops selling after 5 purchases).
 const CHECKOUT = { group: 'https://buy.stripe.com/eVq6oH8T79HO8BZ3IB7ok05', direct: 'https://buy.stripe.com/bJe00j6KZbPWbOb4MF7ok01' };
-const START = 'Starts January 11, 2027';
+const START = 'January 11 to June 11, 2027';
 
 // Mystic Christmas Miracle: through Sunday, December 27, 2026 (shown only as “the end of this week”).
 // After it ends, set OFFER to null; the regular $5,000 checkout comes back.
@@ -57,7 +58,7 @@ const GROUP_INCLUDES = [
 ];
 const DIRECT_INCLUDES = [
   'Everything in the group program.',
-  '5 weeks working privately with me to improve your marketing across the touchpoints that matter most to you, and that will do the most for what you want to accomplish.',
+  '5 months working privately with me to improve your marketing across the touchpoints that matter most to you, and that will do the most for what you want to accomplish.',
   'A place in the Circle of 5: a high-level mastermind with the other members, just the 5 of you.',
 ];
 
@@ -108,11 +109,11 @@ function JoinPage() {
   return <main className="mlam-page join-page">
     <section className="join-hero">
       <a className="join-logo" href={import.meta.env.BASE_URL} aria-label="Market like a Mystic home"><img src={rebel} alt="Market like a Mystic, hand-lettered in ink on a sketchbook page" width={1080} height={1350} /></a>
-      <p className="mlam-kicker">5 weeks · {START}</p>
+      <p className="mlam-kicker">5 months · {START}</p>
       <h1>Start 2027 with a message that brings the right people to you.<span className="mlam-signature">Find your Mystic Message, and learn by putting it to work in real marketing during the program.</span></h1>
       <p className="join-lead"><b>It isn’t about working harder.</b><br />When your message is clear, the right people find you.</p>
       <p className="join-lead join-lead-next">Your <em>Mystic Message</em> is who you are at a deeper level: how you show up, and how you’re seen. When you dial that in, you attract your people, and they naturally want to say yes.</p>
-      <div className="join-share"><strong>After our 5 weeks together, you’ll know exactly how to share your work, wherever you show up:</strong><ul>{SHARE.map((item, i) => <li key={item.label}><button type="button" aria-pressed={share === i} aria-controls="join-share-text" onClick={() => tapShare(i)}>{item.label}</button></li>)}</ul></div>
+      <div className="join-share"><strong>After our 5 months together, you’ll know exactly how to share your work, wherever you show up:</strong><ul>{SHARE.map((item, i) => <li key={item.label}><button type="button" aria-pressed={share === i} aria-controls="join-share-text" onClick={() => tapShare(i)}>{item.label}</button></li>)}</ul></div>
       <p id="join-share-text" className="join-lead join-lead-after" aria-live="polite" key={share ?? -1} data-channel={share === null ? undefined : true}><i>{share === null ? 'You’ll leave the program with effective marketing you’ve created, and the know-how to keep making more.' : SHARE[share]?.text}</i></p>
     </section>
 
@@ -123,15 +124,15 @@ function JoinPage() {
         {OFFER ? <>
           <p className="join-xmas-tag">Mystic Christmas Miracle</p><p className="join-xmas-when">Through the end of this week</p>
           <p className="join-price"><s className="join-was">{OFFER.was}</s> {OFFER.price}</p>
-          <p className="join-price-note">50% off · 5 weeks · {START}</p>
+          <p className="join-price-note">50% off · 5 months · {START}</p>
           <div className="join-xmas"><strong>Enroll this week and get</strong><ul>{OFFER.bonuses.map(b => <li key={b.title} className={`join-bonus join-bonus-${b.kind}`}><span className="join-bonus-art"><img src={b.art} alt="" loading="lazy" /></span><span className="join-bonus-text"><b>{b.title}</b><span>{b.text}</span>{b.link && <a className="join-bonus-link" href={b.link.href} target="_blank" rel="noopener" onClick={() => track('enroll_view_invitation')}>{b.link.label}</a>}</span></li>)}</ul></div>
           <p className="join-gift">If there’s someone in your life who’s building something, and you’d love to go through this together, this might be the most meaningful gift you give this year.<b>Enroll by the end of this week, and their seat is on me.</b></p>
-          <div className="join-cosmic"><img src={cosmicWide} alt="Cosmic Creativity" loading="lazy" width={1000} height={620} /><p className="join-cosmic-tag">For the next 5 people only</p><p className="join-cosmic-title">A seat in Cosmic Creativity</p><p>My 5-week experience design workshop, starting March 22, 2027.</p><p className="join-cosmic-value">I’ll be selling this program for $25,000.</p></div>
+          <div className="join-cosmic"><img src={cosmicWide} alt="Cosmic Creativity" loading="lazy" width={1000} height={620} /><p className="join-cosmic-tag">For the next 5 people only</p><p className="join-cosmic-title">A seat in Cosmic Creativity</p><p>My 5-month experience design workshop, later in 2027.</p><p className="join-cosmic-value">I’ll be selling this program for $25,000.</p></div>
         </> : <>
           <p className="join-price">$5,000</p>
-          <p className="join-price-note">5 weeks · {START}</p>
+          <p className="join-price-note">5 months · {START}</p>
         </>}
-        <div className="join-limited"><strong>Enrollment is limited</strong><span>I’m keeping the group small on purpose. My goal is for everyone who joins to get far more out of these 5 weeks than they put in.</span></div>
+        <div className="join-limited"><strong>Enrollment is limited</strong><span>I’m keeping the group small on purpose. My goal is for everyone who joins to get far more out of these 5 months than they put in.</span></div>
         <ul className="join-list">{GROUP_INCLUDES.map(item => <li key={item}><Check size={20} aria-hidden="true" /><span>{item}</span></li>)}</ul>
         <Checkout href={OFFER ? OFFER.href : CHECKOUT.group}>Enroll in the group program</Checkout>
         <p className="mlam-consent">Secure checkout with Stripe.</p>
@@ -154,7 +155,7 @@ function JoinPage() {
       <img className="join-direct-art" data-parallax src={step5} alt="" width={303} height={1024} />
       <p className="mlam-kicker">For those who want more</p>
       <h2 id="join-direct-title">Work directly with me.<span className="mlam-signature">Only 5 spots.</span></h2>
-      <p>For 5 weeks, I’ll work with you privately on the marketing in your business, alongside the group program and four other members.</p>
+      <p>For 5 months, I’ll work with you privately on the marketing in your business, alongside the group program and four other members.</p>
       <ul className="join-list join-direct-list">{DIRECT_INCLUDES.map(item => <li key={item}><Check size={20} aria-hidden="true" /><span>{item}</span></li>)}</ul>
       {OFFER && <div className="join-direct-xmas"><p className="join-xmas-tag">Mystic Christmas Miracle</p><p className="join-xmas-when">Only through the end of this week</p>
         <p className="join-direct-bonus">Plus everything above: a bonus ticket to the group program, a seat in Cosmic Creativity and the Mystic Method.</p></div>}

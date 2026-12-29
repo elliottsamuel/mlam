@@ -42,7 +42,8 @@ import glam from '@/assets/mlam/market-like-a-mystic.jpg';
 import glamAtmosphere from '@/assets/mlam/neon-atmosphere.jpg';
 import studioPalette from '@/assets/mlam/studio-palette.png';
 import studioType from '@/assets/mlam/studio-type.png';
-import mysticCard from '@/assets/mlam/calligrapher-mystic-card.webp.asset.json';
+import mysticCardUrl from '@/assets/mlam/mystic-card-5-months.webp';
+const mysticCard = { url: mysticCardUrl };
 import '@fontsource/caveat/400.css';
 import '@fontsource/nothing-you-could-do/400.css';
 import '@/mlam.css';
@@ -135,7 +136,7 @@ function MlamBar() {
 function MlamJoin({ id }: { id: string }) {
   return <section className="mlam-section mlam-call mlam-join" aria-labelledby={`${id}-title`} data-section={id}><div className="mlam-call-inner">
     <h2 id={`${id}-title`}>Ready to find your <em>Mystic Message?</em></h2>
-    <p>5 weeks, starting January 11, 2027. Enrollment is limited, so everyone who joins gets the most out of it.</p>
+    <p>5 months, January 11 to June 11, 2027. Enrollment is limited, so everyone who joins gets the most out of it.</p>
     <Button asChild className="mlam-cta mlam-join-cta"><a href={`${import.meta.env.BASE_URL}enroll/`} onClick={() => { if (!isTrackingOptedOut()) window.__lovableEvents?.track?.('project.mlam_enroll_click', { from: id }); }}>Enroll<ArrowUpRight size={18} /></a></Button>
   </div></section>;
 }
@@ -143,8 +144,8 @@ function MlamJoin({ id }: { id: string }) {
 const METHOD_STEPS = [['Clarify','Clarify your destination'],['Visualize','Visualize the path'],['Feel','Feel the transformation'],['Follow','Follow your strategy'],['Be','Be yourself']] as const;
 const LIVE_LINE = 'The session is led by a licensed clinical hypnotherapist in a live virtual group, and you’ll receive a take-home recording that’s yours for life.';
 const HYPNO_COPY = {
-  lake: ['Our belief in our own value is one of the deciding factors in how much money we make.', 'Part of the journey toward greater success involves looking at our limiting beliefs, and some of the most common ones relate to our relationship with money. In Week 2, you’ll have the opportunity to release any limitations you may be holding onto about the money you’re able to generate with your work.', LIVE_LINE],
-  river: ['Sometimes the next level of attention, success, or even money is already trying to flow toward us. The question is whether we allow ourselves to receive it.', 'In Week 3, you’ll explore what may be holding you back from letting it in, and practice opening yourself to the abundance that wants to find you.', LIVE_LINE],
+  lake: ['Our belief in our own value is one of the deciding factors in how much money we make.', 'Part of the journey toward greater success involves looking at our limiting beliefs, and some of the most common ones relate to our relationship with money. In Month 2, you’ll have the opportunity to release any limitations you may be holding onto about the money you’re able to generate with your work.', LIVE_LINE],
+  river: ['Sometimes the next level of attention, success, or even money is already trying to flow toward us. The question is whether we allow ourselves to receive it.', 'In Month 3, you’ll explore what may be holding you back from letting it in, and practice opening yourself to the abundance that wants to find you.', LIVE_LINE],
 } as const;
 
 function brandPhrase() {
@@ -337,7 +338,7 @@ function MlamPage() {
     const open = openWeeks.includes(week.number);
     return <article className="mlam-week mlam-week-revised" data-week={week.number} data-open={open || undefined} key={week.number}>
     <div className="mlam-week-content">
-      <header className="mlam-week-heading"><div className="mlam-week-art"><img src={STEP_ART[week.number - 1]} alt={STEP_ALT[week.number - 1]} width={303} height={1024} loading="eager" /></div><div><p className="mlam-kicker"><b>Week {week.number} / Step {week.number}</b><span className="mlam-step"><i aria-hidden="true"> · </i>{week.step}</span></p><h3>{week.headline}</h3><p className="mlam-week-sub">{week.sub}</p></div><button type="button" className="mlam-week-bar" aria-expanded={open} aria-controls={`mlam-week-more-${week.number}`} aria-label={`${open ? 'Close' : 'Open'} Week ${week.number}: ${week.step}`} onClick={() => toggleWeek(week.number)}><i className="mlam-chev" aria-hidden="true" /></button></header>
+      <header className="mlam-week-heading"><div className="mlam-week-art"><img src={STEP_ART[week.number - 1]} alt={STEP_ALT[week.number - 1]} width={303} height={1024} loading="eager" /></div><div><p className="mlam-kicker"><b>Month {week.number} / Step {week.number}</b><span className="mlam-step"><i aria-hidden="true"> · </i>{week.step}</span></p><h3>{week.headline}</h3><p className="mlam-week-sub">{week.sub}</p></div><button type="button" className="mlam-week-bar" aria-expanded={open} aria-controls={`mlam-week-more-${week.number}`} aria-label={`${open ? 'Close' : 'Open'} Month ${week.number}: ${week.step}`} onClick={() => toggleWeek(week.number)}><i className="mlam-chev" aria-hidden="true" /></button></header>
       <div className="mlam-disclose" id={`mlam-week-more-${week.number}`} data-open={open || undefined} inert={!open || undefined}><div className="mlam-disclose-in">
       <p className="mlam-week-summary">{week.summary}</p>
       {clauses.length > 0 && <ul className="mlam-week-points mlam-week-follows">{clauses.map((bullet, index) => <li key={bullet}><span className="mlam-point-mark" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><span className="mlam-point-clause">{hl(bullet)}</span></li>)}</ul>}
@@ -346,7 +347,7 @@ function MlamPage() {
         {week.immersive && <li className="mlam-immersive-point"><MlamScenicVideo src={week.number === 2 ? lakeMotion.url : riverMotion.url} poster={week.number === 2 ? lakePoster.url : riverPoster.url} /><div className="mlam-immersive-copy"><span className="mlam-immersive-label">Hypnotherapy · Session {week.number - 1}</span><span>{week.immersive}</span></div><Button variant="ghost" className="mlam-immersive-info" aria-label={`About ${week.immersive}`} onClick={() => openModal(week.number === 2 ? 'lake' : 'river')}><Info size={20} /></Button></li>}
       </ul>
       {week.immersive && <p className="mlam-session-access">A live virtual group session with a licensed clinical hypnotherapist, and a take-home recording that’s yours for life.</p>}
-      {week.number === 5 && <div className="mlam-week-panel"><p>In Week 5, you’ll present your <em className="mlam-panel-script">Mystic Message</em> to a diverse group of people handpicked by Mystic. Their live reactions and feedback will help you keep evolving it.</p><Button className="mlam-panel-cta" onClick={() => openModal('panel')}>Meet your audience<ArrowUpRight size={18} /></Button></div>}
+      {week.number === 5 && <div className="mlam-week-panel"><p>In Month 5, you’ll present your <em className="mlam-panel-script">Mystic Message</em> to a diverse group of people handpicked by Mystic. Their live reactions and feedback will help you keep evolving it.</p><Button className="mlam-panel-cta" onClick={() => openModal('panel')}>Meet your audience<ArrowUpRight size={18} /></Button></div>}
       </div></div>
     </div>
   </article>;
@@ -381,16 +382,16 @@ function MlamPage() {
         const destination = index < 0 ? 2.2 : index >= MLAM_ICONS_COUNT ? MLAM_ICONS_START + MLAM_ICONS_SPAN + .8 : MLAM_ICONS_START + index * 1.25 + .6;
         window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().top + destination * h, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
       }} />
-      <div className="mlam-glam" role="img" aria-label="Market like a Mystic—chrome lettering and glowing pink and yellow neon."><div className="mlam-glam-atmosphere" style={{ '--glam-art': `url(${glamAtmosphere})` } as CSSProperties} />{pick ? <figure className="mlam-glam-pick"><img src={pick.art} alt={pick.alt} width={1080} height={1350} /><figcaption>Your pick · {pick.name}</figcaption></figure> : <img src={glam} alt="" width={1152} height={768} fetchPriority="high" />}<span className="mlam-glam-caption">A 5-week experiential program · January 2027</span></div>
+      <div className="mlam-glam" role="img" aria-label="Market like a Mystic—chrome lettering and glowing pink and yellow neon."><div className="mlam-glam-atmosphere" style={{ '--glam-art': `url(${glamAtmosphere})` } as CSSProperties} />{pick ? <figure className="mlam-glam-pick"><img src={pick.art} alt={pick.alt} width={1080} height={1350} /><figcaption>Your pick · {pick.name}</figcaption></figure> : <img src={glam} alt="" width={1152} height={768} fetchPriority="high" />}<span className="mlam-glam-caption">A 5-month experiential program · January–June 2027</span></div>
     </div></section>
-    <section className="mlam-section mlam-program"><div className="mlam-audience-backdrop" aria-hidden="true" /><div className="mlam-program-pin" ref={pin}><div className="mlam-program-frame"><img className="mlam-program-card" src={mysticCard.url} alt="Find your Mystic Message in 5 Weeks. With The Midlife Mystic." width={1060} height={1484} loading="eager" /></div></div>
+    <section className="mlam-section mlam-program"><div className="mlam-audience-backdrop" aria-hidden="true" /><div className="mlam-program-pin" ref={pin}><div className="mlam-program-frame"><img className="mlam-program-card" src={mysticCard.url} alt="Find your Mystic Message in 5 Months. With The Midlife Mystic." width={1060} height={1484} loading="eager" /></div></div>
       <div className="mlam-audience" ref={audience}><div className="mlam-audience-frame">
         <div className="mlam-audience-who">
           <p className="mlam-audience-kicker">Market Like a Mystic is for</p>
           <ul className="mlam-audience-list"><li style={{'--i':'var(--a-i0)'} as CSSProperties}><span>artists,</span></li><li style={{'--i':'var(--a-i1)'} as CSSProperties}><span>creators,</span></li><li style={{'--i':'var(--a-i2)'} as CSSProperties}><span>and <em>visionaries,</em></span></li></ul>
           <p className="mlam-audience-impact">who are already<br />good enough.</p>
         </div>
-        <p className="mlam-audience-promise">In 5 weeks, you’ll clarify your <em>Mystic Message</em> and use it to make <strong>five real pieces of marketing</strong>: an email, a social post, your website copy, a paid ad, and one of your choosing.</p>
+        <p className="mlam-audience-promise">In 5 months, you’ll clarify your <em>Mystic Message</em> and use it to make <strong>five real pieces of marketing</strong>: an email, a social post, your website copy, a paid ad, and one of your choosing.</p>
       </div></div>
       <div className="mlam-greats">
         <p className="mlam-greats-kicker">The thing nobody tells artists</p>
@@ -408,7 +409,7 @@ function MlamPage() {
       <p className="mlam-callout"><span className="mlam-callout-kicker" aria-hidden="true">✦</span><span className="mlam-callout-opening mlam-reveal"><em className="mlam-callout-title" data-text="Market like a Mystic">Market like a Mystic</em>{' '}is a <span className="mlam-callout-strong">new approach</span> to marketing, created by a</span>{' '}<span className="mlam-callout-credentials mlam-reveal"><em>former Tesla designer,</em>{' '}<em>Stanford lecturer,</em></span>{' '}<span className="mlam-callout-inventor mlam-reveal">named inventor on over <span className="mlam-callout-patents"><span className="mlam-callout-num">100</span>{' '}patents,</span></span>{' '}<span className="mlam-callout-belief mlam-reveal">and believer in the power of <em>good ideas</em>{' '}to change the world.</span></p>
     </section>
     <section className="mlam-section mlam-look"><p className="mlam-reveal mlam-look-big">Take a good look around.</p><p className="mlam-reveal">This is the last time you’ll be right here. Once you take charge of how you’re seen, it’s up to you to decide who you want to be.</p><p className="mlam-reveal">One day you’ll look back on this moment and miss it. It’s a special one.</p></section>
-    <section className="mlam-section mlam-agenda"><div className="mlam-agenda-head"><h2>Find your Mystic Message in 5 weeks</h2><p className="mlam-agenda-date">Starting January 11, 2027</p></div>
+    <section className="mlam-section mlam-agenda"><div className="mlam-agenda-head"><h2>Find your Mystic Message in 5 months</h2><p className="mlam-agenda-date">January 11 to June 11, 2027</p></div>
       <div className="mlam-week-journey" data-deck><div className="mlam-week-stack">{MLAM_WEEKS.map(renderWeek)}</div></div>
     </section>
     {/* Instructor section, hidden for now (Mystic wants to bring it back later).
@@ -420,12 +421,12 @@ function MlamPage() {
     <MlamJoin id="mlam-join-2" />
     {/* “Bring it to your team” is hidden for now; Mystic may bring it back. */}
     {false && <MlamTeam formId="mlam-team-2" />}
-    <footer className="mlam-footer"><a className="mlam-footer-method" href="https://mysticmethod.com" target="_blank" rel="noopener noreferrer">The Mystic Method</a><span>MLaM · January 2027</span></footer>
+    <footer className="mlam-footer"><a className="mlam-footer-method" href="https://mysticmethod.com" target="_blank" rel="noopener noreferrer">The Mystic Method</a><span>MLaM · January–June 2027</span></footer>
     <Dialog open={modalOpen} onOpenChange={setModalOpen}><DialogContent className="mlam-dialog" overlayClassName="mlam-dialog-overlay" onOpenAutoFocus={e=>e.preventDefault()}>
       {modal!=='method'&&<p className="mlam-dialog-eyebrow">Market like a Mystic</p>}
       <DialogTitle>{modal==='lake'||modal==='river'?(MLAM_WEEKS[modal==='lake'?1:2]?.immersive):modal==='panel'?'Meet your audience':modal==='experience'?'An experiential program':'The Mystic Method'}</DialogTitle>
-      <DialogDescription>{modal==='lake'?'Hypnotherapy · Session 1, Week 2':modal==='river'?'Hypnotherapy · Session 2, Week 3':modal==='panel'?'A diverse panel of 5 audience members handpicked by Mystic.':modal==='experience'?'A guided 5-week journey based on The Mystic Method, combining practical business skills with deeper transformation to create and launch a fresh marketing approach.':'A simple 5-step practice for connecting with the intuition that helps you do your best work.'}</DialogDescription>
-      {modal==='lake'||modal==='river'?<div className="mlam-dialog-details">{(HYPNO_COPY[modal]).map(t=><p key={t}>{t}</p>)}</div>:modal==='panel'?<><ol className="mlam-panel-list">{Array.from({length:5},(_,i)=><li key={i}><span className="mlam-panel-avatar"><img src={[panel1,panel2,panel3,panel4,panel5][i]} width={384} height={640} alt={['A llama in glasses','A crowned frog','A cat with headphones','A duck in a bow tie','A space raccoon'][i]} /></span><span>Panelist 0{i+1}<small>To be announced</small></span></li>)}</ol><MlamCall panel formId="mlam-after-testimonials" onMethod={() => openModal('method')} /></>:modal==='experience'?<div className="mlam-dialog-details"><div><h3>Learn together</h3><p>Mystic guides you from ideation to execution in interactive live workshops, with Q&A and support at every step. Learn alongside others around the world.</p></div><div><h3>Go deeper</h3><p>Two guided hypnotherapy experiences in Weeks 2 and 3, led by a licensed clinical hypnotherapist, connect personal transformation to your creative direction.</p></div></div>:<ol className="mlam-dialog-steps">{METHOD_STEPS.map(([word,full],i)=><li key={word}><span>{i+1}</span><div><strong>{word}</strong><small>{full}</small></div></li>)}</ol>}
+      <DialogDescription>{modal==='lake'?'Hypnotherapy · Session 1, Month 2':modal==='river'?'Hypnotherapy · Session 2, Month 3':modal==='panel'?'A diverse panel of 5 audience members handpicked by Mystic.':modal==='experience'?'A guided 5-month journey based on The Mystic Method, combining practical business skills with deeper transformation to create and launch a fresh marketing approach.':'A simple 5-step practice for connecting with the intuition that helps you do your best work.'}</DialogDescription>
+      {modal==='lake'||modal==='river'?<div className="mlam-dialog-details">{(HYPNO_COPY[modal]).map(t=><p key={t}>{t}</p>)}</div>:modal==='panel'?<><ol className="mlam-panel-list">{Array.from({length:5},(_,i)=><li key={i}><span className="mlam-panel-avatar"><img src={[panel1,panel2,panel3,panel4,panel5][i]} width={384} height={640} alt={['A llama in glasses','A crowned frog','A cat with headphones','A duck in a bow tie','A space raccoon'][i]} /></span><span>Panelist 0{i+1}<small>To be announced</small></span></li>)}</ol><MlamCall panel formId="mlam-after-testimonials" onMethod={() => openModal('method')} /></>:modal==='experience'?<div className="mlam-dialog-details"><div><h3>Learn together</h3><p>Mystic guides you from ideation to execution in interactive live workshops, with Q&A and support at every step. Learn alongside others around the world.</p></div><div><h3>Go deeper</h3><p>Two guided hypnotherapy experiences in Months 2 and 3, led by a licensed clinical hypnotherapist, connect personal transformation to your creative direction.</p></div></div>:<ol className="mlam-dialog-steps">{METHOD_STEPS.map(([word,full],i)=><li key={word}><span>{i+1}</span><div><strong>{word}</strong><small>{full}</small></div></li>)}</ol>}
       {modal==='method'&&<Button asChild className="mlam-dialog-away"><a href="https://mysticmethod.com" target="_blank" rel="noopener noreferrer">Try it</a></Button>}
     </DialogContent></Dialog>
 
