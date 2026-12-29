@@ -11,6 +11,7 @@ import cosmicWide from '@/assets/mlam/cosmic-wide.webp';
 import step1 from '@/assets/mlam/step-1.jpg';
 import step4 from '@/assets/mlam/step-4.jpg';
 import sunStrip from '@/assets/mlam/sun-strip.webp';
+import xmasStrip from '@/assets/mlam/xmas-strip.webp';
 import step5 from '@/assets/mlam/step-5.jpg';
 import mmPath from '@/assets/mlam/mm-path-wide.jpg';
 import portrait from '@/assets/mystic-portrait.jpeg.asset.json';
@@ -148,7 +149,7 @@ function JoinPage() {
       </div>
     </section>
 
-    <div className="join-strip"><img src={sunStrip} alt="" width={1400} height={420} loading="lazy" />{OFFER && <p className="join-strip-t"><span>Market Like a Mystic</span><b>Christmas Miracle</b><em>Ends tonight at midnight Pacific</em></p>}</div>
+    <div className="join-strip"><img src={OFFER ? xmasStrip : sunStrip} alt="" width={OFFER ? 1600 : 1400} height={OFFER ? 640 : 420} loading="lazy" />{OFFER && <p className="join-strip-t"><span>Market Like a Mystic</span><b>Christmas Miracle</b><em>Ends tonight at midnight Pacific</em></p>}</div>
 
     <section className="join-offer" aria-labelledby="join-group-title">
       <div className="join-card">

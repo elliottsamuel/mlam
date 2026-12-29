@@ -268,3 +268,5 @@
 .join-strip-t b{font:400 clamp(40px,10vw,64px)/1 Georgia,'Times New Roman',serif;color:#fff;text-wrap:balance}
 .join-strip-t em{margin-top:4px;padding:6px 16px;border-radius:999px;background:#ED248E;color:#fff;font:600 clamp(15px,4vw,18px)/1.3 'DM Sans',sans-serif;font-style:normal}
 .join-offer .join-card-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.join-strip:has(.join-strip-t) img{opacity:1;transform:none}
+@media (max-width:700px){.join-strip:has(.join-strip-t) img{transform:none}}
