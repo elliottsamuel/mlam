@@ -259,3 +259,12 @@
 .join-strip{margin:46px 0 0;width:100%;height:clamp(130px,30vw,230px);overflow:hidden;background:#2d0d22}
 .join-strip img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 @media (max-width:700px){.join-strip{height:190px}.join-strip img{transform:scale(1.7);transform-origin:50% 42%}}
+/* the deadline sits on the dark sun band, big */
+.join-strip{position:relative}
+.join-strip:has(.join-strip-t){height:clamp(230px,40vw,320px)}
+.join-strip:has(.join-strip-t) img{opacity:.55;transform:scale(1.25);transform-origin:50% 40%}
+.join-strip-t{position:absolute;inset:0;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:0 20px;background:radial-gradient(ellipse at center,#2d0d22cc 0%,#2d0d2266 60%,transparent 100%);color:#fff}
+.join-strip-t span{font:600 13px/1.2 'DM Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#F4EC4B}
+.join-strip-t b{font:400 clamp(40px,10vw,64px)/1 Georgia,'Times New Roman',serif;color:#fff;text-wrap:balance}
+.join-strip-t em{margin-top:4px;padding:6px 16px;border-radius:999px;background:#ED248E;color:#fff;font:600 clamp(15px,4vw,18px)/1.3 'DM Sans',sans-serif;font-style:normal}
+.join-offer .join-card-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}

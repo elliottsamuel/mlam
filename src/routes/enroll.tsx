@@ -148,13 +148,13 @@ function JoinPage() {
       </div>
     </section>
 
-    <div className="join-strip" aria-hidden="true"><img src={sunStrip} alt="" width={1400} height={420} loading="lazy" /></div>
+    <div className="join-strip"><img src={sunStrip} alt="" width={1400} height={420} loading="lazy" />{OFFER && <p className="join-strip-t"><span>Market Like a Mystic</span><b>Christmas Miracle</b><em>Ends tonight at midnight Pacific</em></p>}</div>
 
     <section className="join-offer" aria-labelledby="join-group-title">
       <div className="join-card">
         <p className="join-card-label" id="join-group-title">Market like a Mystic</p>
         {OFFER ? <>
-          <p className="join-xmas-tag">Mystic Christmas Miracle</p><p className="join-xmas-when">Ends tonight at midnight Pacific</p>
+          
           <p className="join-price"><s className="join-was">{OFFER.was}</s> {OFFER.price}</p>
           <p className="join-price-note">50% off · 5 months · {START}</p>
           <div className="join-xmas"><Countdown /><strong>Enroll before the clock runs out to get 50% off and every bonus below</strong><ul>{OFFER.bonuses.map(b => <li key={b.title} className={`join-bonus join-bonus-${b.kind}`}><span className="join-bonus-art"><img src={b.art} alt="" loading="lazy" /></span><span className="join-bonus-text"><b>{b.title}</b><span>{b.text}</span>{b.link && <a className="join-bonus-link" href={b.link.href} target="_blank" rel="noopener" onClick={() => track('enroll_view_invitation')}>{b.link.label}</a>}</span></li>)}</ul></div>
