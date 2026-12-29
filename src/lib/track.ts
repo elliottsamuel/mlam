@@ -1,4 +1,4 @@
-import { supabase } from "@/integrations/supabase/client";
+const SB_URL = "https://gnxytgyakfpplgbwnbij.supabase.co", SB_KEY = "sb_publishable_ZCNNbOQYQL9xx_wuzZUciA_BW7q6IH3";
 
 const sent = new Set<string>();
 
@@ -46,12 +46,13 @@ export function track(event: string, properties: Record<string, string | number 
   const q = new URLSearchParams(location.search);
   const utm: Record<string, string> = {};
   for (const k of ["utm_source", "utm_medium", "utm_campaign", "ck_subscriber_id"]) { const v = q.get(k); if (v) utm[k === "ck_subscriber_id" ? "from_email" : k] = k === "ck_subscriber_id" ? "1" : v.slice(0, 60); }
-  void supabase.from("app_events").insert({
+  const row = {
     visit: sessionId(),
     event: "mlam_" + event,
     version: "mlam",
     signed_in: false,
     props: { ...properties, ...utm, ...(source ? { visit_source: source } : {}), path: location.pathname, referrer: document.referrer ? new URL(document.referrer).hostname : "" },
     device: innerWidth < 768 ? "mobile" : innerWidth < 1100 ? "tablet" : "desktop",
-  }).then(() => {}, () => {});
+  };
+  void fetch(SB_URL + "/rest/v1/app_events", { method: "POST", keepalive: true, headers: { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY, "Content-Type": "application/json", Prefer: "return=minimal" }, body: JSON.stringify(row) }).catch(() => {});
 }
