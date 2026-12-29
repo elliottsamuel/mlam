@@ -158,7 +158,6 @@ function JoinPage() {
           <p className="join-price"><s className="join-was">{OFFER.was}</s> {OFFER.price}</p>
           <p className="join-price-note">50% off · 5 months · {START}</p>
           <div className="join-xmas"><Countdown /><strong>Enroll before the clock runs out to get 50% off and the bonus below</strong><ul>{OFFER.bonuses.map(b => <li key={b.title} className={`join-bonus join-bonus-${b.kind}`}><span className="join-bonus-art"><img src={b.art} alt="" loading="lazy" /></span><span className="join-bonus-text"><b>{b.title}</b><span>{b.text}</span>{b.link && <a className="join-bonus-link" href={b.link.href} target="_blank" rel="noopener" onClick={() => track('enroll_view_invitation')}>{b.link.label}</a>}</span></li>)}</ul></div>
-          <p className="join-gift">If there’s someone in your life who’s building something, and you’d love to go through this together, this might be the most meaningful gift you give this year.<b>Enroll by midnight tonight, and their seat is on me.</b></p>
           <div className="join-cosmic"><img src={cosmicWide} alt="Cosmic Creativity" loading="lazy" width={1000} height={620} /><p className="join-cosmic-tag">For the next 5 people only</p><p className="join-cosmic-title">A seat in Cosmic Creativity</p><p>My 5-month experience design workshop, later in 2027.</p><p className="join-cosmic-value">I’ll be selling this program for $25,000.</p></div>
         </> : <>
           <p className="join-price">$5,000</p>
