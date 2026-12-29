@@ -123,7 +123,7 @@ function JoinPage() {
       <a className="join-logo" href={import.meta.env.BASE_URL} aria-label="Market like a Mystic home"><img src={rebel} alt="Market like a Mystic, hand-lettered in ink on a sketchbook page" width={1080} height={1350} /></a>
       <p className="mlam-kicker">5 months · {START}</p>
       <h1>What if 2027 was the most inspired year of your life?<span className="mlam-signature">Spent with the people you’d most love to work with.</span></h1>
-      <p className="join-lead"><b className="join-lead-big">It isn’t about working harder.</b>When your message is clear,<br />the right people find you.</p>
+      <p className="join-lead"><b className="join-lead-big">It isn’t about working harder.</b>When your message is clear,<br />you stop chasing.</p>
       <p className="join-lead join-lead-next">Your <em>Mystic Message</em> is who you are at a deeper level: how you show up, and how you’re seen. When you dial that in, you attract your people, and they naturally want to say yes.</p>
       <div className="join-share"><strong>After our 5 months together, you’ll know exactly how to share your work, wherever you show up:</strong><ul>{SHARE.map((item, i) => <li key={item.label}><button type="button" aria-pressed={share === i} aria-controls="join-share-text" onClick={() => tapShare(i)}>{item.label}</button></li>)}</ul></div>
       <p id="join-share-text" className="join-lead join-lead-after" aria-live="polite" key={share ?? -1} data-channel={share === null ? undefined : true}><i>{share === null ? 'You’ll leave the program with effective marketing you’ve created, and the know-how to keep making more.' : SHARE[share]?.text}</i></p>
