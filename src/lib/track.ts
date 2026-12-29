@@ -43,12 +43,15 @@ export function track(event: string, properties: Record<string, string | number 
   const key = event + JSON.stringify(properties);
   if (once) { if (sent.has(key)) return; sent.add(key); }
   const source = visitSource();
-  void supabase.from("site_events").insert({
-    session_id: sessionId(),
-    event_name: event,
-    properties: source ? { ...properties, visit_source: source } : properties,
-    path: location.pathname,
+  const q = new URLSearchParams(location.search);
+  const utm: Record<string, string> = {};
+  for (const k of ["utm_source", "utm_medium", "utm_campaign", "ck_subscriber_id"]) { const v = q.get(k); if (v) utm[k === "ck_subscriber_id" ? "from_email" : k] = k === "ck_subscriber_id" ? "1" : v.slice(0, 60); }
+  void supabase.from("app_events").insert({
+    visit: sessionId(),
+    event: "mlam_" + event,
+    version: "mlam",
+    signed_in: false,
+    props: { ...properties, ...utm, ...(source ? { visit_source: source } : {}), path: location.pathname, referrer: document.referrer ? new URL(document.referrer).hostname : "" },
     device: innerWidth < 768 ? "mobile" : innerWidth < 1100 ? "tablet" : "desktop",
-    referrer: document.referrer ? new URL(document.referrer).hostname : null,
   }).then(() => {}, () => {});
 }

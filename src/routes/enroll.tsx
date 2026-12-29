@@ -79,7 +79,7 @@ export const Route = createFileRoute('/enroll')({
 
 function Checkout({ href, children }: { href: string; children: string }) {
   if (!href) return <Button asChild className="mlam-cta join-cta"><a href="#join-notify">{children}<ArrowUpRight size={18} /></a></Button>;
-  return <Button asChild className="mlam-cta join-cta"><a href={href} target="_blank" rel="noopener noreferrer">{children}<ArrowUpRight size={18} /></a></Button>;
+  return <Button asChild className="mlam-cta join-cta"><a href={href} target="_blank" rel="noopener noreferrer" onClick={() => track('checkout_click', { plan: href.includes('bJe00j') ? 'direct' : 'group' })}>{children}<ArrowUpRight size={18} /></a></Button>;
 }
 
 function JoinPage() {
