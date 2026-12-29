@@ -232,3 +232,14 @@
 .join-dv-go{margin-top:12px;min-height:46px;padding:0 22px;border-radius:999px;border:0;background:#ED248E;color:#fff;font:600 15px 'DM Sans',sans-serif;cursor:pointer}
 .join-dv-go:disabled{opacity:.4;cursor:default}
 .join-dv-done{display:flex;gap:8px;align-items:center;margin:0;padding:0 0 18px 34px;font:500 15px 'DM Sans',sans-serif;color:#ED248E}
+/* broken up: each row is its own soft tile, and the closing line sits in its own band */
+.join-sc{padding:26px 18px 0;overflow:hidden}
+.join-sc-k,.join-sc-h{padding:0 4px}
+.join-sc-h{margin-bottom:20px}
+.join-sc-list{border-top:0;display:grid;gap:8px}
+.join-sc-list li{border-bottom:0;background:#FEF1F8;border-radius:18px;padding:0 14px;border:1.5px solid transparent;transition:background .25s,border-color .25s,box-shadow .25s}
+.join-sc-list li.on{background:#fff;border-color:#ED248E40;box-shadow:0 12px 28px -18px #ED248E80}
+.join-sc-list>li>button{min-height:58px}
+.join-sc-x{background:#fff}
+.join-sc-p>div>p{padding:0 6px 18px 34px}
+.join-sc-f{margin:22px -18px 0;padding:18px 22px 22px;background:linear-gradient(180deg,#FEF1F8,#fde4f1);border-top:1px solid #f6d3e5}
