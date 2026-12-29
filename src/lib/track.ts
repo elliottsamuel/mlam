@@ -10,6 +10,23 @@ export function sessionId() {
   } catch { return "anonymous"; }
 }
 
+/** An anonymous id kept on this browser, and which visit this is (a new visit after 30 minutes away), so returning visitors can be counted. */
+function browserVisit(): { browser: string; visit_n: number; kit_subscriber?: string } {
+  try {
+    let b = localStorage.getItem("mystic-browser");
+    if (!b) { b = crypto.randomUUID(); localStorage.setItem("mystic-browser", b); }
+    const now = Date.now(), last = Number(localStorage.getItem("mystic-last") || 0);
+    let n = Number(localStorage.getItem("mystic-visits") || 0);
+    if (!n || now - last > 30 * 60 * 1000) { n += 1; localStorage.setItem("mystic-visits", String(n)); }
+    localStorage.setItem("mystic-last", String(now));
+    // Kit adds ck_subscriber_id to links in emails: remember it on this browser, so later visits link to the same subscriber
+    const ck = new URLSearchParams(location.search).get("ck_subscriber_id")?.replace(/\D/g, "").slice(0, 20);
+    if (ck) localStorage.setItem("mystic-kit", ck);
+    const kit = localStorage.getItem("mystic-kit");
+    return { browser: b, visit_n: n, ...(kit ? { kit_subscriber: kit } : {}) };
+  } catch { return { browser: "unknown", visit_n: 0 }; }
+}
+
 const OPT_OUT = "mystic-notrack";
 /** Visiting any page with ?notrack stops tracking on this browser; ?track resumes. */
 export function isTrackingOptedOut() {
@@ -51,7 +68,7 @@ export function track(event: string, properties: Record<string, string | number 
     event: "mlam_" + event,
     version: "mlam",
     signed_in: false,
-    props: { ...properties, ...utm, ...(source ? { visit_source: source } : {}), path: location.pathname, referrer: document.referrer ? new URL(document.referrer).hostname : "" },
+    props: { ...properties, ...utm, ...browserVisit(), ...(source ? { visit_source: source } : {}), path: location.pathname, referrer: document.referrer ? new URL(document.referrer).hostname : "" },
     device: innerWidth < 768 ? "mobile" : innerWidth < 1100 ? "tablet" : "desktop",
   };
   void fetch(SB_URL + "/rest/v1/app_events", { method: "POST", keepalive: true, headers: { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY, "Content-Type": "application/json", Prefer: "return=minimal" }, body: JSON.stringify(row) }).catch(() => {});
