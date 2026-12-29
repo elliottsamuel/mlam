@@ -149,7 +149,7 @@ function JoinPage() {
       </div>
     </section>
 
-    <div className="join-strip"><img src={OFFER ? xmasStrip : sunStrip} alt="" width={OFFER ? 1600 : 1400} height={OFFER ? 640 : 420} loading="lazy" />{OFFER && <p className="join-strip-t"><span>Market Like a Mystic</span><b>Christmas Miracle</b><em>Ends tonight at midnight Pacific</em></p>}</div>
+    <div className="join-strip"><img src={OFFER ? xmasStrip : sunStrip} alt="" width={OFFER ? 1440 : 1400} height={OFFER ? 576 : 420} loading="lazy" />{OFFER && <p className="join-strip-t"><span>Market Like a Mystic</span><b>Christmas Miracle</b><em>Ends tonight at midnight Pacific</em></p>}</div>
 
     <section className="join-offer" aria-labelledby="join-group-title">
       <div className="join-card">
