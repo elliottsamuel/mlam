@@ -10,6 +10,7 @@ import rebel from '@/assets/mlam/brand-punk.webp';
 import cosmicWide from '@/assets/mlam/cosmic-wide.webp';
 import step1 from '@/assets/mlam/step-1.jpg';
 import step4 from '@/assets/mlam/step-4.jpg';
+import sunStrip from '@/assets/mlam/sun-strip.webp';
 import step5 from '@/assets/mlam/step-5.jpg';
 import mmPath from '@/assets/mlam/mm-path-wide.jpg';
 import portrait from '@/assets/mystic-portrait.jpeg.asset.json';
@@ -147,9 +148,10 @@ function JoinPage() {
       </div>
     </section>
 
+    <div className="join-strip" aria-hidden="true"><img src={sunStrip} alt="" width={1400} height={420} loading="lazy" /></div>
+
     <section className="join-offer" aria-labelledby="join-group-title">
       <div className="join-card">
-        <img className="join-card-art" data-parallax src={step4} alt="" width={303} height={1024} />
         <p className="join-card-label" id="join-group-title">Market like a Mystic</p>
         {OFFER ? <>
           <p className="join-xmas-tag">Mystic Christmas Miracle</p><p className="join-xmas-when">Ends tonight at midnight Pacific</p>
