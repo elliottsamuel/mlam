@@ -57,7 +57,7 @@ const OFFER: { href: string; price: string; was: string; directHref: string; dir
 const SHARE = [
   { label: 'On social media', text: 'Stop chasing the algorithm. When your posts sound like you, the right people stop scrolling and start listening.' },
   { label: 'On your website', text: 'Your website is where someone curious about what you do comes to learn more. You’ll learn to make saying yes the natural choice.' },
-  { label: 'Through email', text: 'Your list is the people who already raised their hand. You’ll write emails they look forward to opening, and actually read.' },
+  { label: 'Over email', text: 'Your list is the people who already raised their hand. You’ll write emails they look forward to opening, and actually read.' },
   { label: 'In person', text: 'You’ll learn to confidently talk about what you do in a way that comes from your own passion, and sparks curiosity in the people you’re talking with.' },
   { label: 'You decide', text: 'Pitches, stages, podcasts, collaborations: your work becomes an extension of you, and talking about it becomes an extension of who you are and how you show up in the world.' },
 ];
@@ -66,7 +66,7 @@ const DECIDE = ['Podcasts', 'Speaking on stage', 'Video and YouTube', 'Pitches a
 function DecideVote() {
   const [on, setOn] = useState<string[]>([]), [other, setOther] = useState(''), [sent, setSent] = useState(false);
   const flip = (o: string) => setOn(cur => cur.includes(o) ? cur.filter(x => x !== o) : [...cur, o]);
-  if (sent) return <p className="join-dv-done"><Check size={18} aria-hidden="true" />Thank you. Your vote helps shape what we cover.</p>;
+  if (sent) return <div className="join-dv-done"><p><Check size={18} aria-hidden="true" />Thank you. Your vote helps shape what we cover.</p><button type="button" onClick={() => { setOn([]); setOther(''); setSent(false); }}>Add another</button></div>;
   return <div className="join-dv"><p>Where else do you want your work to be seen? Choose any, and vote.</p>
     <div className="join-dv-opts">{DECIDE.map(o => <button key={o} type="button" aria-pressed={on.includes(o)} onClick={() => flip(o)}>{o}</button>)}</div>
     <input className="join-dv-other" type="text" value={other} onChange={e => setOther(e.target.value)} placeholder="Something else…" aria-label="Something else" autoComplete="off" />

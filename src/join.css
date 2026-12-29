@@ -243,3 +243,14 @@
 .join-sc-x{background:#fff}
 .join-sc-p>div>p{padding:0 6px 18px 34px}
 .join-sc-f{margin:22px -18px 0;padding:18px 22px 22px;background:linear-gradient(180deg,#FEF1F8,#fde4f1);border-top:1px solid #f6d3e5}
+/* smoother open and close: the height eases, the contents fade and settle a moment after */
+.join-sc-p{transition:grid-template-rows .55s cubic-bezier(.4,0,.2,1)}
+.join-sc-p>div>*{opacity:0;transform:translateY(-6px);transition:opacity .22s ease,transform .3s ease}
+.join-sc-list li.on .join-sc-p>div>*{opacity:1;transform:none;transition:opacity .35s ease .12s,transform .45s cubic-bezier(.2,.7,.2,1) .12s}
+.join-dv-done{display:block;padding:0 0 18px 34px;animation:joinDvIn .45s cubic-bezier(.2,.7,.2,1)}
+.join-dv-done p{display:flex;gap:8px;align-items:center;margin:0 0 12px;font:500 15px 'DM Sans',sans-serif;color:#ED248E}
+.join-dv-done button{min-height:42px;padding:0 18px;border-radius:999px;border:1.5px solid #ED248E;background:#fff;color:#ED248E;font:600 14.5px 'DM Sans',sans-serif;cursor:pointer}
+.join-dv{animation:joinDvIn .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes joinDvIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.join-sc-p>div>*{transition:none}.join-dv,.join-dv-done{animation:none}}
+.join-sc-list li.on{box-shadow:none}
