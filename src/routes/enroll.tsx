@@ -128,7 +128,8 @@ function EnrollBar() {
       const hero = document.querySelector('.join-hero'); const vh = window.innerHeight;
       const past = hero ? hero.getBoundingClientRect().bottom < vh * 0.4 : window.scrollY > 600;
       const onCard = Array.from(document.querySelectorAll('.join-offer, .join-direct')).some(el => { const r = el.getBoundingClientRect(); return r.top < vh * 0.85 && r.bottom > vh * 0.15; });
-      setShow(past && !onCard);
+      const nearEnd = window.innerHeight + window.scrollY > document.documentElement.scrollHeight - vh * 0.6;
+      setShow(past && !onCard && !nearEnd);
     };
     check(); window.addEventListener('scroll', check, { passive: true }); window.addEventListener('resize', check);
     return () => { window.removeEventListener('scroll', check); window.removeEventListener('resize', check); };
@@ -188,7 +189,7 @@ function JoinPage() {
       <p className="mlam-kicker">Where it comes from</p>
       <h2 id="join-proof-title">Everything you’ll learn comes from 25 years of doing this work at the highest level.</h2>
       <ul className="join-stats">
-        <li><strong>25 years</strong><span>creating for the world’s biggest brands</span></li>
+        <li><strong>25 years</strong><span>creating for the world’s<br />biggest brands</span></li>
         <li><strong>$1 billion</strong><span>acquisition of an early-stage startup I helped build</span></li>
         <li><strong>100+</strong><span>patents as a named inventor</span></li>
       </ul>

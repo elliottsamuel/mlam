@@ -332,3 +332,4 @@
 .join-choose-modal .join-dv { padding:0; margin:0; }
 .join-direct-until { margin:14px auto 0; max-width:460px; text-align:center; font:600 15px/1.45 'DM Sans',sans-serif; color:#F4EC4B; text-wrap:pretty; }
 .join-direct .join-direct-until { margin-top:18px; font:600 15px/1.45 "DM Sans",sans-serif; color:#F4EC4B; }
+.join-page { padding-bottom:env(safe-area-inset-bottom); }
