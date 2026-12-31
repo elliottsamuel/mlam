@@ -293,7 +293,7 @@ function JoinNotify() {
           </a>
         </div>
       : <>
-        <p>Leave your email and I’ll send you my free 5-day mini course, <i>Align with Your Desire</i>: one small step a day, so you can get a real feel for how I work.</p>
+        <p>Leave your email and I’ll send you my free 5-day mini course, <i>Align with Your Desire</i>: one small step a day.</p>
         <form className="mlam-form" onSubmit={submit} noValidate onFocus={engage}>
           <label htmlFor="join-name">Your first name <span className="mlam-optional">(optional)</span></label><input id="join-name" className="mlam-name-input" type="text" autoComplete="given-name" autoCapitalize="words" maxLength={60} placeholder="First name" value={firstName} onChange={e => setFirstName(e.target.value)} disabled={state === 'saving'} /><label htmlFor="join-email">Your email address</label>
           <div className="mlam-form-row"><input id="join-email" type="email" autoComplete="email" required maxLength={255} placeholder="you@example.com" value={email} onChange={e => { setEmail(e.target.value); setError(''); }} disabled={state === 'saving'} aria-invalid={Boolean(error)} /><Button className="mlam-cta" type="submit" disabled={state === 'saving'}>{state === 'saving' ? 'Saving…' : 'Count me in'}<ArrowUpRight size={18} /></Button></div>
