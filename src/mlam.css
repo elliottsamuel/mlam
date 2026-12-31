@@ -1149,3 +1149,5 @@ html:has(.mlam-page), body:has(.mlam-page) { background:var(--mlam-night); }
 .mlam-week-heading { cursor:pointer; -webkit-tap-highlight-color:transparent; }
 .mlam-week-heading > div:not(.mlam-week-art) { min-width:0; }
 @media(max-width:480px) { .mlam-week-revised .mlam-week-heading h3 { font-size:clamp(22px, 6.6vw, 28px); line-height:1.15; } }
+.mlam-msg-link { color:#ED248E; text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:6px; }
+#mlam-message { scroll-margin-top:90px; }
