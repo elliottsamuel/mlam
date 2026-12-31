@@ -141,6 +141,24 @@ function MlamJoin({ id }: { id: string }) {
   </div></section>;
 }
 
+/** Fade the page to its own background, jump to the top while hidden, then fade back in (no visible scroll jump). */
+function veilToTop() {
+  if (typeof window === 'undefined') return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior }); return; }
+  const bg = getComputedStyle(document.body).backgroundColor;
+  const veil = document.createElement('div');
+  veil.style.cssText = `position:fixed;inset:0;z-index:9999;pointer-events:none;background:${bg && bg !== 'rgba(0, 0, 0, 0)' ? bg : '#fff'};opacity:0;transition:opacity 260ms ease`;
+  document.body.appendChild(veil);
+  requestAnimationFrame(() => { veil.style.opacity = '1'; });
+  window.setTimeout(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      veil.style.transition = 'opacity 420ms ease'; veil.style.opacity = '0';
+      window.setTimeout(() => veil.remove(), 460);
+    }));
+  }, 280);
+}
 const METHOD_STEPS = [['Clarify','Clarify your destination'],['Visualize','Visualize the path'],['Feel','Feel the transformation'],['Follow','Follow your strategy'],['Be','Be yourself']] as const;
 const LIVE_LINE = 'The session is led by a licensed clinical hypnotherapist in a live virtual group, and you’ll receive a take-home recording that’s yours for life.';
 // Hypnotherapy sessions are off for the 5-week founding cohort (Mystic, 31 December 2026). Set to true to bring them back.
@@ -412,7 +430,7 @@ function MlamPage() {
       <p className="mlam-callout"><span className="mlam-callout-kicker" aria-hidden="true">✦</span><span className="mlam-callout-opening mlam-reveal"><em className="mlam-callout-title" data-text="Market like a Mystic">Market like a Mystic</em>{' '}is a <span className="mlam-callout-strong">new approach</span> to marketing, created by a</span>{' '}<span className="mlam-callout-credentials mlam-reveal"><em>former Tesla designer,</em>{' '}<em>Stanford lecturer,</em></span>{' '}<span className="mlam-callout-inventor mlam-reveal">named inventor on over <span className="mlam-callout-patents"><span className="mlam-callout-num">100</span>{' '}patents,</span></span>{' '}<span className="mlam-callout-belief mlam-reveal">and believer in the power of <em>good ideas</em>{' '}to change the world.</span></p>
     </section>
     <section className="mlam-section mlam-look"><p className="mlam-reveal mlam-look-big">Take a good look around.</p><p className="mlam-reveal">This is the last time you’ll be right here. Once you take charge of how you’re seen, it’s up to you to decide who you want to be.</p><p className="mlam-reveal">One day you’ll look back on this moment and miss it. It’s a special one.</p></section>
-    <section className="mlam-section mlam-agenda" id="mlam-agenda"><div className="mlam-agenda-head"><h2>Find your <a className="mlam-msg-link" href="#top" onClick={e => { e.preventDefault(); track('agenda_mystic_message_link'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>Mystic Message</a> in 5&nbsp;weeks</h2><p className="mlam-agenda-date">Starting January 11, 2027</p></div>
+    <section className="mlam-section mlam-agenda" id="mlam-agenda"><div className="mlam-agenda-head"><h2>Find your <a className="mlam-msg-link" href="#top" onClick={e => { e.preventDefault(); track('agenda_mystic_message_link'); veilToTop(); }}>Mystic Message</a> in 5&nbsp;weeks</h2><p className="mlam-agenda-date">Starting January 11, 2027</p></div>
       <div className="mlam-week-journey" data-deck><div className="mlam-week-stack">{MLAM_WEEKS.map(renderWeek)}</div></div>
     </section>
     {/* Instructor section, hidden for now (Mystic wants to bring it back later).
