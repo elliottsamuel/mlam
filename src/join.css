@@ -320,3 +320,6 @@
 .join-hero .join-for b { font-weight:700; }
 .join-steps-make { max-width:540px; margin:0 auto 32px; padding:20px 22px; border-radius:12px; background:#FEF1F8; border:1.5px solid #ED248E; font-size:18px; text-align:center; }
 .join-steps-lead { margin-bottom:28px; }
+.join-hero h1 .mlam-signature { background:#84CFCA; color:#4F297C; box-shadow:none; }
+.join-hero h1 .mlam-signature { background:#4F297C; color:#F4EC4B; box-shadow:none; }
+.join-date-badge { margin-bottom:30px; }
