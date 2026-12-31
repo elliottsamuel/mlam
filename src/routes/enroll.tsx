@@ -68,8 +68,8 @@ const OFFER: Offer | null = OFFER_ON ? MIRACLE : null;
 // Draft explanations for Mystic to change.
 const SHARE = [
   { label: 'On social media', text: 'Stop chasing the algorithm. When your posts sound like you, the right people stop scrolling and start listening.' },
-  { label: 'On your website', text: 'Your website is where someone curious about what you do comes to learn more. You’ll learn to make saying yes the natural choice.' },
-  { label: 'Over email', text: 'Your list is the people who already raised their hand. You’ll write emails they look forward to opening, and actually read.' },
+  { label: 'On your website', text: 'Your website is where curious people decide whether to reach out. You’ll make it feel like talking with you, so saying yes comes\u00a0naturally.' },
+  { label: 'Over email', text: 'Learn to use email to deepen your connection with the people who follow you on social media, so they get to know you beyond the\u00a0feed.' },
   { label: 'In person', text: 'You’ll learn to confidently talk about what you do in a way that comes from your own passion, and sparks curiosity in the people you’re talking with.' },
   { label: 'You decide', text: 'Pitches, stages, podcasts, collaborations: your work becomes an extension of you, and talking about it becomes an extension of who you are and how you show up in the world.' },
 ];
