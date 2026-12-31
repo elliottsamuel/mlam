@@ -1152,3 +1152,5 @@ html:has(.mlam-page), body:has(.mlam-page) { background:var(--mlam-night); }
 .mlam-msg-link { color:#ED248E; text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:6px; }
 #mlam-message { scroll-margin-top:90px; }
 .mlam-part-tap { cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.join-sc-learn { font-weight:700; }
+.join-sc-learn{color:#3a2a44}

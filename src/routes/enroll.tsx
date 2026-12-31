@@ -66,11 +66,11 @@ const MIRACLE: Offer = {
 const OFFER: Offer | null = OFFER_ON ? MIRACLE : null;
 
 // Draft explanations for Mystic to change.
-const SHARE = [
-  { label: 'On social media', text: 'Learn how to use social media to grow your business by being yourself. When your posts sound like you, the right people stop scrolling and start\u00a0listening.' },
-  { label: 'On your website', text: 'Your website is where curious people decide whether to reach out. You’ll make it feel like talking with you, so saying yes comes\u00a0naturally.' },
-  { label: 'Over email', text: 'Learn to use email to deepen your connection with the people who follow you on social media, so they get to know you beyond the\u00a0feed.' },
-  { label: 'In person', text: 'You’ll learn to confidently talk about what you do in a way that comes from your own passion, and sparks curiosity in the people you’re talking with.' },
+const SHARE: { label: string; learn?: string; text: string }[] = [
+  { label: 'On social media', learn: 'Learn how to use social media to grow your business by being yourself.', text: 'When your posts sound like you, the right people stop scrolling and start\u00a0listening.' },
+  { label: 'On your website', learn: 'Learn to make your website feel like talking with you, so saying yes comes\u00a0naturally.', text: 'Your website is where curious people decide whether to reach\u00a0out.' },
+  { label: 'Over email', learn: 'Learn to use email to deepen your connection with the people who follow you on social\u00a0media,', text: 'so they get to know you beyond the\u00a0feed.' },
+  { label: 'In person', learn: 'Learn to confidently talk about what you do in a way that comes from your own\u00a0passion,', text: 'and sparks curiosity in the people you’re talking\u00a0with.' },
   { label: 'You decide', text: 'Pitches, stages, podcasts, collaborations: your work becomes an extension of you, and talking about it becomes an extension of who you are and how you show up in the world.' },
 ];
 
@@ -177,9 +177,9 @@ export function JoinPage() {
         <p className="join-sc-h" id="join-sc-title">You’ll know exactly how to promote your work, wherever you show&nbsp;up.</p>
         <ul className="join-sc-list">{SHARE.map((item, i) => <li key={item.label} className={share === i ? 'on' : undefined}>
           <button type="button" aria-expanded={share === i} aria-controls={`join-sc-${i}`} onClick={() => tapShare(i)}><span className="join-sc-n">{String(i + 1).padStart(2, '0')}</span><span className="join-sc-l">{item.label}</span><span className="join-sc-x" aria-hidden="true" /></button>
-          <div className="join-sc-p" id={`join-sc-${i}`} role="region"><div>{i === SHARE.length - 1 ? <DecideVote /> : <p>{item.text}</p>}</div></div>
+          <div className="join-sc-p" id={`join-sc-${i}`} role="region"><div>{i === SHARE.length - 1 ? <DecideVote /> : <p>{item.learn && <strong className="join-sc-learn">{item.learn}</strong>}{item.learn && ' '}{item.text}</p>}</div></div>
         </li>)}</ul>
-        <p className="join-sc-f">You’ll leave the program with effective marketing you’ve created, and the know-how to keep making more.</p>
+        <p className="join-sc-f">You’ll leave the program with <b>5 pieces of effective marketing</b> you’ve created, and the know-how to keep making more.</p>
       </div>
     </section>
 
