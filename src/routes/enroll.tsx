@@ -174,7 +174,7 @@ export function JoinPage() {
       <p className="join-lead join-for">For people who are talented, good at what they do, and have been doing it for a while: <b>working hard, but not yet seeing the success they want.</b></p>
       <div className="join-sc" role="group" aria-labelledby="join-sc-title">
         <p className="join-sc-k">After our 5 weeks together</p>
-        <p className="join-sc-h" id="join-sc-title">You’ll know exactly how to share your work, wherever you show up.</p>
+        <p className="join-sc-h" id="join-sc-title">You’ll know exactly how to promote your work, wherever you show&nbsp;up.</p>
         <ul className="join-sc-list">{SHARE.map((item, i) => <li key={item.label} className={share === i ? 'on' : undefined}>
           <button type="button" aria-expanded={share === i} aria-controls={`join-sc-${i}`} onClick={() => tapShare(i)}><span className="join-sc-n">{String(i + 1).padStart(2, '0')}</span><span className="join-sc-l">{item.label}</span><span className="join-sc-x" aria-hidden="true" /></button>
           <div className="join-sc-p" id={`join-sc-${i}`} role="region"><div>{i === SHARE.length - 1 ? <DecideVote /> : <p>{item.text}</p>}</div></div>
