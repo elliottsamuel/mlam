@@ -317,3 +317,4 @@
 .join-hero .join-for { background:#84CFCA; color:#2a1745; box-shadow:none; font-size:17px; line-height:1.55; padding-top:26px; padding-bottom:26px; padding-left:max(calc(6vw + 40px),calc((112vw - 600px)/2)); padding-right:max(calc(6vw + 40px),calc((112vw - 600px)/2)); }
 @media(min-width:701px){ .join-hero .join-for { font-size:19px; padding-top:30px; padding-bottom:30px; } }
 .join-hero .join-for { margin-top:48px; margin-bottom:44px; }
+.join-hero .join-for b { font-weight:700; }
