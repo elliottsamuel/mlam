@@ -88,7 +88,7 @@ function DecideVote() {
 
 const GROUP_INCLUDES = [
   'Weekly live interactive workshops with me, with times offered for different time zones.',
-  'Two guided hypnotherapy sessions with a licensed clinical hypnotherapist, with recordings that are yours for life.',
+  'A private group chat, and direct access to email me throughout the 5 weeks.',
   'A live panel, handpicked by me, to react to your Mystic Message during the program.',
   'A community of peers going through the journey with you, and a safe space to ask for help along the way.',
 ];
@@ -198,6 +198,7 @@ function JoinPage() {
             <p className="join-price"><s className="join-was">{FOUNDER.was}</s> {FOUNDER.price}</p>
             <p className="join-price-note">5 weeks · {START}</p>
             <p className="join-founding">This is the price for the founding cohort only. After January 11, it goes up to {FOUNDER.was}.</p>
+            <div className="join-founding-bonus"><strong>For the next 5 people to sign up</strong><span>A free private 1-on-1 session with me, to give you a head start on the program and get clear on how to talk about your work.</span></div>
           </> : <>
             <p className="join-price">$5,000</p>
             <p className="join-price-note">5 weeks · {START}</p>
