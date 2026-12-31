@@ -118,6 +118,27 @@ function Checkout({ href, children }: { href: string; children: string }) {
   return <Button asChild className="mlam-cta join-cta"><a href={href} target="_blank" rel="noopener noreferrer" onClick={() => track('checkout_click', { plan: href.includes('bJe00j') ? 'direct' : 'group' })}>{children}<ArrowUpRight size={18} /></a></Button>;
 }
 
+// A bar fixed to the bottom of the screen with the price and the way in. It appears once the headline has scrolled away,
+// and steps aside while either price card is on screen, so it never doubles up with them.
+function EnrollBar() {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const check = () => {
+      const hero = document.querySelector('.join-hero'); const vh = window.innerHeight;
+      const past = hero ? hero.getBoundingClientRect().bottom < vh * 0.4 : window.scrollY > 600;
+      const onCard = Array.from(document.querySelectorAll('.join-offer, .join-direct')).some(el => { const r = el.getBoundingClientRect(); return r.top < vh * 0.85 && r.bottom > vh * 0.15; });
+      setShow(past && !onCard);
+    };
+    check(); window.addEventListener('scroll', check, { passive: true }); window.addEventListener('resize', check);
+    return () => { window.removeEventListener('scroll', check); window.removeEventListener('resize', check); };
+  }, []);
+  const href = OFFER ? OFFER.href : FOUNDER ? FOUNDER.href : CHECKOUT.group;
+  return <div className="join-bar" data-show={show || undefined} aria-hidden={!show || undefined}>
+    <p className="join-bar-price">{OFFER ? <><s>{OFFER.was}</s> {OFFER.price}</> : FOUNDER ? <><s>{FOUNDER.was}</s> {FOUNDER.price}</> : '$5,000'}<small>{FOUNDER && !OFFER ? 'Founding price · until January 11' : START}</small></p>
+    <a className="join-bar-cta" href={href} target="_blank" rel="noopener noreferrer" tabIndex={show ? 0 : -1} onClick={() => track('checkout_click', { plan: 'group', from: 'bar' })}>Enroll<ArrowUpRight size={18} aria-hidden="true" /></a>
+  </div>;
+}
+
 function JoinPage() {
   // Hidden feature: tapping a channel swaps the closing line for a note on that channel; tapping it again brings the line back.
   const [share, setShare] = useState<number | null>(null);
@@ -225,6 +246,7 @@ function JoinPage() {
     </section>
 
     {!OFFER && <JoinNotify />}
+    <EnrollBar />
 
     <footer className="mlam-footer join-footer"><a href={import.meta.env.BASE_URL}>Market like a Mystic</a><a className="mlam-footer-method" href="https://mysticmethod.com" target="_blank" rel="noopener noreferrer">The Mystic Method</a><span>{START}</span></footer>
   </main>;
