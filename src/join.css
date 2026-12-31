@@ -274,3 +274,19 @@
 .join-founding { margin:6px 0 0; font:500 15px/1.45 'DM Sans',sans-serif; color:var(--mlam-muted); text-wrap:pretty; }
 .join-for { margin-top:18px; font-size:clamp(17px,2vw,20px); color:var(--mlam-muted); text-wrap:pretty; }
 .join-hero h1 { text-wrap:balance; }
+/* The 5 weeks, one line each, with the way to the full curriculum */
+.join-steps { padding:80px 24px 70px; text-align:center; background:var(--mlam-paper); }
+.join-steps h2 { text-wrap:balance; margin:0 0 28px; }
+.join-steps-list { list-style:none; padding:0; margin:0 auto; max-width:620px; text-align:left; display:grid; gap:0; }
+.join-steps-list li { display:grid; grid-template-columns:44px 1fr; gap:14px; align-items:start; padding:18px 0; border-top:1px solid var(--mlam-line); }
+.join-steps-list li:last-child { border-bottom:1px solid var(--mlam-line); }
+.join-steps-n { font:400 34px/1 Georgia,serif; color:#ED248E; }
+.join-steps-list b { display:block; font:700 13px/1.3 'DM Sans',sans-serif; letter-spacing:.08em; text-transform:uppercase; color:var(--mlam-violet); margin-bottom:4px; }
+.join-steps-list li > span:last-child { font:19px/1.45 Georgia,serif; text-wrap:pretty; }
+.join-steps-link { display:inline-flex; align-items:center; gap:6px; margin-top:28px; font:600 16px/1 'DM Sans',sans-serif; color:#ED248E; text-decoration:underline; text-underline-offset:4px; }
+.join-quotes { text-align:left; }
+.join-quotes h2 { text-align:center; text-wrap:balance; }
+.join-quotes .mlam-quotes { margin-top:36px; }
+.join-quotes .mlam-quote-photo { width:84px; height:84px; margin-bottom:16px; }
+.join-quotes .mlam-quotes blockquote { font-size:20px; }
+@media(max-width:700px) { .join-quotes .mlam-quotes { gap:28px; } }

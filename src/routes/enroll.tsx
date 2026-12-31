@@ -6,6 +6,8 @@ import { Button } from '@/components/ui/button';
 import { submitMlamSignup } from '@/lib/mlam-signup.functions';
 import { liveEmailSchema } from '@/lib/live';
 import { isTrackingOptedOut, track, visitSource } from '@/lib/track';
+import { MLAM_WEEKS } from '@/lib/mlam';
+import { TESTIMONIALS } from '@/lib/testimonials';
 import rebel from '@/assets/mlam/brand-punk.webp';
 import cosmicWide from '@/assets/mlam/cosmic-wide.webp';
 import step1 from '@/assets/mlam/step-1.jpg';
@@ -25,7 +27,7 @@ import '@/gift.css';
 
 // Stripe Payment Links: group program $5,000; Circle of 5 $10,000 (the link stops selling after 5 purchases).
 const CHECKOUT = { group: 'https://buy.stripe.com/eVq6oH8T79HO8BZ3IB7ok05', direct: 'https://buy.stripe.com/bJe00j6KZbPWbOb4MF7ok01' };
-const START = 'Starts January 11, 2027';
+const START = 'January 11 to February 12, 2027';
 
 // Founding cohort (January 2027): the group program at $1,000 instead of $5,000, and working directly with me at a founding price.
 // Shown whenever no limited-time OFFER is on. For the next cohort, set FOUNDING_ON = false to show the regular prices again.
@@ -158,6 +160,27 @@ function JoinPage() {
       </div>
     </section>
 
+    <section className="join-proof" aria-labelledby="join-proof-title">
+      <img className="join-proof-art" src={step1} alt="" width={303} height={1024} />
+      <p className="mlam-kicker">Where it comes from</p>
+      <h2 id="join-proof-title">Everything you’ll learn comes from 25 years of doing this work at the highest level.</h2>
+      <ul className="join-stats">
+        <li><strong>25 years</strong><span>creating for the world’s biggest brands</span></li>
+        <li><strong>$1 billion</strong><span>acquisition of an early-stage startup I helped build</span></li>
+        <li><strong>100+</strong><span>patents as a named inventor</span></li>
+      </ul>
+      <div className="join-person"><img src={portrait.url} alt="Mystic smiling outdoors" width={443} height={614} loading="lazy" /><p>I’ve led creative work at the world’s biggest companies, designed at Tesla and taught at Stanford. The 5-step process at the heart of this program is how I’ve done that work, made simple enough to use on your own business.<span className="join-sign">–Mystic</span></p></div>
+    </section>
+
+    <section className="join-steps" aria-labelledby="join-steps-title">
+      <p className="mlam-kicker">The 5 weeks</p>
+      <h2 id="join-steps-title">One step a week.</h2>
+      <ol className="join-steps-list">{MLAM_WEEKS.map(week => <li key={week.number}><span className="join-steps-n">{week.number}</span><span><b>{week.title}</b>{week.headline}</span></li>)}</ol>
+      <a className="join-steps-link" href="/#mlam-agenda" onClick={() => track('enroll_full_curriculum')}>See the full curriculum<ArrowUpRight size={16} aria-hidden="true" /></a>
+    </section>
+
+    <section className="mlam-section mlam-testimonials join-quotes"><h2>What others have said</h2><ul className="mlam-quotes">{TESTIMONIALS.map(item => <li key={item.name}><img className="mlam-quote-photo" src={item.photo.url} alt={item.alt} width={176} height={176} loading="lazy" /><blockquote>{item.quote.split(/\n\n/).map((paragraph, i) => <p key={i}>{paragraph}</p>)}</blockquote><div className="mlam-quote-person"><p>{item.name}<small>{item.role}</small></p></div></li>)}</ul></section>
+
     {OFFER && <div className="join-strip"><img src={OFFER ? xmasStrip : sunStrip} alt="" width={OFFER ? 1440 : 1400} height={OFFER ? 576 : 420} loading="lazy" />{OFFER && <p className="join-strip-t"><span>Market Like a Mystic</span><b>Christmas Miracle</b><em>Ends tonight at midnight Pacific</em></p>}</div>}
 
     <section className="join-offer" aria-labelledby="join-group-title">
@@ -187,17 +210,6 @@ function JoinPage() {
       </div>
     </section>
 
-    <section className="join-proof" aria-labelledby="join-proof-title">
-      <img className="join-proof-art" src={step1} alt="" width={303} height={1024} />
-      <p className="mlam-kicker">Where it comes from</p>
-      <h2 id="join-proof-title">Everything you’ll learn comes from 25 years of doing this work at the highest level.</h2>
-      <ul className="join-stats">
-        <li><strong>25 years</strong><span>creating for the world’s biggest brands</span></li>
-        <li><strong>$1 billion</strong><span>acquisition of an early-stage startup I helped build</span></li>
-        <li><strong>100+</strong><span>patents as a named inventor</span></li>
-      </ul>
-      <div className="join-person"><img src={portrait.url} alt="Mystic smiling outdoors" width={443} height={614} loading="lazy" /><p>I’ve led creative work at the world’s biggest companies, designed at Tesla and taught at Stanford. The 5-step process at the heart of this program is how I’ve done that work, made simple enough to use on your own business.<span className="join-sign">–Mystic</span></p></div>
-    </section>
 
     <section className="join-direct" aria-labelledby="join-direct-title">
       <img className="join-direct-art" data-parallax src={step5} alt="" width={303} height={1024} />
