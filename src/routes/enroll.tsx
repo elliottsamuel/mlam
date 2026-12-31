@@ -10,6 +10,7 @@ import { MLAM_WEEKS } from '@/lib/mlam';
 import { TESTIMONIALS } from '@/lib/testimonials';
 import rebelWide from '@/assets/mlam/brand-wide.webp';
 import brandLine from '@/assets/mlam/brand-line.webp';
+import rebelPhone from '@/assets/mlam/brand-phone.webp';
 import cosmicWide from '@/assets/mlam/cosmic-wide.webp';
 import step1 from '@/assets/mlam/step-1.jpg';
 import step4 from '@/assets/mlam/step-4.jpg';
@@ -38,16 +39,28 @@ const FOUNDER = FOUNDING_ON ? FOUNDING : null;
 
 // Mystic Christmas Miracle: renewed through midnight Pacific on Tuesday, December 29, 2026 (the promo codes expire at 23:59 PT).
 const OFFER_ENDS = 1798617540 * 1000;
-function Countdown() {
+function Countdown({ ends = OFFER_ENDS, label = 'Time left at this price', done = 'This offer has ended.' }: { ends?: number; label?: string; done?: string } = {}) {
+  const OFFER_ENDS_ = ends;
   const [now, setNow] = useState<number | null>(null);
   useEffect(() => { setNow(Date.now()); const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t); }, []);
-  const left = Math.max(0, OFFER_ENDS - (now ?? OFFER_ENDS - 1));
+  const left = Math.max(0, OFFER_ENDS_ - (now ?? OFFER_ENDS_ - 1));
   const h = Math.floor(left / 3600000), m = Math.floor(left / 60000) % 60, sec = Math.floor(left / 1000) % 60, pad = (n: number) => String(n).padStart(2, '0');
-  if (now !== null && left === 0) return <div className="join-timer join-timer-done" role="status">This offer has ended.</div>;
+  if (now !== null && left === 0) return <div className="join-timer join-timer-done" role="status">{done}</div>;
   return <div className="join-timer" role="timer" aria-label={now === null ? 'Ends tonight at midnight Pacific' : `${h} hours ${m} minutes left`}>
-    <p className="join-timer-k">Time left at this price</p>
+    <p className="join-timer-k">{label}</p>
     <div className="join-timer-d" aria-hidden="true">{now === null ? <span>Tonight</span> : <><span><b>{pad(h)}</b><small>hours</small></span><i>:</i><span><b>{pad(m)}</b><small>minutes</small></span><i>:</i><span><b>{pad(sec)}</b><small>seconds</small></span></>}</div>
   </div>;
+}
+// New Year’s Eve bonus: a free 1-on-1 for anyone who enrolls by midnight Pacific on December 31, 2026.
+// Set BONUS_ON = false to take it off (for example once 5 people have joined today). It also hides itself after midnight.
+const BONUS_ON = true;
+const BONUS_ENDS = 1798790400 * 1000;
+function NyeBonus() {
+  const [over, setOver] = useState(false);
+  useEffect(() => { const c = () => setOver(Date.now() >= BONUS_ENDS); c(); const t = setInterval(c, 1000); return () => clearInterval(t); }, []);
+  if (!BONUS_ON || over) return null;
+  return <div className="join-nye"><Countdown ends={BONUS_ENDS} label="Bonus ends at midnight" />
+    <div className="join-founding-bonus"><strong>Sign up by midnight Pacific tonight</strong><span>And get a free private 1-on-1 session with me, to give you a head start on the program and get clear on how to talk about your work.</span></div></div>;
 }
 // A limited-time offer. OFFER_ON = false shows the regular prices ($5,000 group, $10,000 direct) and plain Stripe links with no promo
 // code. To run an offer again (this one or a new one), edit the details below, set a new OFFER_ENDS, and set OFFER_ON = true.
@@ -154,7 +167,7 @@ function TopBar() {
     return () => { window.removeEventListener('scroll', check); window.removeEventListener('resize', check); };
   }, []);
   return <div className="join-top" data-show={show || undefined} aria-hidden={!show || undefined}>
-    <button type="button" tabIndex={show ? 0 : -1} aria-label="Back to the top" onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}><img src={brandLine} alt="Market like a Mystic" width={2056} height={170} /></button>
+    <button type="button" tabIndex={show ? 0 : -1} aria-label="Back to the top" onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}><img src={brandLine} alt="Market like a Mystic" width={2057} height={288} /></button>
   </div>;
 }
 
@@ -185,10 +198,10 @@ export function JoinPage() {
   return <main className="mlam-page join-page">
     <TopBar />
     <section className="join-hero">
-      <a className="join-banner" href={import.meta.env.BASE_URL} aria-label="Market like a Mystic home"><img src={rebelWide} alt="Market like a Mystic, hand-lettered in ink on a sketchbook page" width={2400} height={880} /></a>
+      <a className="join-banner" href={import.meta.env.BASE_URL} aria-label="Market like a Mystic home"><picture><source media="(max-width: 1000px)" srcSet={rebelPhone} width={1500} height={900} /><img src={rebelWide} alt="Market like a Mystic, hand-lettered in ink on a sketchbook page" width={2400} height={880} /></picture></a>
       <p className="join-date-badge">5 weeks · Starts January 11</p>
       <h1>Make 2027 a year of success on your own terms.<span className="mlam-signature mlam-sig-hero">Spent with people<br />you love working with.</span></h1>
-      <p className="join-lead">Learn to talk about your work so the right people understand who you are and why they should work with you.</p>
+      <p className="join-lead">Learn to talk about your work in a way that draws the right people to you and makes them want to work with you.</p>
       <p className="join-lead join-for">For people who are talented, good at what they do, and have been doing it for a while: <b>working hard, but not yet seeing the success they want.</b></p>
       <div className="join-sc" role="group" aria-labelledby="join-sc-title">
         <p className="join-sc-k">After our 5 weeks together</p>
@@ -241,7 +254,7 @@ export function JoinPage() {
             <p className="join-price"><s className="join-was">{FOUNDER.was}</s> {FOUNDER.price}</p>
             <p className="join-price-note">5 weeks · {START}</p>
             <p className="join-founding">This is the price for the founding cohort only. After January 11, it goes up to {FOUNDER.was}.</p>
-            <div className="join-founding-bonus"><strong>For the next 5 people to sign up</strong><span>A free private 1-on-1 session with me, to give you a head start on the program and get clear on how to talk about your work.</span></div>
+            <NyeBonus />
           </> : <>
             <p className="join-price">$5,000</p>
             <p className="join-price-note">5 weeks · {START}</p>
