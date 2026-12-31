@@ -349,3 +349,5 @@
 @media(prefers-reduced-motion:reduce){ .join-top { transition:none; } }
 .join-nye { margin-top:18px; }
 .join-nye .join-timer { margin-bottom:12px; }
+/* The poster melts into the page at the bottom instead of ending on a hard edge */
+.join-hero .join-banner img { box-shadow:none; -webkit-mask-image:linear-gradient(to bottom,#000 0,#000 86%,rgba(0,0,0,.5) 94%,transparent 100%); mask-image:linear-gradient(to bottom,#000 0,#000 86%,rgba(0,0,0,.5) 94%,transparent 100%); }
