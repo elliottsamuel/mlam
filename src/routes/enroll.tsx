@@ -69,8 +69,8 @@ const OFFER: Offer | null = OFFER_ON ? MIRACLE : null;
 const SHARE: { label: string; learn?: string; text: string }[] = [
   { label: 'On social media', learn: 'Learn how to use social media to grow your business by being yourself.', text: 'When your posts sound like you, followers turn into people who want to work with\u00a0you.' },
   { label: 'On your website', learn: 'Learn to make your website feel like talking to\u00a0you.', text: 'It’s where curious people decide whether to hire you or buy your\u00a0work.' },
-  { label: 'Over email', learn: 'Learn to use email to deepen your connection with the people who follow you on social\u00a0media,', text: 'so they get to know you beyond the\u00a0feed.' },
-  { label: 'In person', learn: 'Learn to confidently talk about what you do in a way that comes from your own\u00a0passion,', text: 'and sparks curiosity in the people you’re talking\u00a0with.' },
+  { label: 'Over email', learn: 'Learn to use email to deepen your connection with the people who follow you on social\u00a0media,', text: 'so when you have something to offer, they’re ready to say\u00a0yes.' },
+  { label: 'In person', learn: 'Learn to confidently talk about what you do in a way that comes from your own\u00a0passion,', text: 'so the people you meet leave wanting more of what you\u00a0do.' },
   { label: 'You decide', text: 'Pitches, stages, podcasts, collaborations: your work becomes an extension of you, and talking about it becomes an extension of who you are and how you show up in the world.' },
 ];
 
