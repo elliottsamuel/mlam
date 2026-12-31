@@ -144,6 +144,8 @@ const METHOD_STEPS = [['Clarify','Clarify your destination'],['Visualize','Visua
 const LIVE_LINE = 'The session is led by a licensed clinical hypnotherapist in a live virtual group, and you’ll receive a take-home recording that’s yours for life.';
 // Hypnotherapy sessions are off for the 5-week founding cohort (Mystic, 31 December 2026). Set to true to bring them back.
 const HYPNO_ON = false;
+// The live panel in Week 5 is off for now (Mystic, 31 December 2026). Set to true to bring it back.
+const PANEL_ON = false;
 const HYPNO_COPY = {
   lake: ['Our belief in our own value is one of the deciding factors in how much money we make.', 'Part of the journey toward greater success involves looking at our limiting beliefs, and some of the most common ones relate to our relationship with money. In Week 2, you’ll have the opportunity to release any limitations you may be holding onto about the money you’re able to generate with your work.', LIVE_LINE],
   river: ['Sometimes the next level of attention, success, or even money is already trying to flow toward us. The question is whether we allow ourselves to receive it.', 'In Week 3, you’ll explore what may be holding you back from letting it in, and practice opening yourself to the abundance that wants to find you.', LIVE_LINE],
@@ -348,7 +350,7 @@ function MlamPage() {
         {HYPNO_ON && week.immersive && <li className="mlam-immersive-point"><MlamScenicVideo src={week.number === 2 ? lakeMotion.url : riverMotion.url} poster={week.number === 2 ? lakePoster.url : riverPoster.url} /><div className="mlam-immersive-copy"><span className="mlam-immersive-label">Hypnotherapy · Session {week.number - 1}</span><span>{week.immersive}</span></div><Button variant="ghost" className="mlam-immersive-info" aria-label={`About ${week.immersive}`} onClick={() => openModal(week.number === 2 ? 'lake' : 'river')}><Info size={20} /></Button></li>}
       </ul>
       {HYPNO_ON && week.immersive && <p className="mlam-session-access">A live virtual group session with a licensed clinical hypnotherapist, and a take-home recording that’s yours for life.</p>}
-      {week.number === 5 && <div className="mlam-week-panel"><p>In Week 5, you’ll present your <em className="mlam-panel-script">Mystic Message</em> to a diverse group of people handpicked by Mystic. Their live reactions and feedback will help you keep evolving it.</p><Button className="mlam-panel-cta" onClick={() => openModal('panel')}>Meet your audience<ArrowUpRight size={18} /></Button></div>}
+      {PANEL_ON && week.number === 5 && <div className="mlam-week-panel"><p>In Week 5, you’ll present your <em className="mlam-panel-script">Mystic Message</em> to a diverse group of people handpicked by Mystic. Their live reactions and feedback will help you keep evolving it.</p><Button className="mlam-panel-cta" onClick={() => openModal('panel')}>Meet your audience<ArrowUpRight size={18} /></Button></div>}
       </div></div>
     </div>
   </article>;
