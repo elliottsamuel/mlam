@@ -80,6 +80,7 @@ function GiftPage() {
 // Follows patterns/forms-on-phones.md: no focus moves, the keyboard stays up, errors glow instead of grabbing focus.
 function GiftClaim() {
   const send = useServerFn(submitMlamSignup);
+  const [firstName, setFirstName] = useState('');
   const [email, setEmail] = useState('');
   const [state, setState] = useState<'idle' | 'saving' | 'done'>('idle');
   const [error, setError] = useState('');
@@ -89,12 +90,14 @@ function GiftClaim() {
     if (!parsed.success) { setError('Please enter a valid email address.'); return; }
     setState('saving'); setError('');
     try {
-      await send({ data: { email: parsed.data, formId: 'gift-claim', source: 'mlam-gift' } });
+      await send({ data: { email: parsed.data, firstName: firstName.trim() || undefined, formId: 'gift-claim', source: 'mlam-gift' } });
       setState('done'); track('gift_claim');
     } catch { setState('idle'); setError('We couldn’t save your email. Please try again.'); }
   };
   if (state === 'done') return <div className="gift-claimed" role="status"><b>Your seat is saved.</b><span>We’ll send you more details about the program shortly.</span><span>You’ve also been added to <i>Align with your desire</i>, a free 5-day mini course, so you can get a head start before we begin.</span></div>;
   return <form className="gift-form" onSubmit={submit} noValidate>
+    <label htmlFor="gift-name">Your first name <span className="mlam-optional">(optional)</span></label>
+    <input id="gift-name" className="gift-name-input" type="text" autoComplete="given-name" autoCapitalize="words" maxLength={60} placeholder="First name" value={firstName} onChange={e => setFirstName(e.target.value)} disabled={state === 'saving'} />
     <label htmlFor="gift-email">Claim your seat with your email</label>
     <div className="gift-form-row">
       <input id="gift-email" type="email" inputMode="email" autoComplete="email" enterKeyHint="send" autoCapitalize="off" spellCheck={false} placeholder="you@example.com" value={email} aria-invalid={error ? true : undefined} aria-describedby={error ? 'gift-email-error' : undefined} data-error={error ? true : undefined} onChange={e => { setEmail(e.target.value); if (error) setError(''); }} />

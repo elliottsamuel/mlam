@@ -1154,3 +1154,8 @@ html:has(.mlam-page), body:has(.mlam-page) { background:var(--mlam-night); }
 .mlam-part-tap { cursor:pointer; -webkit-tap-highlight-color:transparent; }
 .join-sc-learn { font-weight:700; }
 .join-sc-learn{color:#3a2a44}
+/* Optional first name above the email (31 Dec 2026). */
+.mlam-optional { font-weight:400; opacity:.7; }
+.mlam-form .mlam-name-input { display:block; width:100%; box-sizing:border-box; margin:0 0 14px; }
+.gift-form .gift-name-input { margin:0 0 14px; }
+.mlam-form input:-webkit-autofill, .gift-form input:-webkit-autofill { -webkit-box-shadow:0 0 0 100px #fff inset; -webkit-text-fill-color:#2a1f33; transition:background-color 99999s; }

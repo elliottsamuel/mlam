@@ -71,6 +71,7 @@ const SHOW_THANKSGIVING_CALL = false;
 
 function MlamCall({ formId, onMethod, panel = false }: { formId: 'mlam-enroll' | 'mlam-after-testimonials'; onMethod: () => void; panel?: boolean }) {
   const send = useServerFn(submitMlamSignup);
+  const [firstName, setFirstName] = useState('');
   const [email, setEmail] = useState('');
   const [state, setState] = useState<'idle' | 'saving' | 'sent' | 'no-email'>('idle');
   const [error, setError] = useState('');
@@ -82,7 +83,7 @@ function MlamCall({ formId, onMethod, panel = false }: { formId: 'mlam-enroll' |
     if (!parsed.success) { setError('Please enter a valid email address.'); return; }
     setState('saving'); setError('');
     try {
-      const result = await send({ data: { email: parsed.data, formId, source: panel ? 'mlam-panel' : visitSource() ?? 'mlam' } });
+      const result = await send({ data: { email: parsed.data, firstName: firstName.trim() || undefined, formId, source: panel ? 'mlam-panel' : visitSource() ?? 'mlam' } });
       setState(result.sent ? 'sent' : 'no-email');
       if (!isTrackingOptedOut()) window.__lovableEvents?.track?.('project.mlam_call_signup', { form_id: formId, returning: result.returning });
     } catch { setState('idle'); setError('We couldn’t save your email. Please try again.'); }
@@ -93,7 +94,7 @@ function MlamCall({ formId, onMethod, panel = false }: { formId: 'mlam-enroll' |
     {!panel && SHOW_THANKSGIVING_CALL && <figure className="mlam-thanks"><img src={thanksgivingArt} alt="A Thanksgiving feast floating among the stars while a smiling UFO beams up a pumpkin" width={1280} height={720} loading="lazy" /><figcaption><strong>Thanksgiving Day</strong><span>Stories of gratitude and midlife reinvention. No sales pitch.</span><span className="mlam-thanks-invite">Sign up below to get the invite.</span></figcaption></figure>}
     
     {state === 'sent' || state === 'no-email' ? <div className="mlam-feedback" role="status"><p><Check size={20} />You’re in the loop.</p><p>{state === 'sent' ? panel ? 'Check your inbox for your confirmation and guided meditation.' : 'Check your inbox. Your free lesson is on its way.' : 'Your signup is saved, but your confirmation email couldn’t be sent.'}</p>{state === 'no-email' && <Button variant="link" className="mlam-inline" onClick={() => { setState('idle'); }}>Try again</Button>}</div> : <form className="mlam-form" onSubmit={submit} noValidate onFocus={engage}>
-      <label htmlFor={`${panel ? 'panel' : formId}-email`}>Your email address</label><div className="mlam-form-row"><input id={`${panel ? 'panel' : formId}-email`} type="email" autoComplete="email" required maxLength={255} placeholder="you@example.com" value={email} onChange={e => { setEmail(e.target.value); setError(''); }} disabled={state === 'saving'} aria-invalid={Boolean(error)} /><Button className="mlam-cta" type="submit" disabled={state === 'saving'}>{state === 'saving' ? 'Saving…' : panel ? 'Notify me' : 'Send me the free lesson'}<ArrowUpRight size={18} /></Button></div>
+      <label htmlFor={`${panel ? 'panel' : formId}-name`}>Your first name <span className="mlam-optional">(optional)</span></label><input id={`${panel ? 'panel' : formId}-name`} className="mlam-name-input" type="text" autoComplete="given-name" autoCapitalize="words" maxLength={60} placeholder="First name" value={firstName} onChange={e => setFirstName(e.target.value)} disabled={state === 'saving'} /><label htmlFor={`${panel ? 'panel' : formId}-email`}>Your email address</label><div className="mlam-form-row"><input id={`${panel ? 'panel' : formId}-email`} type="email" autoComplete="email" required maxLength={255} placeholder="you@example.com" value={email} onChange={e => { setEmail(e.target.value); setError(''); }} disabled={state === 'saving'} aria-invalid={Boolean(error)} /><Button className="mlam-cta" type="submit" disabled={state === 'saving'}>{state === 'saving' ? 'Saving…' : panel ? 'Notify me' : 'Send me the free lesson'}<ArrowUpRight size={18} /></Button></div>
       {error && <p role="alert">{error}</p>}<p className="mlam-consent">{panel ? 'Sign up for panel announcements and updates from Mystic, plus a free guided meditation.' : 'Get the free sample lesson and updates from Mystic.'} Unsubscribe anytime.</p>
     </form>}
   </div></section>;

@@ -259,6 +259,7 @@ export function JoinPage() {
 
 function JoinNotify() {
   const send = useServerFn(submitMlamSignup);
+  const [firstName, setFirstName] = useState('');
   const [email, setEmail] = useState('');
   const [state, setState] = useState<'idle' | 'saving' | 'sent' | 'no-email'>('idle');
   const [error, setError] = useState('');
@@ -270,7 +271,7 @@ function JoinNotify() {
     if (!parsed.success) { setError('Please enter a valid email address.'); return; }
     setState('saving'); setError('');
     try {
-      const result = await send({ data: { email: parsed.data, formId: 'mlam-enroll-page', source: visitSource() ?? 'mlam-enroll' } });
+      const result = await send({ data: { email: parsed.data, firstName: firstName.trim() || undefined, formId: 'mlam-enroll-page', source: visitSource() ?? 'mlam-enroll' } });
       setState(result.sent ? 'sent' : 'no-email');
       if (!isTrackingOptedOut()) window.__lovableEvents?.track?.('project.mlam_call_signup', { form_id: 'mlam-enroll-page', returning: result.returning });
     } catch { setState('idle'); setError('We couldn’t save your email. Please try again.'); }
@@ -294,7 +295,7 @@ function JoinNotify() {
       : <>
         <p>Leave your email and I’ll send you my free 5-day mini course, <i>Align with Your Desire</i>: one small step a day, so you can get a real feel for how I work.</p>
         <form className="mlam-form" onSubmit={submit} noValidate onFocus={engage}>
-          <label htmlFor="join-email">Your email address</label>
+          <label htmlFor="join-name">Your first name <span className="mlam-optional">(optional)</span></label><input id="join-name" className="mlam-name-input" type="text" autoComplete="given-name" autoCapitalize="words" maxLength={60} placeholder="First name" value={firstName} onChange={e => setFirstName(e.target.value)} disabled={state === 'saving'} /><label htmlFor="join-email">Your email address</label>
           <div className="mlam-form-row"><input id="join-email" type="email" autoComplete="email" required maxLength={255} placeholder="you@example.com" value={email} onChange={e => { setEmail(e.target.value); setError(''); }} disabled={state === 'saving'} aria-invalid={Boolean(error)} /><Button className="mlam-cta" type="submit" disabled={state === 'saving'}>{state === 'saving' ? 'Saving…' : 'Count me in'}<ArrowUpRight size={18} /></Button></div>
           {error && <p role="alert">{error}</p>}
           <p className="mlam-consent">Get the info call invite, my free 5-day mini course, and updates from Mystic. Unsubscribe anytime.</p>

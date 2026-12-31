@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { liveEmailSchema } from './live';
 
-export const mlamSignupSchema = z.object({ email: liveEmailSchema, formId: z.enum(['mlam-enroll', 'mlam-after-testimonials']), source: z.string().max(40).regex(/^[a-z0-9_-]+$/).default('mlam') }).strict();
+export const mlamSignupSchema = z.object({ email: liveEmailSchema, firstName: z.string().trim().max(60).optional(), formId: z.enum(['mlam-enroll', 'mlam-after-testimonials']), source: z.string().max(40).regex(/^[a-z0-9_-]+$/).default('mlam') }).strict();
 export const MLAM_START_DATE = '2027-01-11';
 export const MLAM_WEEKS = [
   { title: 'Story', step: 'Clarify your destination', follows: 0, headline: 'Learn how to talk about your work effectively, on social media, in ads, and in person.', sub: 'Know who you serve, where you lead them, and how to say it.', summary: 'Get clear on who you’re here to serve, where you’re leading them, and your core message—so that your ideal customers pay attention when they find you.', bullets: ['Learn how the most successful companies identify their most valuable customers, to **help you find more of yours**', 'Get clear—internally—on what you want out of your work, and from **your next level of success**', 'Learn how to **talk about your work confidently** at a dinner table, on social media, with friends and family, and in your marketing materials'], immersive: null },
