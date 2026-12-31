@@ -169,7 +169,7 @@ function JoinPage() {
       <p className="join-date-badge">5 weeks · Starts January 11</p>
       <h1>Make 2027 the year you attain success on your own terms.<span className="mlam-signature">Spent with the people you’d most love to work with.</span></h1>
       <p className="join-lead">Learn to talk about your work so the right people understand who you are and why they should work with you.</p>
-      <p className="join-lead join-for">For people who are talented, good at what they do, and have been doing it for a while: working hard, but not yet seeing the success they want.</p>
+      <p className="join-lead join-for">For people who are talented, good at what they do, and have been doing it for a while: working hard, but not yet seeing the success they want.</p>
       <div className="join-sc" role="group" aria-labelledby="join-sc-title">
         <p className="join-sc-k">After our 5 weeks together</p>
         <p className="join-sc-h" id="join-sc-title">You’ll know exactly how to share your work, wherever you show up.</p>
