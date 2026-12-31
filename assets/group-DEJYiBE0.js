@@ -1,0 +1,1 @@
+import{O as e,T as t,k as n}from"./index-DWwU5CUs.js";var r=n(e()),i=t(),a=()=>`/enroll/`,o=function(){return(0,r.useEffect)(()=>{window.location.replace(a())},[]),(0,i.jsx)(`main`,{style:{padding:40,fontFamily:`Georgia, serif`},children:(0,i.jsx)(`a`,{href:a(),children:`Continue to enrollment`})})};export{o as component};
