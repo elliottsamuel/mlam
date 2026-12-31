@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { createFileRoute } from '@tanstack/react-router';
 
 // The old group offer page now forwards to /enroll, where both options live.
-const target = () => `${import.meta.env.BASE_URL}enroll/`;
+const target = () => `${import.meta.env.BASE_URL}`;
 
 export const Route = createFileRoute('/group')({
   head: () => ({ meta: [{ title: 'Enroll · Market like a Mystic' }, { name: 'robots', content: 'noindex' }] }),

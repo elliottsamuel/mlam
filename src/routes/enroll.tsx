@@ -98,20 +98,21 @@ const DIRECT_INCLUDES = [
   'A place in the Circle of 5: a high-level mastermind with the other members, just the 5 of you.',
 ];
 
-export const Route = createFileRoute('/enroll')({
-  head: () => ({
+export const enrollHead = () => ({
     meta: [
-      { title: 'Enroll · Market like a Mystic' },
+      { title: 'Market like a Mystic · Starts January 11' },
       { name: 'description', content: 'Start 2027 with a message that brings the right people to you. Market like a Mystic starts January 11, 2027. Enrollment is limited.' },
-      { property: 'og:title', content: 'Enroll · Market like a Mystic' },
+      { property: 'og:title', content: 'Market like a Mystic' },
       { property: 'og:description', content: 'Start 2027 with a message that brings the right people to you. Enrollment is limited.' },
       { property: 'og:image', content: 'https://marketlikeamystic.com/market-like-a-mystic.jpg' },
       { property: 'og:type', content: 'website' },
       { name: 'twitter:card', content: 'summary_large_image' },
     ],
-  }),
-  component: JoinPage,
-});
+    links: [{ rel: 'canonical', href: 'https://marketlikeamystic.com/' }],
+  });
+
+// The enroll page is also the homepage (/). /enroll keeps working for links already shared.
+export const Route = createFileRoute('/enroll')({ head: enrollHead, component: JoinPage });
 
 function Checkout({ href, children }: { href: string; children: string }) {
   if (!href) return <Button asChild className="mlam-cta join-cta"><a href="#join-notify">{children}<ArrowUpRight size={18} /></a></Button>;
@@ -140,7 +141,7 @@ function EnrollBar() {
   </div>;
 }
 
-function JoinPage() {
+export function JoinPage() {
   // Hidden feature: tapping a channel swaps the closing line for a note on that channel; tapping it again brings the line back.
   const [share, setShare] = useState<number | null>(null);
   const tapShare = (i: number) => setShare(cur => { const on = cur !== i; if (on) track('enroll_channel_tapped', { channel: SHARE[i]?.label ?? '' }); return on ? i : null; });
@@ -200,7 +201,7 @@ function JoinPage() {
       <p className="join-steps-lead">Each week, you’ll create real marketing, not just learn about it, as we work our way through the 5 topics below.</p>
       <p className="join-steps-make">You’ll leave the program with <b>5 pieces of marketing</b> ready to help you grow your business.</p>
       <ol className="join-steps-list">{MLAM_WEEKS.map(week => <li key={week.number}><span className="join-steps-n">{week.number}</span><span><b>{week.step}</b>{week.headline}</span></li>)}</ol>
-      <a className="join-steps-link" href="/#mlam-agenda" onClick={() => track('enroll_full_curriculum')}>See the full curriculum<ArrowUpRight size={16} aria-hidden="true" /></a>
+      <a className="join-steps-link" href="/curriculum/#mlam-agenda" onClick={() => track('enroll_full_curriculum')}>See the full curriculum<ArrowUpRight size={16} aria-hidden="true" /></a>
     </section>
 
     <section className="mlam-section mlam-testimonials join-quotes"><h2>What others have said</h2><ul className="mlam-quotes">{TESTIMONIALS.map(item => <li key={item.name}><img className="mlam-quote-photo" src={item.photo.url} alt={item.alt} width={176} height={176} loading="lazy" /><blockquote>{item.quote.split(/\n\n/).map((paragraph, i) => <p key={i}>{paragraph}</p>)}</blockquote><div className="mlam-quote-person"><p>{item.name}<small>{item.role}</small></p></div></li>)}</ul></section>
