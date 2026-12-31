@@ -392,7 +392,7 @@ function MlamPage() {
           <ul className="mlam-audience-list"><li style={{'--i':'var(--a-i0)'} as CSSProperties}><span>artists,</span></li><li style={{'--i':'var(--a-i1)'} as CSSProperties}><span>creators,</span></li><li style={{'--i':'var(--a-i2)'} as CSSProperties}><span>and <em>visionaries,</em></span></li></ul>
           <p className="mlam-audience-impact">who are already<br />good enough.</p>
         </div>
-        <p className="mlam-audience-promise">In 5 weeks, you’ll clarify your <em>Mystic Message</em> and use it to make <strong>five real pieces of marketing</strong>: an email, a social post, your website copy, a paid ad, and one of your choosing.</p>
+        <p className="mlam-audience-promise">In 5 weeks, you’ll clarify your <em>Mystic Message</em> and use it to make <strong>five real pieces of marketing</strong>: an email, a social post, website copy, a paid ad, and one of your choosing.</p>
       </div></div>
       <div className="mlam-greats">
         <p className="mlam-greats-kicker">The thing nobody tells artists</p>
