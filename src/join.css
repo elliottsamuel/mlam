@@ -270,3 +270,7 @@
 .join-offer .join-card-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .join-strip:has(.join-strip-t) img{opacity:1;transform:none}
 @media (max-width:700px){.join-strip:has(.join-strip-t) img{transform:none}}
+.join-founding-tag { background:#ED248E; }
+.join-founding { margin:6px 0 0; font:500 15px/1.45 'DM Sans',sans-serif; color:var(--mlam-muted); text-wrap:pretty; }
+.join-for { margin-top:18px; font-size:clamp(17px,2vw,20px); color:var(--mlam-muted); text-wrap:pretty; }
+.join-hero h1 { text-wrap:balance; }

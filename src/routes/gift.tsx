@@ -17,9 +17,9 @@ export const Route = createFileRoute('/gift')({
   head: () => ({
     meta: [
       { title: 'Come with me · Market like a Mystic' },
-      { name: 'description', content: 'A friend has a seat for you in Market like a Mystic, a 5-month program on a new approach to marketing, January 11 to June 11, 2027.' },
+      { name: 'description', content: 'A friend has a seat for you in Market like a Mystic, a 5-week program on a new approach to marketing, starting January 11, 2027.' },
       { property: 'og:title', content: 'Come with me to Market like a Mystic' },
-      { property: 'og:description', content: 'A friend has a seat for you. A 5-month program on a new approach to marketing, January 11 to June 11, 2027.' },
+      { property: 'og:description', content: 'A friend has a seat for you. A 5-week program on a new approach to marketing, starting January 11, 2027.' },
       { name: 'robots', content: 'noindex' },
     ],
   }),
@@ -55,7 +55,7 @@ function GiftPage() {
       <h1 id="gift-title">Come with me to <span>Market like a Mystic</span></h1>
       <div className="gift-letter">
         <p>Hi friend,</p>
-        <p>I just signed up for Market like a Mystic, a 5-month program on a new approach to marketing, January 11 to June 11, 2027. The host gifted me an extra seat to give to someone I believe in, and I thought of you.</p>
+        <p>I just signed up for Market like a Mystic, a 5-week program on a new approach to marketing, starting January 11, 2027. The host gifted me an extra seat to give to someone I believe in, and I thought of you.</p>
         <p>It’s about finding your <em>Mystic Message</em>: who you are at a deeper level, how you show up, and how you’re seen. Then we put it to work in real marketing, together, during the program.</p>
         <p>I’m so excited about it, and I’d love for us to go through it together: to cheer each other on, trade ideas, and grow what we’re each building side by side.</p>
         <p className="gift-from">Your friend</p>
@@ -65,7 +65,7 @@ function GiftPage() {
         <div><dt>Admit</dt><dd>One</dd></div>
         <div><dt>Program</dt><dd>Market like a Mystic</dd></div>
         <div><dt>Starts</dt><dd>January 11, 2027</dd></div>
-        <div><dt>Length</dt><dd>5 months</dd></div>
+        <div><dt>Length</dt><dd>5 weeks</dd></div>
         <div className="gift-paid"><dt>Paid</dt><dd>In full, with love</dd></div>
       </dl>
 
