@@ -197,7 +197,7 @@ function JoinPage() {
       <p className="mlam-kicker">The 5 weeks</p>
       <h2 id="join-steps-title">One step a week.</h2>
       <p className="join-steps-lead">Each week, you’ll create real marketing, not just learn about it, as we work our way through the 5 topics below.</p>
-      <p className="join-steps-make">By the end, you’ll have made <b>5 real pieces of marketing</b>: an email, a social post, your website copy, a paid ad, and one of your choosing.</p>
+      <p className="join-steps-make">By the end, you’ll have made <b>5 real pieces of marketing</b>: an email, a social post, website copy, a paid ad, and one of your choosing.</p>
       <ol className="join-steps-list">{MLAM_WEEKS.map(week => <li key={week.number}><span className="join-steps-n">{week.number}</span><span><b>{week.step}</b>{week.headline}</span></li>)}</ol>
       <a className="join-steps-link" href="/#mlam-agenda" onClick={() => track('enroll_full_curriculum')}>See the full curriculum<ArrowUpRight size={16} aria-hidden="true" /></a>
     </section>
