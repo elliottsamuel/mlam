@@ -1,0 +1,1 @@
+import{i as e,n as t,t as n}from"./jsx-runtime-Cltr0gcK.js";import{p as r}from"./index-Bz3KGNcu.js";var i=e(t()),a=n();function o(){return(0,i.useEffect)(()=>{let e=window.location.hash;e.length>1&&!document.getElementById(decodeURIComponent(e.slice(1)))&&window.location.replace(`/curriculum/${window.location.search}${e}`)},[]),(0,a.jsx)(r,{})}export{o as component};
