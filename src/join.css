@@ -303,3 +303,6 @@
 .join-bar-cta:active { transform:scale(.98); }
 .join-steps h2 { margin-bottom:14px; }
 .join-steps-lead { max-width:560px; margin:0 auto 28px; font:19px/1.5 Georgia,serif; color:var(--mlam-muted); text-wrap:pretty; }
+.join-steps-lead { margin-bottom:14px; }
+.join-steps-make { max-width:560px; margin:0 auto 28px; font:19px/1.5 Georgia,serif; text-wrap:pretty; }
+.join-steps-make b { color:#ED248E; font-weight:700; }
