@@ -168,7 +168,7 @@ function JoinPage() {
       <a className="join-logo" href={import.meta.env.BASE_URL} aria-label="Market like a Mystic home"><img src={rebel} alt="Market like a Mystic, hand-lettered in ink on a sketchbook page" width={1080} height={1350} /></a>
       <p className="mlam-kicker">5 weeks · {START}</p>
       <h1>Make 2027 the year you attain success on your own terms.</h1>
-      <p className="join-lead"><b className="join-lead-big">Aligned success.</b>Success that’s about aligning your inner and outer worlds, where growing your business becomes the product of expressing who you are.</p>
+      <p className="join-lead">Learn to talk about your work so the right people understand who you are and why they should work with you.</p>
       <p className="join-lead join-for">For people who are talented, good at what they do, and have been doing it for a while: working hard, but not yet seeing the success they want.</p>
       <div className="join-sc" role="group" aria-labelledby="join-sc-title">
         <p className="join-sc-k">After our 5 weeks together</p>
