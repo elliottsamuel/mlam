@@ -318,3 +318,4 @@
 @media(min-width:701px){ .join-hero .join-for { font-size:19px; padding-top:30px; padding-bottom:30px; } }
 .join-hero .join-for { margin-top:48px; margin-bottom:44px; }
 .join-hero .join-for b { font-weight:700; }
+.join-steps-make { max-width:540px; margin:0 auto 32px; padding:20px 22px; border-radius:12px; background:#FEF1F8; border:1.5px solid #ED248E; font-size:18px; text-align:center; }
