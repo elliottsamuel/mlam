@@ -1,0 +1,1 @@
+import{i as e,n as t,t as n}from"./jsx-runtime-Cltr0gcK.js";var r=e(t()),i=n(),a=()=>`/`,o=function(){return(0,r.useEffect)(()=>{window.location.replace(a())},[]),(0,i.jsx)(`main`,{style:{padding:40,fontFamily:`Georgia, serif`},children:(0,i.jsx)(`a`,{href:a(),children:`Continue to enrollment`})})};export{o as component};
