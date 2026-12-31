@@ -335,3 +335,15 @@
 .join-page { padding-bottom:env(safe-area-inset-bottom); }
 .join-direct > p.join-direct-until:not(.mlam-kicker):not(.mlam-consent) { margin-top:24px; }
 .join-hero h1 .mlam-signature.mlam-sig-hero { max-width:none; width:fit-content; white-space:nowrap; padding:10px 20px 12px; }
+
+/* The poster, redrawn wide: it fills the top of the page edge to edge */
+.join-hero .join-banner { display:block; width:100vw; max-width:none; margin:-28px 0 34px calc(50% - 50vw); }
+.join-hero .join-banner img { display:block; width:100%; height:auto; max-height:520px; object-fit:cover; border-radius:0; box-shadow:0 10px 30px -18px rgba(42,22,48,.45); }
+@media(max-width:700px){ .join-hero .join-banner { margin-top:-36px; margin-bottom:26px; } }
+/* Thin bar that slides down once the banner is gone */
+.join-top { position:fixed; top:0; left:0; right:0; z-index:41; display:flex; justify-content:center; padding:9px 16px calc(9px); padding-top:calc(9px + env(safe-area-inset-top)); background:rgba(251,247,236,.97); backdrop-filter:blur(8px); border-bottom:1px solid var(--mlam-line); box-shadow:0 6px 20px -12px rgba(42,22,48,.35); transform:translateY(-110%); transition:transform .35s ease; }
+.join-top[data-show] { transform:none; }
+.join-top button { display:block; border:0; background:none; padding:0; cursor:pointer; }
+.join-top img { display:block; height:26px; width:auto; }
+@media(min-width:701px){ .join-top img { height:30px; } }
+@media(prefers-reduced-motion:reduce){ .join-top { transition:none; } }

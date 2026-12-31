@@ -8,7 +8,8 @@ import { liveEmailSchema } from '@/lib/live';
 import { isTrackingOptedOut, track, visitSource } from '@/lib/track';
 import { MLAM_WEEKS } from '@/lib/mlam';
 import { TESTIMONIALS } from '@/lib/testimonials';
-import rebel from '@/assets/mlam/brand-punk.webp';
+import rebelWide from '@/assets/mlam/brand-wide.webp';
+import brandLine from '@/assets/mlam/brand-line.webp';
 import cosmicWide from '@/assets/mlam/cosmic-wide.webp';
 import step1 from '@/assets/mlam/step-1.jpg';
 import step4 from '@/assets/mlam/step-4.jpg';
@@ -144,6 +145,19 @@ function EnrollBar() {
   </div>;
 }
 
+// Once the poster banner has scrolled away, a thin bar slides down from the top with the name on one line.
+function TopBar() {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const check = () => { const b = document.querySelector('.join-banner'); setShow(b ? b.getBoundingClientRect().bottom < 0 : window.scrollY > 300); };
+    check(); window.addEventListener('scroll', check, { passive: true }); window.addEventListener('resize', check);
+    return () => { window.removeEventListener('scroll', check); window.removeEventListener('resize', check); };
+  }, []);
+  return <div className="join-top" data-show={show || undefined} aria-hidden={!show || undefined}>
+    <button type="button" tabIndex={show ? 0 : -1} aria-label="Back to the top" onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}><img src={brandLine} alt="Market like a Mystic" width={2056} height={170} /></button>
+  </div>;
+}
+
 export function JoinPage() {
   // Hidden feature: tapping a channel swaps the closing line for a note on that channel; tapping it again brings the line back.
   const [share, setShare] = useState<number | null>(null);
@@ -169,8 +183,9 @@ export function JoinPage() {
     return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); cancelAnimationFrame(frame); };
   }, []);
   return <main className="mlam-page join-page">
+    <TopBar />
     <section className="join-hero">
-      <a className="join-logo" href={import.meta.env.BASE_URL} aria-label="Market like a Mystic home"><img src={rebel} alt="Market like a Mystic, hand-lettered in ink on a sketchbook page" width={1080} height={1350} /></a>
+      <a className="join-banner" href={import.meta.env.BASE_URL} aria-label="Market like a Mystic home"><img src={rebelWide} alt="Market like a Mystic, hand-lettered in ink on a sketchbook page" width={2400} height={880} /></a>
       <p className="join-date-badge">5 weeks · Starts January 11</p>
       <h1>Make 2027 a year of success on your own terms.<span className="mlam-signature mlam-sig-hero">Spent with people<br />you love working with.</span></h1>
       <p className="join-lead">Learn to talk about your work so the right people understand who you are and why they should work with you.</p>
