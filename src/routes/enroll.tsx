@@ -41,8 +41,11 @@ function Countdown() {
     <div className="join-timer-d" aria-hidden="true">{now === null ? <span>Tonight</span> : <><span><b>{pad(h)}</b><small>hours</small></span><i>:</i><span><b>{pad(m)}</b><small>minutes</small></span><i>:</i><span><b>{pad(sec)}</b><small>seconds</small></span></>}</div>
   </div>;
 }
-// After it ends, set OFFER to null; the regular $5,000 checkout comes back.
-const OFFER: { href: string; price: string; was: string; directHref: string; directPrice: string; directWas: string; bonuses: { art: string; title: string; text: string; kind: string; link?: { href: string; label: string } }[] } | null = {
+// A limited-time offer. OFFER_ON = false shows the regular prices ($5,000 group, $10,000 direct) and plain Stripe links with no promo
+// code. To run an offer again (this one or a new one), edit the details below, set a new OFFER_ENDS, and set OFFER_ON = true.
+const OFFER_ON = false;
+type Offer = { href: string; price: string; was: string; directHref: string; directPrice: string; directWas: string; bonuses: { art: string; title: string; text: string; kind: string; link?: { href: string; label: string } }[] };
+const MIRACLE: Offer = {
   href: 'https://buy.stripe.com/eVq6oH8T79HO8BZ3IB7ok05?prefilled_promo_code=CHRISTMASMIRACLE',
   price: '$2,500',
   was: '$5,000',
@@ -53,6 +56,7 @@ const OFFER: { href: string; price: string; was: string; directHref: string; dir
     { kind: 'method', art: mmLake, title: 'The Mystic Method', text: 'A tool I’m currently working on for evolving your marketing or design strategy anytime you want, even after the program.' },
   ],
 };
+const OFFER: Offer | null = OFFER_ON ? MIRACLE : null;
 
 // Draft explanations for Mystic to change.
 const SHARE = [
@@ -148,7 +152,7 @@ function JoinPage() {
       </div>
     </section>
 
-    <div className="join-strip"><img src={OFFER ? xmasStrip : sunStrip} alt="" width={OFFER ? 1440 : 1400} height={OFFER ? 576 : 420} loading="lazy" />{OFFER && <p className="join-strip-t"><span>Market Like a Mystic</span><b>Christmas Miracle</b><em>Ends tonight at midnight Pacific</em></p>}</div>
+    {OFFER && <div className="join-strip"><img src={OFFER ? xmasStrip : sunStrip} alt="" width={OFFER ? 1440 : 1400} height={OFFER ? 576 : 420} loading="lazy" />{OFFER && <p className="join-strip-t"><span>Market Like a Mystic</span><b>Christmas Miracle</b><em>Ends tonight at midnight Pacific</em></p>}</div>}
 
     <section className="join-offer" aria-labelledby="join-group-title">
       <div className="join-card">
@@ -161,7 +165,7 @@ function JoinPage() {
           <div className="join-cosmic"><img src={cosmicWide} alt="Cosmic Creativity" loading="lazy" width={1000} height={620} /><p className="join-cosmic-tag">For the next 5 people only</p><p className="join-cosmic-title">A seat in Cosmic Creativity</p><p>My 5-month experience design workshop, later in 2027.</p><p className="join-cosmic-value">I’ll be selling this program for $25,000.</p></div>
         </> : <>
           <p className="join-price">$5,000</p>
-          <p className="join-price-note">5 months · {START}</p>
+          <p className="join-price-note">{START}</p>
         </>}
         <div className="join-limited"><strong>Enrollment is limited</strong><span>I’m keeping the group small on purpose. My goal is for everyone who joins to get far more out of these 5 months than they put in.</span></div>
         <ul className="join-list">{GROUP_INCLUDES.map(item => <li key={item}><Check size={20} aria-hidden="true" /><span>{item}</span></li>)}</ul>
