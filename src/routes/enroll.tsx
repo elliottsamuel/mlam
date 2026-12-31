@@ -175,7 +175,7 @@ function JoinPage() {
     <section className="join-steps" aria-labelledby="join-steps-title">
       <p className="mlam-kicker">The 5 weeks</p>
       <h2 id="join-steps-title">One step a week.</h2>
-      <ol className="join-steps-list">{MLAM_WEEKS.map(week => <li key={week.number}><span className="join-steps-n">{week.number}</span><span><b>{week.title}</b>{week.headline}</span></li>)}</ol>
+      <ol className="join-steps-list">{MLAM_WEEKS.map(week => <li key={week.number}><span className="join-steps-n">{week.number}</span><span><b>{week.step}</b>{week.headline}</span></li>)}</ol>
       <a className="join-steps-link" href="/#mlam-agenda" onClick={() => track('enroll_full_curriculum')}>See the full curriculum<ArrowUpRight size={16} aria-hidden="true" /></a>
     </section>
 
