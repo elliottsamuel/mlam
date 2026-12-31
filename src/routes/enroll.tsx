@@ -51,16 +51,16 @@ function Countdown({ ends = OFFER_ENDS, label = 'Time left at this price', done 
     <div className="join-timer-d" aria-hidden="true">{now === null ? <span>Tonight</span> : <><span><b>{pad(h)}</b><small>hours</small></span><i>:</i><span><b>{pad(m)}</b><small>minutes</small></span><i>:</i><span><b>{pad(sec)}</b><small>seconds</small></span></>}</div>
   </div>;
 }
-// New Year’s Eve bonus: a free 1-on-1 for anyone who enrolls by midnight Pacific on December 31, 2026.
+// Birthday bonus (extended from New Year’s Eve): a free 1-on-1 for anyone who enrolls by midnight Pacific on January 1, 2027.
 // Set BONUS_ON = false to take it off (for example once 5 people have joined today). It also hides itself after midnight.
 const BONUS_ON = true;
-const BONUS_ENDS = 1798790400 * 1000;
+const BONUS_ENDS = 1798876800 * 1000;
 function NyeBonus() {
   const [over, setOver] = useState(false);
   useEffect(() => { const c = () => setOver(Date.now() >= BONUS_ENDS); c(); const t = setInterval(c, 1000); return () => clearInterval(t); }, []);
   if (!BONUS_ON || over) return null;
   return <div className="join-nye"><Countdown ends={BONUS_ENDS} label="Bonus ends at midnight" />
-    <div className="join-founding-bonus"><strong>Sign up by midnight Pacific tonight</strong><span>And get a free private 1-on-1 session with me, to give you a head start on the program and get clear on how to talk about your work.</span></div></div>;
+    <div className="join-founding-bonus"><strong>Sign up by midnight Pacific on January 1st, my birthday</strong><span>And get a free private 1-on-1 session with me, to give you a head start on the program and get clear on how to talk about your work.</span></div></div>;
 }
 // A limited-time offer. OFFER_ON = false shows the regular prices ($5,000 group, $10,000 direct) and plain Stripe links with no promo
 // code. To run an offer again (this one or a new one), edit the details below, set a new OFFER_ENDS, and set OFFER_ON = true.
