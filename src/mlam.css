@@ -1146,3 +1146,6 @@ html:has(.mlam-page), body:has(.mlam-page) { background:var(--mlam-night); }
 .mlam-glam-pick { position:relative; margin:0; display:flex; flex-direction:column; align-items:center; gap:12px; }
 .mlam-glam-pick img { width:auto; height:min(64svh, 118vw); aspect-ratio:4 / 5; object-fit:cover; border-radius:14px; box-shadow:0 0 0 2px #ec4c8c, 0 30px 70px -20px rgba(236,76,140,.7); transform:scale(calc(1 + var(--beat,0) * .006)); }
 .mlam-glam-pick figcaption { font:600 11px/1 'DM Sans', sans-serif; letter-spacing:.16em; text-transform:uppercase; color:#ff8fc0; }
+.mlam-week-heading { cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.mlam-week-heading > div:not(.mlam-week-art) { min-width:0; }
+@media(max-width:480px) { .mlam-week-revised .mlam-week-heading h3 { font-size:clamp(22px, 6.6vw, 28px); line-height:1.15; } }

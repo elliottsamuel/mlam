@@ -9,7 +9,7 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/compone
 import { MlamTrack } from '@/components/mlam-track';
 import { MlamTeam } from '@/components/mlam-team';
 import { MlamIntro } from '@/components/mlam-intro';
-import { MlamBrandVote, useBrandPick } from '@/components/mlam-brand-vote';
+import { useBrandPick } from '@/components/mlam-brand-vote';
 import { MlamIcons } from '@/components/mlam-icons';
 import { mlamIconsJourney, MLAM_ICONS_START, MLAM_ICONS_SPAN, MLAM_ICONS_COUNT } from '@/lib/mlam-icons';
 import { MlamScenicVideo } from '@/components/mlam-scenic-video';
@@ -341,7 +341,7 @@ function MlamPage() {
     const open = openWeeks.includes(week.number);
     return <article className="mlam-week mlam-week-revised" data-week={week.number} data-open={open || undefined} key={week.number}>
     <div className="mlam-week-content">
-      <header className="mlam-week-heading"><div className="mlam-week-art"><img src={STEP_ART[week.number - 1]} alt={STEP_ALT[week.number - 1]} width={303} height={1024} loading="eager" /></div><div><p className="mlam-kicker"><b>Week {week.number} / Step {week.number}</b><span className="mlam-step"><i aria-hidden="true"> · </i>{week.step}</span></p><h3>{week.headline}</h3><p className="mlam-week-sub">{week.sub}</p></div><button type="button" className="mlam-week-bar" aria-expanded={open} aria-controls={`mlam-week-more-${week.number}`} aria-label={`${open ? 'Close' : 'Open'} Week ${week.number}: ${week.step}`} onClick={() => toggleWeek(week.number)}><i className="mlam-chev" aria-hidden="true" /></button></header>
+      <header className="mlam-week-heading" onClick={e => { if (!(e.target as HTMLElement).closest('button')) toggleWeek(week.number); }}><div className="mlam-week-art"><img src={STEP_ART[week.number - 1]} alt={STEP_ALT[week.number - 1]} width={303} height={1024} loading="eager" /></div><div><p className="mlam-kicker"><b>Week {week.number} / Step {week.number}</b><span className="mlam-step"><i aria-hidden="true"> · </i>{week.step}</span></p><h3>{week.headline}</h3><p className="mlam-week-sub">{week.sub}</p></div><button type="button" className="mlam-week-bar" aria-expanded={open} aria-controls={`mlam-week-more-${week.number}`} aria-label={`${open ? 'Close' : 'Open'} Week ${week.number}: ${week.step}`} onClick={() => toggleWeek(week.number)}><i className="mlam-chev" aria-hidden="true" /></button></header>
       <div className="mlam-disclose" id={`mlam-week-more-${week.number}`} data-open={open || undefined} inert={!open || undefined}><div className="mlam-disclose-in">
       <p className="mlam-week-summary">{week.summary}</p>
       {clauses.length > 0 && <ul className="mlam-week-points mlam-week-follows">{clauses.map((bullet, index) => <li key={bullet}><span className="mlam-point-mark" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><span className="mlam-point-clause">{hl(bullet)}</span></li>)}</ul>}
@@ -357,7 +357,6 @@ function MlamPage() {
   };
   return <main className="mlam-page" ref={page} style={{ '--doc-font':font, '--doc-size':size, '--doc-color':textColor, '--doc-bg':background } as CSSProperties}>
     <MlamIntro />
-    <MlamBrandVote />
     <MlamBar />
     <h1 className="sr-only">Market like a Mystic</h1>
     <section className="mlam-opening" ref={opening} aria-label="From the document to the heart"><div className="mlam-stage" ref={stage}>
