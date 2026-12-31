@@ -3,7 +3,6 @@ import { createFileRoute } from '@tanstack/react-router';
 import { useServerFn } from '@tanstack/react-start';
 import { ArrowUpRight, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import { submitMlamSignup } from '@/lib/mlam-signup.functions';
 import { liveEmailSchema } from '@/lib/live';
 import { isTrackingOptedOut, track, visitSource } from '@/lib/track';
@@ -144,7 +143,6 @@ function EnrollBar() {
 function JoinPage() {
   // Hidden feature: tapping a channel swaps the closing line for a note on that channel; tapping it again brings the line back.
   const [share, setShare] = useState<number | null>(null);
-  const [choose, setChoose] = useState(false);
   const tapShare = (i: number) => setShare(cur => { const on = cur !== i; if (on) track('enroll_channel_tapped', { channel: SHARE[i]?.label ?? '' }); return on ? i : null; });
   // The cutouts (sun beside the price, butterfly beside “Work directly with me”) drift slower than the page.
   // Each one’s --p runs from 1 (low in the window) to -1 (high), measured from where it sits, not from its tall section.
@@ -200,8 +198,7 @@ function JoinPage() {
       <p className="mlam-kicker">The 5 weeks</p>
       <h2 id="join-steps-title">One step a week.</h2>
       <p className="join-steps-lead">Each week, you’ll create real marketing, not just learn about it, as we work our way through the 5 topics below.</p>
-      <p className="join-steps-make">By the end, you’ll have made <b>5 real pieces of marketing</b>: an email, a social post, website copy, a paid ad, and <button type="button" className="join-choose" onClick={() => { setChoose(true); track('enroll_your_choosing_open'); }}>one of your choosing</button>.</p>
-      <Dialog open={choose} onOpenChange={setChoose}><DialogContent className="join-choose-modal"><DialogTitle>One of your choosing</DialogTitle><DialogDescription>{SHARE[SHARE.length - 1].text}</DialogDescription><DecideVote /><button type="button" className="join-choose-back" onClick={() => setChoose(false)}>Back to the page</button></DialogContent></Dialog>
+      <p className="join-steps-make">By the end, you’ll have made <b>5 real pieces of marketing</b>.</p>
       <ol className="join-steps-list">{MLAM_WEEKS.map(week => <li key={week.number}><span className="join-steps-n">{week.number}</span><span><b>{week.step}</b>{week.headline}</span></li>)}</ol>
       <a className="join-steps-link" href="/#mlam-agenda" onClick={() => track('enroll_full_curriculum')}>See the full curriculum<ArrowUpRight size={16} aria-hidden="true" /></a>
     </section>
