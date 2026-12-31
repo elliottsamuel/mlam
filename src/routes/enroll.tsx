@@ -87,7 +87,7 @@ function DecideVote() {
 }
 
 const GROUP_INCLUDES = [
-  'Weekly live interactive workshops with me, with times offered for different time zones.',
+  'Live interactive workshops with me, with times offered for different time zones.',
   'A private group chat, and direct access to email me throughout the 5 weeks.',
   'A live panel, handpicked by me, to react to your Mystic Message during the program.',
   'A community of peers going through the journey with you, and a safe space to ask for help along the way.',
