@@ -313,3 +313,4 @@
 @media(min-width:701px){ .join-hero .join-for { font-size:21px; } }
 .join-hero .join-for { padding-left:max(calc(6vw + 24px),calc((112vw - 640px)/2)); padding-right:max(calc(6vw + 24px),calc((112vw - 640px)/2)); }
 @media(min-width:701px){ .join-hero .join-for { transform:rotate(1.2deg); } }
+.join-date-badge { box-shadow:none; }
