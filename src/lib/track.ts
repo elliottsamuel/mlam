@@ -41,7 +41,7 @@ export function isTrackingOptedOut() {
 /** Where this visit came from: `?ref=` wins, otherwise a recognised referrer. Remembered for the browser session. */
 export function visitSource(): string | null {
   try {
-    const ref = new URLSearchParams(location.search).get("ref")?.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40);
+    const q = new URLSearchParams(location.search); const ref = (q.get("ref") || q.get("utm_source"))?.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40);
     if (ref) { sessionStorage.setItem("mystic-source", ref); return ref; }
     const stored = sessionStorage.getItem("mystic-source");
     if (stored) return stored;
