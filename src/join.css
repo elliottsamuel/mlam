@@ -306,3 +306,4 @@
 .join-steps-lead { margin-bottom:14px; }
 .join-steps-make { max-width:560px; margin:0 auto 28px; font:19px/1.5 Georgia,serif; text-wrap:pretty; }
 .join-steps-make b { color:#ED248E; font-weight:700; }
+.join-date-badge { display:inline-block; margin:0 0 18px; padding:9px 18px; border-radius:999px; background:#ED248E; color:#fff; font:700 14px/1.2 'DM Sans',sans-serif; letter-spacing:.06em; text-transform:uppercase; box-shadow:0 3px 0 #F4EC4B; }
