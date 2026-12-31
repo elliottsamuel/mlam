@@ -247,6 +247,7 @@ function JoinPage() {
       {OFFER && <div className="join-direct-xmas"><p className="join-xmas-tag">Mystic Christmas Miracle</p><p className="join-xmas-when">Only until midnight tonight, Pacific</p>
         <p className="join-direct-bonus">Plus everything above: a seat in Cosmic Creativity and the Mystic Method.</p></div>}
       <div className="join-direct-row"><p className="join-price">{OFFER ? <><s className="join-was">{OFFER.directWas}</s> {OFFER.directPrice}</> : FOUNDER ? <><s className="join-was">{FOUNDER.directWas}</s> {FOUNDER.directPrice}</> : '$10,000'}</p><Checkout href={OFFER ? OFFER.directHref : FOUNDER ? FOUNDER.directHref : CHECKOUT.direct}>Claim one of 5 spots</Checkout></div>
+      {FOUNDER && !OFFER && <p className="join-direct-until">Founding price, only until January 11. After that, it goes up to {FOUNDER.directWas}.</p>}
       <p className="mlam-consent">Secure checkout with Stripe.</p>
     </section>
 
@@ -280,7 +281,7 @@ function JoinNotify() {
     {state === 'sent' || state === 'no-email'
       ? <div className="join-after" role="status">
           {/* once they’ve left their email: a short confirmation, then a taste of The Mystic Method */}
-          <p className="join-after-note"><Check size={18} />{state === 'sent' ? 'You’re in. Check your inbox for your free course, and watch for your info call invite.' : 'Your email is saved, but your confirmation couldn’t be sent.'}</p>
+          <p className="join-after-note"><Check size={18} />{state === 'sent' ? 'You’re in. Check your inbox for your free mini course.' : 'Your email is saved, but your confirmation couldn’t be sent.'}</p>
           <a className="join-mm" href="https://mysticmethod.com" target="_blank" rel="noopener" onClick={() => { if (!isTrackingOptedOut()) window.__lovableEvents?.track?.('project.mlam_enroll_mystic_method_click', {}); }}>
             <span className="join-mm-art" style={{ backgroundImage: `url(${mmPath})` }} aria-hidden="true" />
             <span className="join-mm-body">
@@ -292,8 +293,7 @@ function JoinNotify() {
           </a>
         </div>
       : <>
-        <p>Leave your email and I’ll:</p>
-        <ul className="join-promises"><li><span>1</span><div>Invite you to the next info call, where I’ll teach some of the material so you can get a real feel for the program.</div></li><li><span>2</span><div>Send you my free 5-day mini course, <i>Align with Your Desire</i>.</div></li></ul>
+        <p>Leave your email and I’ll send you my free 5-day mini course, <i>Align with Your Desire</i>: one small step a day, so you can get a real feel for how I work.</p>
         <form className="mlam-form" onSubmit={submit} noValidate onFocus={engage}>
           <label htmlFor="join-email">Your email address</label>
           <div className="mlam-form-row"><input id="join-email" type="email" autoComplete="email" required maxLength={255} placeholder="you@example.com" value={email} onChange={e => { setEmail(e.target.value); setError(''); }} disabled={state === 'saving'} aria-invalid={Boolean(error)} /><Button className="mlam-cta" type="submit" disabled={state === 'saving'}>{state === 'saving' ? 'Saving…' : 'Count me in'}<ArrowUpRight size={18} /></Button></div>
