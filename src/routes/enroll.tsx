@@ -53,7 +53,7 @@ function Countdown({ ends = OFFER_ENDS, label = 'Time left at this price', done 
 }
 // Birthday bonus (extended from New Year’s Eve): a free 1-on-1 for anyone who enrolls by midnight Pacific on January 1, 2027.
 // Set BONUS_ON = false to take it off (for example once 5 people have joined today). It also hides itself after midnight.
-const BONUS_ON = true;
+const BONUS_ON = false;
 const BONUS_ENDS = 1798876800 * 1000;
 function NyeBonus() {
   const [over, setOver] = useState(false);
